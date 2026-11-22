@@ -80,6 +80,7 @@ Les règles du document font foi. Le jeu en ligne ajoute les éléments suivants
 - **Élimination avec des tours dus** : un joueur éliminé alors qu'il devait encore jouer des tours (Patate Chaude, Colis Piégé) ne joue plus ; **ses tours restants sont perdus**. Le joueur suivant joue un tour normal.
 - **Informations publiques** affichées en permanence : nombre de cartes dans la Réserve, nombre de cartes en main de chaque joueur, nombre de tours restants à jouer pour le joueur actif (Patate Chaude, Colis Piégé), joueurs éliminés et ordre d'élimination, dernière carte du Tas de cendres.
 - **Informations secrètes** : seul le joueur concerné voit les cartes regardées avec Longue-Vue ou Main Habile, la carte reçue par Tribut ou Paire, et la position choisie avec le Coupe-Mèche.
+- **Quitter une partie en cours** (précision de Diego) : le joueur n'est pas éliminé. Sa place est gardée, un bot la joue, et il peut la reprendre à tout moment avant la fin depuis le même navigateur, avec le lien ou le code. Dans le salon d'attente, quitter libère la place.
 - **Fin de partie** : une partie se joue jusqu'au dernier survivant (pas de manches). L'écran de fin montre le vainqueur et l'ordre d'élimination, avec « Rejouer » comme dans Skyoo.
 
 ## 5. Architecture

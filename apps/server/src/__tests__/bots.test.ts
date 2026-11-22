@@ -233,36 +233,61 @@ describe("bots and absences", () => {
     expect(back.states).toHaveLength(0)
   })
 
-  it("leaving a running game eliminates the player", async () => {
+  it("leaving a running game keeps the seat: a bot plays it until game:join takes it back", async () => {
     const { a, code } = await host()
     const b = await client("Bob")
     await emitAck(b.socket, "game:join", { code })
     await emitAck(a.socket, "game:bot:add")
+    const stop = drive([a])
+    try {
+      await emitAck(a.socket, "game:start")
+      await until(() => last(b)?.game.status === GAME_STATUS.PLAYING)
+      expect((await emitAck(b.socket, "game:leave")).ok).toBe(true)
+      await until(() => player(a, b.playerId)?.isAway === true)
+      // B is still in the game, not eliminated, and stops receiving states.
+      expect(player(a, b.playerId)?.eliminated).toBe(false)
+      const seen = b.states.length
+      const since = Math.max(0, ...last(a).game.log.map((e) => e.seq))
+      // A bot plays B's seat in the meantime.
+      await until(
+        () =>
+          last(a).game.log.some(
+            (e) =>
+              e.seq > since && "by" in e.event && e.event.by === b.playerId,
+          ),
+        20_000,
+      )
+      expect(b.states).toHaveLength(seen)
+      // The session still knows the game, so the home page can offer it.
+      const again = await emitAck(b.socket, "session:hello", {
+        token: b.token,
+        name: "Bob",
+        avatar: "face-01",
+      })
+      expect(again.data.gameCode).toBe(code)
+      // game:join gives the seat back, with B's own hand.
+      expect((await emitAck(b.socket, "game:join", { code })).ok).toBe(true)
+      await until(() => player(a, b.playerId)?.isAway === false)
+      await until(() => b.states.length > seen)
+      const mine = player(b, b.playerId)
+      if (last(b).game.status === GAME_STATUS.PLAYING && !mine?.eliminated) {
+        expect(mine?.hand).toBeDefined()
+      }
+    } finally {
+      stop()
+    }
+  }, 30_000)
+
+  it("the last human leaving a running game: the room closes after emptyGameTtlMs", async () => {
+    const { a, code } = await host({}, { emptyGameTtlMs: 1000 })
+    await emitAck(a.socket, "game:bot:add")
     await emitAck(a.socket, "game:start")
-    await until(() => last(b)?.game.status === GAME_STATUS.PLAYING)
-    expect((await emitAck(b.socket, "game:leave")).ok).toBe(true)
-    await until(() => player(a, b.playerId)?.eliminated === true)
-    // Boom has no seat to hand over: B is out, not replaced by a bot.
-    expect(player(a, b.playerId)?.isAway).toBe(false)
-    expect(last(a).game.eliminationOrder).toContain(b.playerId)
-    expect(last(a).game.status).toBe(GAME_STATUS.PLAYING)
-    // B chose to leave: the seat cannot be taken back.
-    const seen = b.states.length
-    expect(await emitAck(b.socket, "game:join", { code })).toEqual({
-      ok: false,
-      code: "game-started",
-    })
-    const again = await emitAck(b.socket, "session:hello", {
-      token: b.token,
-      name: "Bob",
-      avatar: "face-01",
-    })
-    expect(again.data.gameCode).toBeNull()
-    expect(
-      await emitAck(b.socket, "game:action", { action: { type: "draw" } }),
-    ).toEqual({ ok: false, code: "not-in-game" })
-    expect(b.states).toHaveLength(seen)
-    expect(player(a, b.playerId)?.eliminated).toBe(true)
+    await until(() => last(a)?.game.status === GAME_STATUS.PLAYING)
+    expect((await emitAck(a.socket, "game:leave")).ok).toBe(true)
+    // The seat is kept for a while: A can still come back.
+    expect((await emitAck(a.socket, "game:join", { code })).ok).toBe(true)
+    expect((await emitAck(a.socket, "game:leave")).ok).toBe(true)
+    await untilGone(await client("Cy"), code)
   })
 
   it("turnDuration 15 sets turnEndsAt and the bot plays on expiry", async () => {
