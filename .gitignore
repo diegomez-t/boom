@@ -1,3 +1,7 @@
 .superpowers/
 node_modules/
 .DS_Store
+dist/
+.turbo/
+**/tests/coverage/
+.env

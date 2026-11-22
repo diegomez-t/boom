@@ -49,7 +49,7 @@ Elles viennent de la spec (section 4) et des réponses de Diego ; chaque point a
 
 ---
 
-### Tâche 1 : Monorepo et paquet `@boom/engine` vide
+### Task 1: Monorepo et paquet `@boom/engine` vide
 
 **Fichiers :**
 - Copier depuis Skyoo puis adapter : `package.json` (nom `boom`, script `indexnow` retiré), `pnpm-workspace.yaml`, `turbo.json`, `biome.json`, `tsconfig.base.json`, `lefthook.yml` (sans la commande `styles` tant que le web n'existe pas), `.nvmrc`
@@ -67,7 +67,7 @@ Elles viennent de la spec (section 4) et des réponses de Diego ; chaque point a
 
 ---
 
-### Tâche 2 : Cartes, paquet et hasard
+### Task 2: Cartes, paquet et hasard
 
 **Fichiers :**
 - Créer : `packages/engine/src/cards.ts`, `packages/engine/src/deck.ts`, `packages/engine/src/rng.ts`, `packages/engine/src/constants.ts`
@@ -112,7 +112,7 @@ Elles viennent de la spec (section 4) et des réponses de Diego ; chaque point a
 
 ---
 
-### Tâche 3 : Joueurs, réglages, salon et mise en place
+### Task 3: Joueurs, réglages, salon et mise en place
 
 **Fichiers :**
 - Créer : `packages/engine/src/GameError.ts`, `packages/engine/src/Settings.ts`, `packages/engine/src/Player.ts`, `packages/engine/src/Game.ts`, `packages/engine/src/setup.ts`, `packages/engine/src/types.ts`
@@ -162,7 +162,7 @@ Elles viennent de la spec (section 4) et des réponses de Diego ; chaque point a
 
 ---
 
-### Tâche 4 : Pioche, Méga-Pétard, élimination, fin de partie
+### Task 4: Pioche, Méga-Pétard, élimination, fin de partie
 
 **Fichiers :**
 - Créer : `packages/engine/src/turn.ts`, `packages/engine/src/actions.ts`, `packages/engine/src/pending.ts`
@@ -218,7 +218,7 @@ Règles à appliquer (sections 4, 5 et 10 des règles) :
 
 ---
 
-### Tâche 5 : Jouer une carte et fenêtre de Contrordre
+### Task 5: Jouer une carte et fenêtre de Contrordre
 
 **Fichiers :**
 - Créer : `packages/engine/src/play.ts`, `packages/engine/src/counter.ts`
@@ -253,7 +253,7 @@ Règles : `eligible` = joueurs en jeu sauf l'auteur de la dernière carte posée
 
 ---
 
-### Tâche 6 : Effets des cartes
+### Task 6: Effets des cartes
 
 **Fichiers :**
 - Créer : `packages/engine/src/effects.ts`
@@ -298,7 +298,7 @@ Effets (section 5 des règles) :
 
 ---
 
-### Tâche 7 : Combinaisons
+### Task 7: Combinaisons
 
 **Fichiers :**
 - Créer : `packages/engine/src/combos.ts`
@@ -326,7 +326,7 @@ Validité (section 6 des règles + Diego) : jamais de `coupe-meche` ni de `mega-
 
 ---
 
-### Tâche 8 : Vue par joueur, journal, départs et sauvegarde
+### Task 8: Vue par joueur, journal, départs et sauvegarde
 
 **Fichiers :**
 - Créer : `packages/engine/src/view.ts`, `packages/engine/src/log.ts`
@@ -383,7 +383,7 @@ Validité (section 6 des règles + Diego) : jamais de `coupe-meche` ni de `mega-
 
 ---
 
-### Tâche 9 : Bot
+### Task 9: Bot
 
 **Fichiers :**
 - Créer : `packages/engine/src/bot/Bot.ts`, `packages/engine/src/bot/risk.ts`, `packages/engine/src/bot/index.ts`

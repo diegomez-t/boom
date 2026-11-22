@@ -1,0 +1,9 @@
+packages:
+  - apps/*
+  - packages/*
+
+allowBuilds:
+  lefthook: true
+  "@parcel/watcher": false
+  "@swc/core": false
+  esbuild: false
