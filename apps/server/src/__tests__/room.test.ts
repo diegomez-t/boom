@@ -376,19 +376,29 @@ describe("per-player views", () => {
     expect(view?.players.find((p) => p.id === a.playerId)?.hand).toBeUndefined()
   })
 
-  it("leaving a running game eliminates the player, and the last human closes the room", async () => {
-    const { a, b, code } = await lobby()
+  it("leaving a running game keeps the seat away, and game:join takes it back", async () => {
+    // Bots wait a full minute: nothing moves while the test looks.
+    const { a, b, code } = await lobby({}, { botDelayMs: [60_000, 60_000] })
     await emitAck(b.socket, "game:join", { code })
     await emitAck(a.socket, "game:start")
+    await until(() => last(b)?.status === GAME_STATUS.PLAYING)
+    const hand = () =>
+      last(b)
+        ?.players.find((p) => p.id === b.playerId)
+        ?.hand?.map((c) => c.id)
+    const before = hand()
     expect((await emitAck(b.socket, "game:leave")).ok).toBe(true)
-    await until(() => last(a)?.status === GAME_STATUS.FINISHED)
-    expect(last(a).winnerId).toBe(a.playerId)
-    expect((await emitAck(a.socket, "game:leave")).ok).toBe(true)
-    const c = await client("Cy")
-    expect(await emitAck(c.socket, "game:join", { code })).toEqual({
-      ok: false,
-      code: "game-not-found",
-    })
+    await until(
+      () => last(a)?.players.find((p) => p.id === b.playerId)?.isAway === true,
+    )
+    const seat = last(a).players.find((p) => p.id === b.playerId)
+    expect(seat?.eliminated).toBe(false)
+    expect(last(a).status).toBe(GAME_STATUS.PLAYING)
+    const seen = b.states.length
+    expect((await emitAck(b.socket, "game:join", { code })).ok).toBe(true)
+    await until(() => b.states.length > seen)
+    expect(last(a).players.find((p) => p.id === b.playerId)?.isAway).toBe(false)
+    expect(hand()).toEqual(before)
   })
 })
 

@@ -87,7 +87,7 @@ export class Room {
   // to its own view of the game.
   join(session: Session) {
     const seat = this.game.getPlayerById(session.playerId)
-    // Leaving a running game is final: the seat stays only for the record.
+    // A seat left after the game ended is dropped at the next replay.
     if (seat?.left) throw new RoomError("game-started")
     if (seat) {
       this.game.setAway(session.playerId, false)
@@ -111,9 +111,18 @@ export class Room {
     this.broadcast()
   }
 
+  // In a running game the seat is kept and a bot plays it, so a player who
+  // left by mistake can come back with game:join. The session keeps the room
+  // (the home page can offer to go back), and the room still closes once no
+  // human is connected for emptyGameTtlMs. In the lobby or after the game,
+  // the seat goes.
   leave(session: Session) {
-    this.game.removePlayer(session.playerId)
-    if (session.gameCode === this.code) session.gameCode = null
+    if (this.game.isPlaying()) {
+      this.game.setAway(session.playerId, true)
+    } else {
+      this.game.removePlayer(session.playerId)
+      if (session.gameCode === this.code) session.gameCode = null
+    }
     this.unsubscribe(session)
     this.broadcast()
   }
