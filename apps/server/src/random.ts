@@ -8,7 +8,8 @@ const RANGE = 2 ** 48 - 1
 export const cryptoRng: Rng = () => randomInt(0, RANGE) / RANGE
 
 export const nodeTimers: Timers = {
-  now: Date.now,
+  // Read at each call, so a clock installed later (tests) is seen.
+  now: () => Date.now(),
   set: (fn, ms) => setTimeout(fn, ms),
   clear: (handle) => clearTimeout(handle as NodeJS.Timeout),
 }

@@ -1,7 +1,7 @@
 import { GAME_STATUS, type GameView, type SettingsUpdate } from "@boom/engine"
-import { BOT_NAMES } from "@boom/protocol"
+import { BOT_NAMES, CODE_ALPHABET } from "@boom/protocol"
 import { Server } from "socket.io"
-import { afterEach, describe, expect, it } from "vitest"
+import { afterEach, describe, expect, it, vi } from "vitest"
 import { createServer, DEFAULT_SERVER_TIMING } from "../app.js"
 import { Room, type RoomDeps } from "../room.js"
 import { Sessions } from "../sessions.js"
@@ -57,7 +57,8 @@ afterEach(async () => {
 describe("rooms", () => {
   it("create returns a 6-char code and A receives game:state in LOBBY", async () => {
     const { a, code } = await lobby()
-    expect(code).toMatch(/^[A-Z2-9]{6}$/)
+    expect(code).toHaveLength(6)
+    for (const char of code) expect(CODE_ALPHABET).toContain(char)
     await until(() => a.states.length > 0)
     expect(last(a).status).toBe(GAME_STATUS.LOBBY)
     expect(last(a).hostId).toBe(a.playerId)
@@ -342,6 +343,28 @@ describe("bots", () => {
     expect(bots.map((p) => p.name)).toEqual(BOT_NAMES.slice(0, 3))
     expect(new Set(last(a).players.map((p) => p.avatar)).size).toBe(4)
   })
+
+  it("a bot takes a numbered name once every firework name is taken", async () => {
+    server = await startTestServer()
+    const a = await client(BOT_NAMES[0])
+    await emitAck(a.socket, "game:create", { settings: { maxPlayers: 10 } })
+    for (let i = 0; i < 9; i++) await emitAck(a.socket, "game:bot:add")
+    await until(() => last(a)?.players.length === 10)
+    const names = last(a).players.map((p) => p.name)
+    expect(names).toEqual([...BOT_NAMES, "Bot 9"])
+  })
+
+  it("a bot's face is drawn with the cryptographic rng, never Math.random", async () => {
+    const { a } = await lobby()
+    const random = vi.spyOn(Math, "random")
+    try {
+      await emitAck(a.socket, "game:bot:add")
+      await until(() => last(a)?.players.length === 2)
+      expect(random).not.toHaveBeenCalled()
+    } finally {
+      random.mockRestore()
+    }
+  })
 })
 
 describe("replay", () => {
@@ -359,23 +382,33 @@ describe("replay", () => {
     return { deps, hello }
   }
 
-  it("replay removes away humans from the lobby", () => {
+  it("replay removes away humans from the lobby; only the host may replay", () => {
     const { deps, hello } = fixture()
     const [a, b, c] = [hello("Ana"), hello("Bob"), hello("Cy")]
     const room = new Room({ code: "ABCDEF", host: a, settings: {} }, deps)
-    deps.store.set(room)
-    room.join(b)
-    room.join(c)
-    room.start(a.playerId)
-    room.setAway(b.playerId)
-    // The game is over (how it ends is covered by the engine's own tests).
-    room.game.status = GAME_STATUS.FINISHED
-    room.replay(a.playerId)
-    room.dispose()
-    expect(room.game.status).toBe(GAME_STATUS.LOBBY)
-    expect(room.game.players.map((p) => p.id)).toEqual([a.playerId, c.playerId])
-    expect(b.gameCode).toBeNull()
-    expect(deps.sessions.byPlayerId(b.playerId)).toBeUndefined()
-    expect(a.gameCode).toBe("ABCDEF")
+    try {
+      deps.store.set(room)
+      room.join(b)
+      room.join(c)
+      room.start(a.playerId)
+      room.setAway(b.playerId)
+      // The game is over (full games over the wire: bots.test.ts).
+      room.game.status = GAME_STATUS.FINISHED
+      expect(() => room.replay(c.playerId)).toThrow(
+        expect.objectContaining({ code: "not-host" }),
+      )
+      room.replay(a.playerId)
+      expect(room.game.status).toBe(GAME_STATUS.LOBBY)
+      expect(room.game.players.map((p) => p.id)).toEqual([
+        a.playerId,
+        c.playerId,
+      ])
+      expect(b.gameCode).toBeNull()
+      expect(deps.sessions.byPlayerId(b.playerId)).toBeUndefined()
+      expect(a.gameCode).toBe("ABCDEF")
+    } finally {
+      // The io server is not attached: the room's timers are all it holds.
+      room.dispose()
+    }
   })
 })

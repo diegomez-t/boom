@@ -14,10 +14,14 @@ export const helloSchema = z.object({
   avatar: z.enum(HUMAN_AVATAR_IDS),
 })
 
+// Game codes: no I, O, 0 or 1, which read alike.
+export const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+export const CODE_LENGTH = 6
+
 const codeSchema = z
   .string()
   .transform((code) => code.toUpperCase())
-  .pipe(z.string().regex(/^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}$/))
+  .pipe(z.string().regex(new RegExp(`^[${CODE_ALPHABET}]{${CODE_LENGTH}}$`)))
 
 export const joinSchema = z.object({ code: codeSchema })
 
