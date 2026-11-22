@@ -65,7 +65,19 @@ export function applyEffect(game: Game, play: Play): void {
       }
       return
     }
-    // Pair and brelan: Task 7.
+    case "pair": {
+      const hand = game.getPlayerById(play.targetId as string)?.hand ?? []
+      if (hand.length === 0) return
+      const card = hand[pickIndex(hand.length, game.rng)]
+      if (card) transfer(game, play.targetId as string, play.by, card.id)
+      return
+    }
+    case "brelan": {
+      const hand = game.getPlayerById(play.targetId as string)?.hand ?? []
+      const card = hand.find((c) => c.kind === play.named)
+      if (card) transfer(game, play.targetId as string, play.by, card.id)
+      return
+    }
     default:
       return
   }
