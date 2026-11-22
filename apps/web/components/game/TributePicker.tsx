@@ -19,6 +19,8 @@ type Props = {
   /** An action is in flight: buttons wait for it. */
   busy?: boolean
   onGive: (cardId: string) => void
+  /** A refusal of my last action, shown in the dialog. */
+  error?: string | null
 }
 
 /** I owe a Tribut: I pick the card to give before the time runs out. */
@@ -28,6 +30,7 @@ export function TributePicker({
   endsAt,
   offset,
   busy = false,
+  error = null,
   onGive,
 }: Props) {
   const t = useTranslations("game.tribute")
@@ -35,7 +38,13 @@ export function TributePicker({
   // A card that left the hand meanwhile cannot be given.
   const card = hand.find((c) => c.id === chosen)
   return (
-    <InkDialog open onClose={() => {}} title={t("title")} dismissible={false}>
+    <InkDialog
+      open
+      onClose={() => {}}
+      title={t("title")}
+      dismissible={false}
+      error={error}
+    >
       <div className={styles.head}>
         <p className={styles.prompt}>{t("prompt", { name: to })}</p>
         <span className={styles.ring}>

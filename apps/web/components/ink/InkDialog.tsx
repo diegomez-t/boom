@@ -23,6 +23,8 @@ type Props = {
    * click on the backdrop leave it open. Defaults to true.
    */
   dismissible?: boolean
+  /** A refusal to show (and announce) inside the dialog: a toast would sit behind it. */
+  error?: string | null
   children: ReactNode
 }
 
@@ -32,6 +34,7 @@ export function InkDialog({
   title,
   closeLabel,
   dismissible = true,
+  error = null,
   children,
 }: Props) {
   const t = useTranslations("ink")
@@ -107,6 +110,11 @@ export function InkDialog({
           )}
         </header>
         {children}
+        {error !== null && (
+          <p className={styles.error} role="alert">
+            {error}
+          </p>
+        )}
       </div>
     </dialog>
   )

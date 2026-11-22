@@ -18,6 +18,8 @@ type Props = {
   busy?: boolean
   /** 0 = on top, reserveCount = at the bottom. */
   onPlace: (position: number) => void
+  /** A refusal of my last action, shown in the dialog. */
+  error?: string | null
 }
 
 /** I cut the fuse: I choose where the Méga-Pétard goes back in the Réserve. */
@@ -27,6 +29,7 @@ export function DefuseDialog({
   totalMs,
   offset,
   busy = false,
+  error = null,
   onPlace,
 }: Props) {
   const t = useTranslations("game.defuse")
@@ -46,7 +49,13 @@ export function DefuseDialog({
         : t("under", { count: position })
 
   return (
-    <InkDialog open onClose={() => {}} title={t("title")} dismissible={false}>
+    <InkDialog
+      open
+      onClose={() => {}}
+      title={t("title")}
+      dismissible={false}
+      error={error}
+    >
       <div className={styles.head}>
         <label htmlFor={sliderId} className={styles.label}>
           {t("position")}
