@@ -464,5 +464,11 @@
       "seconds": "{seconds} s",
       "publicHint": "Une partie publique a toujours un minuteur."
     }
+  },
+  "crash": {
+    "title": "Quelque chose a sauté",
+    "text": "La page a rencontré un problème. Tu peux réessayer ou revenir à l'accueil.",
+    "retry": "Réessayer",
+    "home": "Accueil"
   }
 }
