@@ -16,10 +16,24 @@ export type Translate = (
 
 export type LogLine = {
   text: string
-  /** Family of the card named in the line, to colour `card`. */
+  /** Family of the card named in the line. */
   family?: CardFamily
-  /** The card's name as it appears in `text`. */
-  card?: string
+  /** `text` cut around the card's name, to colour the name alone. */
+  parts?: { before: string; card: string; after: string }
+}
+
+/** Stands in for the card's name while translating, to cut the sentence. */
+const MARK = "\u0000"
+
+/** A sentence naming a card, built by `sentence(name)`, with its parts. */
+function naming(
+  card: string,
+  family: CardFamily,
+  sentence: (card: string) => string,
+): LogLine {
+  const [before = "", ...rest] = sentence(MARK).split(MARK)
+  const after = rest.join(card)
+  return { text: before + card + after, family, parts: { before, card, after } }
 }
 
 /**
@@ -43,13 +57,8 @@ export function logLine(
     id: string,
     values: Record<string, string | number> = {},
   ) => t(`game.log.${key}.${who(id)}`, { name: name(id), ...values })
-  const withCard = (
-    kind: CardKind,
-    text: (card: string) => string,
-  ): LogLine => {
-    const card = t(cardNameKey(kind))
-    return { text: text(card), family: CARD_FAMILY[kind], card }
-  }
+  const withCard = (kind: CardKind, sentence: (card: string) => string) =>
+    naming(t(cardNameKey(kind)), CARD_FAMILY[kind], sentence)
   const event: LogEvent = entry.event
 
   switch (event.type) {
@@ -115,18 +124,13 @@ function played(
           ? "brelan"
           : "brelanUnnamed"
     const named = event.named ? t(cardNameKey(event.named)) : ""
-    return {
-      text: t(`game.log.${key}.${by}`, { ...values, card, named }),
-      family: "vol",
-      card,
-    }
+    return naming(card, "vol", (mark) =>
+      t(`game.log.${key}.${by}`, { ...values, card: mark, named }),
+    )
   }
   const kind = event.effect
-  const card = t(cardNameKey(kind))
   const key = event.targetId ? "playedOn" : "played"
-  return {
-    text: t(`game.log.${key}.${by}`, { ...values, card }),
-    family: CARD_FAMILY[kind],
-    card,
-  }
+  return naming(t(cardNameKey(kind)), CARD_FAMILY[kind], (mark) =>
+    t(`game.log.${key}.${by}`, { ...values, card: mark }),
+  )
 }

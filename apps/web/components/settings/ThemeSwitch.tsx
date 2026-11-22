@@ -4,7 +4,6 @@ import { ColorTheme, Moon, Sun } from "@getpapillon/papicons"
 import { useTranslations } from "next-intl"
 import { useEffect, useState } from "react"
 import { Segmented } from "@/components/ink/Segmented"
-import styles from "./ThemeSwitch.module.css"
 
 type ThemePref = "system" | "light" | "dark"
 
@@ -42,7 +41,7 @@ export function ThemeSwitch() {
           label: (
             <>
               <ColorTheme size={18} color="currentColor" aria-hidden="true" />
-              <span className={styles.hidden}>{t("system")}</span>
+              <span className="visually-hidden">{t("system")}</span>
             </>
           ),
         },
@@ -51,7 +50,7 @@ export function ThemeSwitch() {
           label: (
             <>
               <Sun size={18} color="currentColor" aria-hidden="true" />
-              <span className={styles.hidden}>{t("light")}</span>
+              <span className="visually-hidden">{t("light")}</span>
             </>
           ),
         },
@@ -60,7 +59,7 @@ export function ThemeSwitch() {
           label: (
             <>
               <Moon size={18} color="currentColor" aria-hidden="true" />
-              <span className={styles.hidden}>{t("dark")}</span>
+              <span className="visually-hidden">{t("dark")}</span>
             </>
           ),
         },
