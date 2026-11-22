@@ -15,6 +15,13 @@
   --family-reserve: #2a5aa8;
   --family-vol: #7a3e8f;
   --family-annulation: #9a7a1e;
+  /* Coloured text: darker where the family colour is under 4.5:1 on paper. */
+  --family-danger-text: #c8321e;
+  --family-salut-text: #2f7d4a;
+  --family-esquive-text: #a8560f;
+  --family-reserve-text: #2a5aa8;
+  --family-vol-text: #7a3e8f;
+  --family-annulation-text: #7d6316;
 }
 
 [data-theme="dark"] {
@@ -33,6 +40,12 @@
   --family-reserve: #6f9be0;
   --family-vol: #b57fc8;
   --family-annulation: #d4b04a;
+  --family-danger-text: #ee6a55;
+  --family-salut-text: #58b97a;
+  --family-esquive-text: #f0a050;
+  --family-reserve-text: #6f9be0;
+  --family-vol-text: #b57fc8;
+  --family-annulation-text: #d4b04a;
 }
 
 :root {
@@ -54,4 +67,6 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --font-title: "IM Fell English SC", Georgia, serif;
   --font-text: "IM Fell English", Georgia, serif;
+  /* Dark ink on a filled family colour (labels), in both themes. */
+  --on-family: #151515;
 }

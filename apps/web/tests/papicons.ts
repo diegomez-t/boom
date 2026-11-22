@@ -7,6 +7,8 @@ export {
   Icon as ChevronDown,
   Icon as ColorTheme,
   Icon as Cross,
+  Icon as Logout,
+  Icon as Menu,
   Icon as Moon,
   Icon as Sparkles,
   Icon as Sun,
