@@ -106,7 +106,7 @@ class LocalConnection implements GameConnection {
 
   async leave() {
     this.dispose()
-    this.clearSave()
+    removeSave(this.storage)
   }
 
   dispose() {
@@ -137,7 +137,7 @@ class LocalConnection implements GameConnection {
   /** Persist, plan the next automatic step, then tell the listeners. */
   private commit() {
     if (this.disposed) return
-    if (this.game.isFinished()) this.clearSave()
+    if (this.game.isFinished()) removeSave(this.storage)
     else writeJson(SOLO_SAVE_KEY, this.game.toState(), this.storage)
     this.driver.schedule()
     const state = this.state()
@@ -149,14 +149,6 @@ class LocalConnection implements GameConnection {
       listener(state)
     } catch (error) {
       console.error(error)
-    }
-  }
-
-  private clearSave() {
-    try {
-      this.storage?.removeItem(SOLO_SAVE_KEY)
-    } catch {
-      // storage unavailable: nothing to clear
     }
   }
 }
@@ -195,7 +187,10 @@ export function createLocalConnection(p: {
   return new LocalConnection(game, storage, p.timing ?? DEFAULT_TIMING)
 }
 
-/** A save is only a game in progress with the human still in it. */
+/**
+ * A save is only a game in progress with the human still in it, that the
+ * game screen can show (an older shape may lack fields the view needs).
+ */
 function parseSave(value: unknown): Game | null {
   if (typeof value !== "object" || value === null) return null
   try {
@@ -204,17 +199,32 @@ function parseSave(value: unknown): Game | null {
       game.isPlaying() &&
       game.getPlayerById(HUMAN_ID) !== undefined &&
       game.players.length >= 2
-    return valid ? game : null
+    if (!valid) return null
+    game.toView(HUMAN_ID)
+    return game
   } catch {
     return null
   }
 }
 
-/** Whether a resumable solo game is saved; reads only, starts nothing. */
+/** The saved game; a save that cannot be resumed is removed. */
+function loadSave(storage: Storage | null): Game | null {
+  const game = readJson(SOLO_SAVE_KEY, parseSave, storage)
+  if (!game) removeSave(storage)
+  return game
+}
+
+function removeSave(storage: Storage | null) {
+  try {
+    storage?.removeItem(SOLO_SAVE_KEY)
+  } catch {
+    // storage unavailable: nothing to remove
+  }
+}
+
+/** Whether a resumable solo game is saved; starts nothing, drops a bad save. */
 export function hasSoloSave(storage?: Storage): boolean {
-  return (
-    readJson(SOLO_SAVE_KEY, parseSave, storage ?? defaultStorage()) !== null
-  )
+  return loadSave(storage ?? defaultStorage()) !== null
 }
 
 export function resumeLocalConnection(p: {
@@ -222,7 +232,7 @@ export function resumeLocalConnection(p: {
   timing?: Timing
 }): GameConnection | null {
   const storage = p.storage ?? defaultStorage()
-  const game = readJson(SOLO_SAVE_KEY, parseSave, storage)
+  const game = loadSave(storage)
   return game
     ? new LocalConnection(game, storage, p.timing ?? DEFAULT_TIMING)
     : null

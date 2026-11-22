@@ -1,4 +1,4 @@
-import { Bot, GAME_STATUS } from "@boom/engine"
+import { Bot, GAME_STATUS, Game, type GameState, Player } from "@boom/engine"
 import { BOT_NAMES, type RoomState } from "@boom/protocol"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import {
@@ -32,6 +32,17 @@ function latest(conn: GameConnection) {
   })
   off()
   return state as RoomState
+}
+
+/** A two-player solo game, as saved: lobby, or just started. */
+function soloState(started = true): GameState {
+  const game = new Game({ code: "SOLO00", hostId: "me", rng: () => 0.5 })
+  game.addPlayer(new Player({ id: "me", ...profile, isBot: false }))
+  game.addPlayer(
+    new Player({ id: "bot-1", name: "Pétard", avatar: "face-02", isBot: true }),
+  )
+  if (started) game.start()
+  return game.toState()
 }
 
 beforeEach(() => vi.useFakeTimers())
@@ -106,6 +117,67 @@ describe("LocalConnection", () => {
     storage.setItem(SOLO_SAVE_KEY, "null")
     expect(resumeLocalConnection({ storage, timing })).toBeNull()
     expect(hasSoloSave(storage)).toBe(false)
+  })
+
+  it("drops a save it cannot show, so the solo page never breaks", () => {
+    const started = soloState()
+    const { peeks: _, ...withoutPeeks } = started
+    const rename = (id: string | null) => (id === "me" ? "ana" : id)
+    const saves: Record<string, unknown> = {
+      lobby: soloState(false),
+      finished: { ...started, status: GAME_STATUS.FINISHED },
+      withoutMe: {
+        ...started,
+        hostId: "ana",
+        currentPlayerId: rename(started.currentPlayerId),
+        players: started.players.map((p) => ({ ...p, id: rename(p.id) })),
+      },
+      withoutPeeks,
+    }
+    for (const [name, save] of Object.entries(saves)) {
+      const storage = memoryStorage()
+      storage.setItem(SOLO_SAVE_KEY, JSON.stringify(save))
+      expect(hasSoloSave(storage), name).toBe(false)
+      expect(storage.getItem(SOLO_SAVE_KEY), name).toBeNull()
+      storage.setItem(SOLO_SAVE_KEY, JSON.stringify(save))
+      expect(resumeLocalConnection({ storage, timing }), name).toBeNull()
+      expect(storage.getItem(SOLO_SAVE_KEY), name).toBeNull()
+    }
+  })
+
+  it("resumes a save where I am placing the Méga-Pétard", async () => {
+    const game = Game.fromState(soloState())
+    const mega = game.reserve.find((c) => c.kind === "mega-petard")
+    if (!mega) throw new Error("no Méga-Pétard in the Réserve")
+    game.reserve = game.reserve.filter((c) => c !== mega)
+    game.currentPlayerId = "me"
+    game.pending = {
+      type: "defuse",
+      playerId: "me",
+      endsAt: Date.now() + 5000,
+      card: mega,
+    }
+    const storage = memoryStorage()
+    storage.setItem(SOLO_SAVE_KEY, JSON.stringify(game.toState()))
+
+    // Slow bots: nothing else moves the Réserve meanwhile.
+    const slow = { botDelayMs: [60_000, 60_000] as [number, number] }
+    const conn = resumeLocalConnection({ storage, timing: slow })
+    if (!conn) throw new Error("the save was not resumed")
+    expect(latest(conn).game.pending).toMatchObject({
+      type: "defuse",
+      playerId: "me",
+    })
+    const reserve = latest(conn).game.reserveCount
+    // Time runs out: the held card goes back into the Réserve.
+    await vi.advanceTimersByTimeAsync(5100)
+    expect(latest(conn).game.pending?.type).not.toBe("defuse")
+    expect(latest(conn).game.reserveCount).toBe(reserve + 1)
+    const saved = JSON.parse(storage.getItem(SOLO_SAVE_KEY) ?? "null")
+    expect(saved.reserve.some((c: { id: string }) => c.id === mega.id)).toBe(
+      true,
+    )
+    conn.dispose()
   })
 
   it("a not-your-turn action is rejected with ConnectionError(not-your-turn)", async () => {
