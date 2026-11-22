@@ -10,7 +10,8 @@
     "build": "turbo run build",
     "test": "turbo run test",
     "biome:check": "biome check .",
-    "check:styles": "turbo run check:styles"
+    "check:styles": "turbo run check:styles",
+    "indexnow": "pnpm --filter @boom/web indexnow"
   },
   "devDependencies": {
     "@biomejs/biome": "2.3.5",

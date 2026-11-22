@@ -18,8 +18,10 @@ import { loadProfile, type Profile, saveProfile } from "@/lib/profile"
 import { ensureSession } from "@/lib/socket"
 import styles from "./Home.module.css"
 
-export function Home() {
+/** `children`: content shown under the card (the indexable home text). */
+export function Home({ children }: { children?: React.ReactNode }) {
   const t = useTranslations("home")
+  const tSeo = useTranslations("seo.home")
   const tErrors = useTranslations("errors")
   const router = useRouter()
   const [profile, setProfile] = useState<Profile | null>(null)
@@ -95,7 +97,10 @@ export function Home() {
   return (
     <AppShell profile={profile} onEditProfile={() => setDialogOpen(true)}>
       <InkPanel level="raised" className={styles.card}>
-        <h1 className={styles.title}>{t("title")}</h1>
+        {/* The name, then what the game is: one h1 for search engines. */}
+        <h1 className={styles.title}>
+          {t("title")} <span className={styles.subtitle}>{tSeo("h1Sub")}</span>
+        </h1>
         <p className={styles.tagline}>{t("tagline")}</p>
 
         {resumes.length > 0 && (
@@ -170,6 +175,8 @@ export function Home() {
           )}
         </form>
       </InkPanel>
+
+      {children}
 
       <Toast message={error} onDismiss={() => setError(null)} />
       <ProfileDialog
