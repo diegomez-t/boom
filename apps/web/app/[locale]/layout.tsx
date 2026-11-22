@@ -25,6 +25,9 @@ const text = IM_Fell_English({
   variable: "--font-text",
 })
 
+/** The 4 languages are the only first segments: anything else is a 404. */
+export const dynamicParams = false
+
 type Props = {
   children: React.ReactNode
   params: Promise<{ locale: string }>
@@ -40,6 +43,7 @@ export function generateStaticParams() {
  */
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = (await params).locale as Locale
+  if (!hasLocale(routing.locales, locale)) notFound()
   const t = await getTranslations({ locale, namespace: "seo" })
   return {
     ...(await pageMetadata({ locale, path: "/" })),
