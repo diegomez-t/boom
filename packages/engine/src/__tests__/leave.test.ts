@@ -78,6 +78,67 @@ describe("leaving mid-game", () => {
     expect(total(d.game)).toBe(dCount)
   })
 
+  it("the current player leaving during their own counter window", () => {
+    const { game } = rigGame({
+      players: 3,
+      hands: { p1: ["grand-chambard", "planque"] },
+      reserve: ["planque", "tribut", "longue-vue"],
+    })
+    const before = game.reserve.map((c) => c.id)
+    const count = total(game)
+    game.apply("p1", { type: "play", cardIds: ["grand-chambard-1"] })
+    game.apply("p2", { type: "pass" })
+    game.removePlayer("p1")
+    expect(game.pending).toBeNull()
+    expect(game.getPlayersToAct()).toEqual(["p2"])
+    expect(game.currentPlayerId).toBe("p2")
+    expect(game.turnsOwed).toBe(1)
+    // The play never resolves.
+    expect(game.reserve.map((c) => c.id)).toEqual(before)
+    expect(total(game)).toBe(count)
+    game.apply("p2", { type: "draw" })
+    expect(game.currentPlayerId).toBe("p3")
+  })
+
+  it("the current player leaving during their own Main-Habile reorder", () => {
+    const { game } = rigGame({
+      players: 3,
+      hands: { p1: ["main-habile"] },
+      reserve: ["planque", "tribut", "longue-vue", "mega-petard"],
+    })
+    game.apply("p1", { type: "play", cardIds: ["main-habile-1"] })
+    game.apply("p2", { type: "pass" })
+    game.apply("p3", { type: "pass" })
+    expect(game.pending?.type).toBe("reorder")
+    game.removePlayer("p1")
+    expect(game.pending).toBeNull()
+    expect(game.peeks).toEqual({})
+    expect(game.getPlayersToAct()).toEqual(["p2"])
+    game.apply("p2", { type: "draw" })
+    expect(game.currentPlayerId).toBe("p3")
+  })
+
+  it("the current player leaving while owed a Tribut", () => {
+    const { game } = rigGame({
+      players: 3,
+      hands: { p1: ["tribut"], p2: ["planque", "boulon-rouille"] },
+      reserve: ["planque", "tribut"],
+    })
+    const count = total(game)
+    game.apply("p1", { type: "play", cardIds: ["tribut-1"], targetId: "p2" })
+    game.apply("p2", { type: "pass" })
+    game.apply("p3", { type: "pass" })
+    expect(game.pending).toMatchObject({ type: "tribute", to: "p1" })
+    game.removePlayer("p1")
+    expect(game.pending).toBeNull()
+    expect(game.getPlayersToAct()).toEqual(["p2"])
+    expect(game.getPlayerById("p2")?.hand).toHaveLength(2)
+    expect(total(game)).toBe(count)
+    expect(() => game.expire()).toThrow(GameError)
+    game.apply("p2", { type: "draw" })
+    expect(game.currentPlayerId).toBe("p3")
+  })
+
   it("keeps a counter window open while someone eligible still has to answer", () => {
     const { game } = rigGame({
       players: 4,
