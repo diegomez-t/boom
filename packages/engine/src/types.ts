@@ -6,7 +6,7 @@ import type { SettingsState } from "./Settings.js"
 
 // Placeholders refined by later tasks.
 export type LogEntry = unknown
-export type Peeks = unknown
+export type Peeks = Record<string, string[]>
 
 export type GameState = {
   code: string

@@ -1,8 +1,8 @@
 import { COUNTER_WINDOW_MS } from "./constants.js"
+import { applyEffect } from "./effects.js"
 import type { Game } from "./Game.js"
 import { GameError } from "./GameError.js"
 import type { Play } from "./pending.js"
-import { shuffle } from "./rng.js"
 import { activePlayers } from "./turn.js"
 
 function eligibleAfter(game: Game, lastPlayerId: string): string[] {
@@ -73,12 +73,5 @@ export function closeWindow(game: Game): void {
 }
 
 export function resolveEffect(game: Game, play: Play): void {
-  switch (play.effect) {
-    case "grand-chambard":
-      game.reserve = shuffle(game.reserve, game.rng)
-      return
-    // Task 6: the other single-card effects. Task 7: pair and brelan.
-    default:
-      return
-  }
+  applyEffect(game, play)
 }

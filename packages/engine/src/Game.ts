@@ -7,6 +7,7 @@ import {
   MIN_PLAYERS,
 } from "./constants.js"
 import { closeWindow, counter, pass } from "./counter.js"
+import { expireTribute, giveTribute, reorderTop } from "./effects.js"
 import { GameError } from "./GameError.js"
 import { Player } from "./Player.js"
 import type { Pending } from "./pending.js"
@@ -184,6 +185,18 @@ export class Game {
       placeMegaPetard(this, action.position)
       return
     }
+    if (pending?.type === "reorder") {
+      if (playerId !== pending.playerId) throw new GameError("not-your-turn")
+      if (action.type !== "reorder") throw new GameError("invalid-turn-state")
+      reorderTop(this, playerId, action.order)
+      return
+    }
+    if (pending?.type === "tribute") {
+      if (playerId !== pending.from) throw new GameError("not-eligible")
+      if (action.type !== "give") throw new GameError("invalid-turn-state")
+      giveTribute(this, playerId, action.cardId)
+      return
+    }
     switch (action.type) {
       case "draw":
         if (playerId !== this.currentPlayerId)
@@ -201,7 +214,7 @@ export class Game {
         pass(this, playerId)
         return
       default:
-        // give, reorder: later tasks.
+        // give / reorder without a matching pending action.
         throw new GameError("invalid-turn-state")
     }
   }
@@ -229,8 +242,7 @@ export class Game {
       closeWindow(this)
       return
     }
-    // tribute expiry: later task.
-    throw new GameError("invalid-turn-state")
+    expireTribute(this)
   }
 
   getPlayersToAct(): string[] {
