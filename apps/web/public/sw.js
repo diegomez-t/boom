@@ -16,11 +16,13 @@ const PREFIX = "boom-"
 const SHELL_CACHE = `${PREFIX}shell-${VERSION}`
 const STATIC_CACHE = `${PREFIX}static-${VERSION}`
 const PAGES_CACHE = `${PREFIX}pages-${VERSION}`
+const AVATARS_CACHE = `${PREFIX}avatars-${VERSION}`
 const OFFLINE_URL = "/offline.html"
 const SHELL = [OFFLINE_URL, "/icon"]
 /** Older entries are dropped beyond these counts. */
 const MAX_STATIC_ENTRIES = 400
 const MAX_PAGES = 60
+const MAX_AVATARS = 60
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -32,7 +34,7 @@ self.addEventListener("install", (event) => {
 })
 
 self.addEventListener("activate", (event) => {
-  const keep = [SHELL_CACHE, STATIC_CACHE, PAGES_CACHE]
+  const keep = [SHELL_CACHE, STATIC_CACHE, PAGES_CACHE, AVATARS_CACHE]
   event.waitUntil(
     caches
       .keys()
@@ -63,13 +65,34 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(cacheFirst(event))
     return
   }
-  // Avatars and icons: from the device, refreshed in the background.
-  if (
-    url.pathname.startsWith("/avatars/") ||
-    /^\/(icon|apple-icon)/.test(url.pathname)
-  ) {
-    event.respondWith(staleWhileRevalidate(event))
+  // Avatars and icons: from the device, refreshed in the background. Avatars
+  // have their own cache so the build's chunks can't push them out.
+  if (url.pathname.startsWith("/avatars/")) {
+    event.respondWith(staleWhileRevalidate(event, AVATARS_CACHE, MAX_AVATARS))
+  } else if (/^\/(icon|apple-icon)$/.test(url.pathname)) {
+    event.respondWith(
+      staleWhileRevalidate(event, STATIC_CACHE, MAX_STATIC_ENTRIES),
+    )
   }
+})
+
+// The page lists the build files it loaded before the worker took control:
+// keep them, so even the first visit opens offline.
+self.addEventListener("message", (event) => {
+  const { data } = event
+  if (data?.type !== "cache-urls" || !Array.isArray(data.urls)) return
+  const urls = data.urls.filter(
+    (href) =>
+      typeof href === "string" &&
+      new URL(href, self.location.origin).origin === self.location.origin &&
+      new URL(href, self.location.origin).pathname.startsWith("/_next/static/"),
+  )
+  event.waitUntil(
+    caches
+      .open(STATIC_CACHE)
+      .then((cache) => cache.addAll(urls))
+      .catch(() => {}),
+  )
 })
 
 /** Only complete, same-origin answers are worth keeping. */
@@ -126,18 +149,13 @@ const cacheFirst = async (event) => {
   return response
 }
 
-const staleWhileRevalidate = async (event) => {
+const staleWhileRevalidate = async (event, cacheName, max) => {
   const { request } = event
   const cached = await caches.match(request)
   const refresh = fetch(request).then((response) => {
     if (cacheable(response)) {
       event.waitUntil(
-        store(
-          STATIC_CACHE,
-          MAX_STATIC_ENTRIES,
-          request,
-          response.clone(),
-        ).catch(() => {}),
+        store(cacheName, max, request, response.clone()).catch(() => {}),
       )
     }
     return response

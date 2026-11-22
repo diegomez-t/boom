@@ -20,6 +20,11 @@ const SECURITY_HEADERS = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    // Browsers ask for /favicon.ico by habit; the proxy skips dotted paths, so
+    // send them to the generated icon (app/icon.tsx) instead of a language.
+    return [{ source: "/favicon.ico", destination: "/icon", permanent: false }]
+  },
   async headers() {
     return [
       { source: "/:path*", headers: SECURITY_HEADERS },

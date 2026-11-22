@@ -20,8 +20,20 @@ export function ServiceWorker() {
         .catch(() => {})
       return
     }
+    // Once the worker controls the page, hand it the build files already
+    // loaded, so the first visit also opens offline.
+    const shareLoadedFiles = (worker: ServiceWorker | null | undefined) =>
+      worker?.postMessage({
+        type: "cache-urls",
+        urls: performance
+          .getEntriesByType("resource")
+          .map((entry) => entry.name)
+          .filter((name) => name.includes("/_next/static/")),
+      })
     navigator.serviceWorker
       .register(SERVICE_WORKER_URL, { scope: "/", updateViaCache: "none" })
+      .then(() => navigator.serviceWorker.ready)
+      .then((registration) => shareLoadedFiles(registration.active))
       .catch(() => {
         // Not supported here (private mode, old browser): the site works the
         // same, only without the offline pages and the faster start.

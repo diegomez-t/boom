@@ -110,3 +110,13 @@ describe("offline page", () => {
     expect(page).toContain("prefers-color-scheme: dark")
   })
 })
+
+describe("service worker caches", () => {
+  const sw = readFileSync(join(__dirname, "../public/sw.js"), "utf8")
+
+  it("matches the icon routes exactly and keeps avatars apart", () => {
+    expect(sw).toContain("/^\\/(icon|apple-icon)$/")
+    expect(sw).toContain("AVATARS_CACHE")
+    expect(sw).toContain('"cache-urls"')
+  })
+})

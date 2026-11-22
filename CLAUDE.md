@@ -23,6 +23,7 @@ Ajouter ou retirer une dépendance : toujours `pnpm add` / `pnpm remove`, jamais
 - Web : pas de `next/image` (utiliser `<img>`), pas de Radix (utiliser `<dialog>`), pas de `motion` (transitions et keyframes CSS).
 - Icônes : `@getpapillon/papicons` uniquement.
 - Langues : `fr` (par défaut), `en`, `es` et `it`, mêmes clés partout. Aucun texte visible en dur dans les composants.
+- Exception : `app/manifest.ts` est en français seulement (un seul manifeste pour tout le site), et `app/not-found.tsx` (404 hors langue) est un texte nu bilingue.
 - Ports : serveur 3001, web 3000. Variables : `PORT`, `WEB_ORIGIN` (serveur), `NEXT_PUBLIC_SERVER_URL`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_CONTACT_EMAIL` (web).
 - Code de partie : 6 caractères de l'alphabet `ABCDEFGHJKLMNPQRSTUVWXYZ23456789`.
 - Délais par défaut : bot 600–1200 ms par action (tiré indépendamment de sa main), fenêtre de Contrordre 3 000 ms, choix du Tribut 15 000 ms, joueur absent remplacé après 60 000 ms, partie sans humain supprimée après 300 000 ms.
