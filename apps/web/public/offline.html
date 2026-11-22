@@ -19,6 +19,8 @@
   button { min-height: 44px; padding: 0 24px; border: 2px solid var(--ink); border-radius: 6px; background: var(--btn-bg); color: var(--btn-ink); box-shadow: 2px 2px 0 var(--ink); font-family: "IM Fell English SC", Georgia, serif; font-size: 1rem; cursor: pointer; }
   button:active { transform: translate(2px, 2px); box-shadow: none; }
   button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .solo { display: inline-block; margin-top: 20px; color: var(--ink); font-size: 1.125rem; text-underline-offset: 3px; }
+  .solo:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
 </style>
 </head>
 <body>
@@ -27,22 +29,28 @@
   <h1 id="title">Pas de connexion</h1>
   <p id="text">Cette page n'est pas disponible hors connexion. Elle se rechargera dès que la connexion reviendra.</p>
   <button id="retry" type="button">Réessayer</button>
+  <p><a id="solo" class="solo" href="/fr/solo">Jouer seul</a></p>
 </main>
 <script>
   // The locale: next-intl's cookie, then the browser's language.
+  // A solo game is played in the browser: the worker keeps its page.
   var TEXT = {
-    fr: ["Pas de connexion", "Cette page n'est pas disponible hors connexion. Elle se rechargera dès que la connexion reviendra.", "Réessayer"],
-    en: ["No connection", "This page isn't available offline. It will reload as soon as you're back online.", "Try again"],
-    es: ["Sin conexión", "Esta página no está disponible sin conexión. Se recargará en cuanto vuelva la conexión.", "Reintentar"],
-    it: ["Nessuna connessione", "Questa pagina non è disponibile offline. Si ricaricherà appena torna la connessione.", "Riprova"]
+    fr: ["Pas de connexion", "Cette page n'est pas disponible hors connexion. Elle se rechargera dès que la connexion reviendra.", "Réessayer", "Jouer seul"],
+    en: ["No connection", "This page isn't available offline. It will reload as soon as you're back online.", "Try again", "Play solo"],
+    es: ["Sin conexión", "Esta página no está disponible sin conexión. Se recargará en cuanto vuelva la conexión.", "Reintentar", "Jugar solo"],
+    it: ["Nessuna connessione", "Questa pagina non è disponibile offline. Si ricaricherà appena torna la connessione.", "Riprova", "Gioca da solo"]
   };
   var cookie = (document.cookie.match(/(?:^|; )NEXT_LOCALE=([a-z]{2})/) || [])[1];
   var lang = TEXT[cookie] ? cookie : (navigator.language || "fr").slice(0, 2);
-  var t = TEXT[lang] || TEXT.fr;
-  document.documentElement.lang = TEXT[lang] ? lang : "fr";
+  if (!TEXT[lang]) lang = "fr";
+  var t = TEXT[lang];
+  document.documentElement.lang = lang;
   document.getElementById("title").textContent = t[0];
   document.getElementById("text").textContent = t[1];
   document.getElementById("retry").textContent = t[2];
+  var solo = document.getElementById("solo");
+  solo.textContent = t[3];
+  solo.href = "/" + lang + "/solo";
   document.getElementById("retry").addEventListener("click", function () { location.reload(); });
   window.addEventListener("online", function () { location.reload(); });
 </script>

@@ -114,12 +114,17 @@ Boom s'installe comme une application, en plein écran, avec son icône :
 - **Service worker** ([apps/web/public/sw.js](apps/web/public/sw.js), écrit à la main, sans dépendance) :
   - `/_next/static/*` depuis le cache d'abord (les noms changent avec le contenu) ;
   - avatars et icônes depuis le cache, rafraîchis en arrière-plan ;
-  - pages depuis le réseau d'abord, la dernière copie de chaque page visitée étant gardée : **la partie solo s'ouvre
-    hors connexion** une fois visitée ; les autres pages affichent [offline.html](apps/web/public/offline.html)
-    (4 langues) et se rechargent au retour de la connexion ;
+  - pages depuis le réseau d'abord, la dernière copie de chaque page visitée étant gardée ;
+  - dès la première visite, la page demande au worker de garder l'accueil et la partie solo de sa langue (`/fr` et
+    `/fr/solo`, etc.) avec leurs fichiers : **la partie solo s'ouvre hors connexion** sans avoir été visitée. Le worker
+    n'accepte que ces adresses (`/fr`, `/en`, `/es`, `/it`, suivies ou non de `/solo`) ;
+  - hors connexion, `/` renvoie vers l'accueil gardé (langue du cookie, sinon le dernier gardé) ; les autres pages
+    affichent [offline.html](apps/web/public/offline.html) (4 langues, lien « Jouer seul ») et se rechargent au
+    retour de la connexion ;
   - `/socket.io` et les autres domaines ne sont jamais touchés.
-- `sw.js` est servi en `no-cache` : un déploiement est pris en compte à la visite suivante. Changer `VERSION` dans
-  `sw.js` seulement si sa logique de cache change.
+- `sw.js` est servi en `no-cache` : un déploiement est pris en compte à la visite suivante. **Augmenter `VERSION`
+  dans `sw.js` quand sa logique de cache ou `offline.html` change** (sinon l'ancienne copie d'`offline.html` reste en
+  cache) ; inutile pour un simple déploiement.
 - Le manifest (`/manifest.webmanifest`) donne le nom, les icônes, la couleur et des raccourcis (Jouer seul, Parties
   publiques, Règles).
 

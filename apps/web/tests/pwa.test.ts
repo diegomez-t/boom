@@ -109,6 +109,14 @@ describe("offline page", () => {
     expect(page).toContain("Réessayer")
     expect(page).toContain("prefers-color-scheme: dark")
   })
+
+  it("links to the solo game, in the player's language", () => {
+    expect(page).toMatch(/<a id="solo"[^>]* href="\/fr\/solo">Jouer seul<\/a>/)
+    for (const label of ["Play solo", "Jugar solo", "Gioca da solo"]) {
+      expect(page).toContain(`"${label}"`)
+    }
+    expect(page).toContain('"/" + lang + "/solo"')
+  })
 })
 
 describe("service worker caches", () => {
