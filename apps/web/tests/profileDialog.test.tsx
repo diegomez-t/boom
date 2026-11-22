@@ -15,6 +15,13 @@ describe("ProfileDialog", () => {
     expect(html.match(/type="radio"/g)).toHaveLength(12)
   })
 
+  it("shows the face number on each choice, not a shared initial", () => {
+    const glyphs = [...html.matchAll(/aria-label="Visage \d+"[^>]*>(\d+)</g)]
+    expect(glyphs.map((m) => m[1])).toEqual(
+      Array.from({ length: 12 }, (_, i) => String(i + 1)),
+    )
+  })
+
   it("limits the name to 20 characters", () => {
     expect(html).toContain('maxLength="20"')
   })

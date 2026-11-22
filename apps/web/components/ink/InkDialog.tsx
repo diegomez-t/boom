@@ -1,6 +1,7 @@
 "use client"
 
 import { Cross } from "@getpapillon/papicons"
+import { useTranslations } from "next-intl"
 import { type ReactNode, useEffect, useId, useRef } from "react"
 import styles from "./InkDialog.module.css"
 
@@ -9,7 +10,8 @@ type Props = {
   /** Called once whenever the dialog closes (button, backdrop or Escape). */
   onClose: () => void
   title: string
-  closeLabel: string
+  /** Defaults to the generic `ink.close` message. */
+  closeLabel?: string
   children: ReactNode
 }
 
@@ -20,6 +22,7 @@ export function InkDialog({
   closeLabel,
   children,
 }: Props) {
+  const t = useTranslations("ink")
   const ref = useRef<HTMLDialogElement>(null)
   const titleId = useId()
 
@@ -54,7 +57,7 @@ export function InkDialog({
           <button
             type="button"
             className={styles.close}
-            aria-label={closeLabel}
+            aria-label={closeLabel ?? t("close")}
             onClick={() => ref.current?.close()}
           >
             <Cross size={20} color="currentColor" />

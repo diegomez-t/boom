@@ -24,11 +24,13 @@ export function ProfileDialog({ open, initial, onClose, onSave }: Props) {
   const [name, setName] = useState("")
   const [avatar, setAvatar] = useState<Profile["avatar"]>(HUMAN_AVATAR_IDS[0])
 
+  const initialName = initial?.name
+  const initialAvatar = initial?.avatar
   useEffect(() => {
     if (!open) return
-    setName(initial?.name ?? "")
-    setAvatar(initial?.avatar ?? HUMAN_AVATAR_IDS[0])
-  }, [open, initial])
+    setName(initialName ?? "")
+    setAvatar(initialAvatar ?? HUMAN_AVATAR_IDS[0])
+  }, [open, initialName, initialAvatar])
 
   const parsed = helloSchema.safeParse({ name, avatar })
 
@@ -50,13 +52,14 @@ export function ProfileDialog({ open, initial, onClose, onSave }: Props) {
           label={t("name")}
           value={name}
           maxLength={20}
+          autoFocus
           autoComplete="nickname"
           onChange={(event) => setName(event.target.value)}
         />
         <fieldset className={styles.avatars}>
           <legend className={styles.legend}>{t("avatar")}</legend>
           <div className={styles.grid}>
-            {HUMAN_AVATAR_IDS.map((id) => {
+            {HUMAN_AVATAR_IDS.map((id, index) => {
               const label =
                 AVATARS.find((entry) => entry.id === id)?.name[locale] ?? id
               return (
@@ -70,7 +73,12 @@ export function ProfileDialog({ open, initial, onClose, onSave }: Props) {
                     onChange={() => setAvatar(id)}
                   />
                   <span className={styles.face}>
-                    <Avatar id={id} name={label} size="md" />
+                    <Avatar
+                      id={id}
+                      name={label}
+                      glyph={String(index + 1)}
+                      size="md"
+                    />
                   </span>
                 </label>
               )
