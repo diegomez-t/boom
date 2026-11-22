@@ -98,9 +98,15 @@ export function createClient(
   })
   socket.on("connect_error", () => client.setStatus("reconnecting"))
   socket.on("connect", () => {
-    if (!dropped) return
-    dropped = false
-    void restore()
+    if (dropped) {
+      dropped = false
+      return void restore()
+    }
+    // The first connection, after failed attempts: what was emitted meanwhile
+    // (a hello) was buffered and goes out now, so no restore here: a second
+    // hello, sent before the first one's token is stored, would open a
+    // second session.
+    client.setStatus("online")
   })
   return client
 }
