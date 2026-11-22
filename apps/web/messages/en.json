@@ -3,6 +3,28 @@
     "name": "Boom",
     "description": "Le jeu de cartes où l'on s'élimine à coups de bombes."
   },
+  "profile": {
+    "title": "My profile",
+    "name": "Nickname",
+    "avatar": "Avatar",
+    "save": "Save",
+    "close": "Close",
+    "setup": "Create my profile"
+  },
+  "ink": {
+    "close": "Close",
+    "plus": "More",
+    "minus": "Less"
+  },
+  "site": {
+    "footer": {
+      "play": "Play",
+      "home": "Home",
+      "solo": "Play solo",
+      "lobby": "Public games",
+      "copyright": "© {year} {site}"
+    }
+  },
   "settings": {
     "theme": {
       "label": "Thème",

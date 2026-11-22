@@ -1,0 +1,59 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.avatars {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: var(--space-2);
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  gap: var(--space-2);
+}
+
+.choice {
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.face {
+  display: inline-flex;
+  padding: var(--space-1);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.choice:hover .face {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.radio:checked + .face {
+  border-color: var(--line);
+  border-style: dashed;
+}
+
+.radio:focus-visible + .face {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
