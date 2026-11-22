@@ -1,7 +1,10 @@
 import type { Metadata } from "next"
+import { createElement } from "react"
+import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it, vi } from "vitest"
 import robots from "../app/robots"
 import sitemap from "../app/sitemap"
+import { JsonLd } from "../components/site/JsonLd"
 import { routing } from "../i18n/routing"
 import {
   faqJsonLd,
@@ -10,6 +13,7 @@ import {
   pageMetadata,
   rulesHowToJsonLd,
   siteJsonLd,
+  toLocale,
 } from "../lib/seo"
 import { SITE_URL } from "../lib/site"
 import fr from "../messages/fr.json"
@@ -272,5 +276,42 @@ describe("proxy", () => {
   it("still routes the pages", () => {
     for (const path of ["/", "/rules", "/fr/faq", "/iconic"])
       expect(matcher.test(path)).toBe(true)
+  })
+})
+
+describe("search snippets", () => {
+  it("keeps the French title and description short enough to show whole", () => {
+    expect(fr.seo.title.length).toBeLessThanOrEqual(60)
+    expect(fr.seo.description.length).toBeLessThanOrEqual(160)
+  })
+
+  it("never lets a value close the JSON-LD script", () => {
+    const html = renderToStaticMarkup(
+      createElement(JsonLd, { data: { name: "</script><script>alert(1)" } }),
+    )
+    expect(html).toBe(
+      '<script type="application/ld+json">{"name":"\\u003c/script>\\u003cscript>alert(1)"}</script>',
+    )
+  })
+})
+
+describe("share images", () => {
+  it("reads the language from the address, the default one if unknown", () => {
+    expect(toLocale("es")).toBe("es")
+    expect(toLocale("xx")).toBe("fr")
+  })
+
+  it("draws a preview even for an unknown language", async () => {
+    const { default: image } = await import("../app/[locale]/opengraph-image")
+    const response = await image({ params: Promise.resolve({ locale: "xx" }) })
+    expect(response.status).toBe(200)
+    expect(response.headers.get("content-type")).toBe("image/png")
+    const { default: game } = await import(
+      "../app/[locale]/game/[code]/opengraph-image"
+    )
+    const invite = await game({
+      params: Promise.resolve({ locale: "xx", code: "abc234" }),
+    })
+    expect(invite.status).toBe(200)
   })
 })
