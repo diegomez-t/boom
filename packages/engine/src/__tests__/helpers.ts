@@ -11,6 +11,7 @@ export type Rig = {
   current?: string
   turnsOwed?: number
   turnDuration?: TurnDuration
+  bots?: string[]
 }
 
 export type TestClock = { now: number; advance(ms: number): void }
@@ -38,11 +39,12 @@ export function rigGame(r: Rig): { game: Game; clock: TestClock } {
     clock: () => clock.now,
   })
   for (let i = 1; i <= r.players; i++) {
+    const id = `p${i}`
     const player = new Player({
-      id: `p${i}`,
+      id,
       name: `Player ${i}`,
       avatar: "avatar",
-      isBot: false,
+      isBot: r.bots?.includes(id) ?? false,
     })
     player.hand = (r.hands[player.id] ?? []).map(make)
     game.players.push(player)
