@@ -18,7 +18,11 @@ const COUNTDOWN_MS = TURN_COUNTDOWN_S * 1000
 /** A ring for the last seconds of the turn, hidden before them. */
 export function TurnTimer({ turnEndsAt, offset }: Props) {
   const t = useTranslations("game.timer")
-  const now = useNow(250, turnEndsAt !== null)
+  const now = useNow(
+    250,
+    turnEndsAt !== null,
+    turnEndsAt === null ? undefined : turnEndsAt - offset,
+  )
   if (turnEndsAt === null) return null
   if (remainingMs(turnEndsAt, offset, now) > COUNTDOWN_MS) return null
   return (

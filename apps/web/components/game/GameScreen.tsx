@@ -14,6 +14,7 @@ import { pendingHint } from "@/lib/pendingHint"
 import { drawOdds } from "@/lib/risk"
 import { describeSelection } from "@/lib/selection"
 import { useConnection } from "@/lib/useConnection"
+import { useInFlight } from "@/lib/useInFlight"
 import { ActionBar } from "./ActionBar"
 import { CounterBanner } from "./CounterBanner"
 import { DefuseDialog } from "./DefuseDialog"
@@ -51,21 +52,23 @@ export function GameScreen({ connection, onLeave }: Props) {
   const [selected, setSelected] = useState<string[]>([])
   const [picking, setPicking] = useState<Picking>(null)
   const [error, setError] = useState<string | null>(null)
+  const { busy, start } = useInFlight(room)
   const handRef = useRef<HTMLUListElement>(null)
-  // The hand as it was when a play was sent: once the hand shown differs,
-  // the play went through and focus moves into the new hand.
+  // The hand and pending action when an action was sent: once the screen
+  // shows something else, it went through and focus moves into the hand
+  // (the button or dialog used may be disabled or gone by then).
   const focusAfter = useRef<string | null>(null)
 
   const game = room?.game
   const me = game?.players.find((player) => player.id === connection.playerId)
   const hand = me?.hand ?? []
-  const handKey = hand.map((card) => card.id).join()
+  const scene = `${hand.map((card) => card.id).join()}|${game?.pending?.type}`
 
   useEffect(() => {
-    if (focusAfter.current === null || focusAfter.current === handKey) return
+    if (focusAfter.current === null || focusAfter.current === scene) return
     focusAfter.current = null
     handRef.current?.querySelector("button")?.focus()
-  }, [handKey])
+  }, [scene])
 
   if (!room || !game || !me) return null
 
@@ -86,15 +89,22 @@ export function GameScreen({ connection, onLeave }: Props) {
   const nameOf = (id: string) =>
     game.players.find((p) => p.id === id)?.name ?? ""
 
-  const run = (task: Promise<void>) =>
-    task.catch((reason: unknown) =>
-      setError(
-        t(
-          `errors.${reason instanceof ConnectionError ? reason.code : "unknown"}`,
-        ),
+  const fail = (reason: unknown) =>
+    setError(
+      t(
+        `errors.${reason instanceof ConnectionError ? reason.code : "unknown"}`,
       ),
     )
-  const act = (action: GameAction) => run(connection.act(action))
+  /** Sends an action, unless one is still in flight. */
+  const act = (action: GameAction, done?: () => void) => {
+    const task = start(() => connection.act(action))
+    if (!task) return
+    focusAfter.current = scene
+    task.then(done, (reason: unknown) => {
+      focusAfter.current = null
+      fail(reason)
+    })
+  }
 
   const toggle = (cardId: string) =>
     setSelected((ids) =>
@@ -104,17 +114,8 @@ export function GameScreen({ connection, onLeave }: Props) {
     )
   const send = (choice: { targetId?: string; named?: CardKind } = {}) => {
     setPicking(null)
-    focusAfter.current = handKey
     const cardIds = chosen.map((card) => card.id)
-    run(
-      connection.act({ type: "play", cardIds, ...choice }).then(
-        () => setSelected([]),
-        (reason: unknown) => {
-          focusAfter.current = null
-          throw reason
-        },
-      ),
-    )
+    act({ type: "play", cardIds, ...choice }, () => setSelected([]))
   }
   const play = () => {
     if (selection.kind !== "play") return
@@ -126,7 +127,11 @@ export function GameScreen({ connection, onLeave }: Props) {
       setPicking({ step: "name", targetId })
     } else send({ targetId })
   }
-  const leave = () => run(connection.leave().then(() => onLeave?.()))
+  const leave = () =>
+    connection
+      .leave()
+      .then(() => onLeave?.())
+      .catch(fail)
 
   return (
     <div className={styles.screen}>
@@ -140,15 +145,17 @@ export function GameScreen({ connection, onLeave }: Props) {
         hostId={game.hostId}
       />
       <TableCenter view={game} />
-      {game.peek && pending?.type !== "reorder" && (
-        <PeekStrip cards={game.peek} />
-      )}
+      {game.peek &&
+        !(pending?.type === "reorder" && pending.playerId === me.id) && (
+          <PeekStrip cards={game.peek} />
+        )}
       <div className={styles.bottom}>
         {pending?.type === "counter-window" && (
           <CounterBanner
             pending={pending}
             view={game}
             offset={offset}
+            busy={busy}
             onCounter={(cardId) => act({ type: "counter", cardId })}
             onPass={() => act({ type: "pass" })}
           />
@@ -165,6 +172,7 @@ export function GameScreen({ connection, onLeave }: Props) {
           turn={turn}
           currentName={current?.name ?? ""}
           held={pending !== null}
+          busy={busy}
           heldHint={pendingHint(game, t)}
           selection={selection}
           turnEndsAt={room.turnEndsAt}
@@ -195,6 +203,7 @@ export function GameScreen({ connection, onLeave }: Props) {
           to={nameOf(pending.to)}
           endsAt={pending.endsAt}
           offset={offset}
+          busy={busy}
           onGive={(cardId) => act({ type: "give", cardId })}
         />
       )}
@@ -209,12 +218,14 @@ export function GameScreen({ connection, onLeave }: Props) {
               : DEFUSE_FALLBACK_MS
           }
           offset={offset}
+          busy={busy}
           onPlace={(position) => act({ type: "place", position })}
         />
       )}
       {pending?.type === "reorder" && pending.playerId === me.id && (
         <ReorderDialog
           cards={game.peek ?? []}
+          busy={busy}
           onReorder={(order) => act({ type: "reorder", order })}
         />
       )}
@@ -222,7 +233,8 @@ export function GameScreen({ connection, onLeave }: Props) {
         <GameOverDialog
           view={game}
           canReplay={game.hostId === me.id}
-          onReplay={() => run(connection.replay())}
+          busy={busy}
+          onReplay={() => start(() => connection.replay())?.catch(fail)}
           onHome={leave}
         />
       )}

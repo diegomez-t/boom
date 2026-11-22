@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { describe, expect, it, vi } from "vitest"
 import { DefuseDialog } from "../components/game/DefuseDialog"
-import { button, click, input, mount } from "./dom"
+import { button, click, input, mount, unmount } from "./dom"
 
 function show(reserveCount: number) {
   const onPlace = vi.fn()
@@ -50,5 +50,15 @@ describe("DefuseDialog", () => {
   it("cannot be dismissed without choosing", async () => {
     const { root } = await show(7)
     expect(button("Fermer", root)).toBeUndefined()
+  })
+
+  it("closes the native dialog when it goes away, to give focus back", async () => {
+    const { root } = await show(7)
+    const dialog = root.querySelector("dialog") as HTMLDialogElement
+    const close = vi.spyOn(dialog, "close")
+    // Opened as a modal by the effect (happy-dom may not track it).
+    dialog.setAttribute("open", "")
+    unmount(root)
+    expect(close).toHaveBeenCalled()
   })
 })

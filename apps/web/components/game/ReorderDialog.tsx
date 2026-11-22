@@ -13,6 +13,8 @@ import styles from "./ReorderDialog.module.css"
 type Props = {
   /** The cards seen with Main Habile, top of the Réserve first. */
   cards: CardView[]
+  /** An action is in flight: buttons wait for it. */
+  busy?: boolean
   /** Card ids, top to bottom. */
   onReorder: (order: string[]) => void
 }
@@ -23,7 +25,7 @@ type Direction = "up" | "down"
  * Main Habile: I put the top of the Réserve back in the order I want, with
  * « monter / descendre » buttons (keyboard and touch, no drag and drop).
  */
-export function ReorderDialog({ cards, onReorder }: Props) {
+export function ReorderDialog({ cards, busy = false, onReorder }: Props) {
   const t = useTranslations()
   const [order, setOrder] = useState(() => cards.map((c) => c.id))
   const [refocus, setRefocus] = useState<{ id: string; dir: Direction }>()
@@ -98,7 +100,11 @@ export function ReorderDialog({ cards, onReorder }: Props) {
         })}
       </ol>
       <div className={styles.actions}>
-        <InkButton variant="primary" onClick={() => onReorder(order)}>
+        <InkButton
+          variant="primary"
+          disabled={busy}
+          onClick={() => onReorder(order)}
+        >
           {t("game.reorder.confirm")}
         </InkButton>
       </div>

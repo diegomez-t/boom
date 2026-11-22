@@ -2,7 +2,13 @@
 
 import { Cross } from "@getpapillon/papicons"
 import { useTranslations } from "next-intl"
-import { type ReactNode, useEffect, useId, useRef } from "react"
+import {
+  type ReactNode,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+} from "react"
 import styles from "./InkDialog.module.css"
 
 type Props = {
@@ -38,6 +44,15 @@ export function InkDialog({
     if (open && !dialog.open) dialog.showModal()
     if (!open && dialog.open) dialog.close()
   }, [open])
+
+  // Unmounted while open (a choice made or timed out): close it while it is
+  // still in the document, so the browser gives focus back where it was.
+  useLayoutEffect(() => {
+    const dialog = ref.current
+    return () => {
+      if (dialog?.open) dialog.close()
+    }
+  }, [])
 
   // The native "close" event is the single source of onClose. When the parent
   // closes via `open`, dialog.close() fires it too, so ignore that echo.

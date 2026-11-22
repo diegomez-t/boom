@@ -16,11 +16,20 @@ type Props = {
   to: string
   endsAt: number
   offset: number
+  /** An action is in flight: buttons wait for it. */
+  busy?: boolean
   onGive: (cardId: string) => void
 }
 
 /** I owe a Tribut: I pick the card to give before the time runs out. */
-export function TributePicker({ hand, to, endsAt, offset, onGive }: Props) {
+export function TributePicker({
+  hand,
+  to,
+  endsAt,
+  offset,
+  busy = false,
+  onGive,
+}: Props) {
   const t = useTranslations("game.tribute")
   const [chosen, setChosen] = useState<string | null>(null)
   // A card that left the hand meanwhile cannot be given.
@@ -47,7 +56,7 @@ export function TributePicker({ hand, to, endsAt, offset, onGive }: Props) {
       <div className={styles.actions}>
         <InkButton
           variant="primary"
-          disabled={!card}
+          disabled={!card || busy}
           onClick={() => card && onGive(card.id)}
         >
           {t("give")}

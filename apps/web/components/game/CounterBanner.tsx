@@ -21,6 +21,8 @@ type Props = {
   pending: Window
   view: GameView
   offset: number
+  /** An action is in flight: buttons wait for it. */
+  busy?: boolean
   /** Plays this Contrordre from my hand. */
   onCounter: (cardId: string) => void
   onPass: () => void
@@ -29,7 +31,10 @@ type Props = {
 /** Stands in for the card's name while translating, to cut the sentence. */
 const MARK = "\u0000"
 
-/** Whoever plays after `id`, skipping the eliminated. */
+/**
+ * Whoever plays after `id`, skipping the eliminated: mirrors the engine's
+ * `nextPlayerAfter` (turn.ts), which Patate Chaude uses to pick its victim.
+ */
 function nextAfter(view: GameView, id: string): string | undefined {
   const seats = view.players
   const index = seats.findIndex((p) => p.id === id)
@@ -91,7 +96,8 @@ function status(pending: Window, view: GameView, t: Translate) {
   const last = pending.counters.at(-1)
   if (!last) return null
   const key = pending.counters.length % 2 === 1 ? "cancelled" : "restored"
-  const name = view.players.find((p) => p.id === last)?.name ?? ""
+  const name =
+    view.players.find((p) => p.id === last)?.name ?? t("game.log.someone")
   return t(`game.counter.${key}.${last === view.viewerId ? "me" : "other"}`, {
     name,
   })
@@ -105,6 +111,7 @@ export function CounterBanner({
   pending,
   view,
   offset,
+  busy = false,
   onCounter,
   onPass,
 }: Props) {
@@ -142,11 +149,12 @@ export function CounterBanner({
           <InkButton
             variant="primary"
             className={styles.ocre}
+            disabled={busy}
             onClick={() => onCounter(contrordre.id)}
           >
             {t("game.counter.counter")}
           </InkButton>
-          <InkButton variant="ghost" onClick={onPass}>
+          <InkButton variant="ghost" disabled={busy} onClick={onPass}>
             {t("game.counter.pass")}
           </InkButton>
         </span>

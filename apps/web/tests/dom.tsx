@@ -29,6 +29,14 @@ export async function mount(node: ReactNode): Promise<HTMLElement> {
   return element
 }
 
+/** Unmounts what `mount` rendered into `element`. */
+export function unmount(element: HTMLElement) {
+  const index = mounted.findIndex((m) => m.element === element)
+  const [entry] = mounted.splice(index, 1)
+  act(() => entry?.root.unmount())
+  element.remove()
+}
+
 /** The button whose accessible label or text is exactly `name`. */
 export function button(name: string, within: ParentNode = document) {
   return [...within.querySelectorAll("button")].find(

@@ -14,6 +14,8 @@ type Props = {
   /** The time given to choose (the turn's duration): a full ring. */
   totalMs: number
   offset: number
+  /** An action is in flight: buttons wait for it. */
+  busy?: boolean
   /** 0 = on top, reserveCount = at the bottom. */
   onPlace: (position: number) => void
 }
@@ -24,6 +26,7 @@ export function DefuseDialog({
   endsAt,
   totalMs,
   offset,
+  busy = false,
   onPlace,
 }: Props) {
   const t = useTranslations("game.defuse")
@@ -83,7 +86,11 @@ export function DefuseDialog({
         ))}
       </div>
       <div className={styles.actions}>
-        <InkButton variant="primary" onClick={() => onPlace(position)}>
+        <InkButton
+          variant="primary"
+          disabled={busy}
+          onClick={() => onPlace(position)}
+        >
           {t("place")}
         </InkButton>
       </div>
