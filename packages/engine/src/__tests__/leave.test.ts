@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { Game } from "../Game.js"
 import { GameError } from "../GameError.js"
+import type { Player } from "../Player.js"
 import { rigGame } from "./helpers.js"
 
 function total(game: ReturnType<typeof rigGame>["game"]): number {
@@ -219,6 +220,80 @@ describe("leaving mid-game", () => {
     expect(game.eliminationOrder).toEqual(["p2"])
     game.backToLobby()
     expect(game.players.map((p) => p.id)).toEqual(["p1"])
+  })
+})
+
+describe("host hand-over in a running or finished game", () => {
+  it("skips bots and away players when the host leaves", () => {
+    const { game } = rigGame({
+      players: 4,
+      hands: {},
+      reserve: ["planque"],
+      bots: ["p2"],
+    })
+    game.setAway("p3", true)
+    game.removePlayer("p1")
+    expect(game.hostId).toBe("p4")
+  })
+
+  it("prefers a player still in the game over an eliminated one", () => {
+    const { game } = rigGame({ players: 4, hands: {}, reserve: ["planque"] })
+    ;(game.getPlayerById("p2") as Player).eliminated = true
+    game.removePlayer("p1")
+    expect(game.hostId).toBe("p3")
+  })
+
+  it("an eliminated human still present can be host to replay", () => {
+    const { game } = rigGame({
+      players: 3,
+      hands: {},
+      reserve: ["planque"],
+      bots: ["p2"],
+    })
+    ;(game.getPlayerById("p3") as Player).eliminated = true
+    game.removePlayer("p1")
+    expect(game.status).toBe("finished")
+    expect(game.hostId).toBe("p3")
+  })
+
+  it("falls back to an away human, else keeps the host", () => {
+    const a = rigGame({
+      players: 3,
+      hands: {},
+      reserve: ["planque"],
+      bots: ["p2"],
+    })
+    a.game.setAway("p3", true)
+    a.game.removePlayer("p1")
+    expect(a.game.hostId).toBe("p3")
+
+    const b = rigGame({
+      players: 3,
+      hands: {},
+      reserve: ["planque"],
+      bots: ["p2", "p3"],
+    })
+    b.game.removePlayer("p1")
+    expect(b.game.hostId).toBe("p1")
+  })
+
+  it("an away host hands over mid-game and at the end", () => {
+    const playing = rigGame({
+      players: 3,
+      hands: {},
+      reserve: ["planque"],
+      bots: ["p2"],
+    })
+    playing.game.setAway("p1", true)
+    expect(playing.game.hostId).toBe("p3")
+    playing.game.setAway("p1", false)
+    expect(playing.game.hostId).toBe("p3")
+
+    const finished = rigGame({ players: 3, hands: {}, reserve: ["planque"] })
+    finished.game.removePlayer("p3")
+    finished.game.status = "finished"
+    finished.game.setAway("p1", true)
+    expect(finished.game.hostId).toBe("p2")
   })
 })
 
