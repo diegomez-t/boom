@@ -109,19 +109,16 @@ describe("LocalConnection", () => {
   })
 
   it("a not-your-turn action is rejected with ConnectionError(not-your-turn)", async () => {
+    // rng 0.99 seats the last bot first: the deal decides nothing else here.
     const conn = createLocalConnection({
       profile,
       botCount: 2,
       settings: { turnDuration: 0 },
       storage: memoryStorage(),
       timing,
+      rng: () => 0.99,
     })
-    for (let i = 0; i < 100; i++) {
-      if (latest(conn).game.currentPlayerId !== "me") break
-      await conn.act({ type: "draw" })
-      await vi.advanceTimersByTimeAsync(25)
-    }
-    expect(latest(conn).game.currentPlayerId).not.toBe("me")
+    expect(latest(conn).game.currentPlayerId).toBe("bot-2")
     await expect(conn.act({ type: "draw" })).rejects.toMatchObject({
       name: "ConnectionError",
       code: "not-your-turn",

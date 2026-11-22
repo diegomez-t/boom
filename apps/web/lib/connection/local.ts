@@ -6,6 +6,7 @@ import {
   GameError,
   type GameState,
   Player,
+  type Rng,
   type SettingsUpdate,
 } from "@boom/engine"
 import { BOT_NAMES, type RoomState, randomAvatar } from "@boom/protocol"
@@ -31,7 +32,7 @@ export function nextBot(ids: string[]) {
   return { id: `bot-${n}`, name: BOT_NAMES[(n - 1) % BOT_NAMES.length] }
 }
 
-const gameDeps = { rng: webRng, clock: () => Date.now() }
+const clock = () => Date.now()
 
 class LocalConnection implements GameConnection {
   readonly playerId = HUMAN_ID
@@ -61,7 +62,7 @@ class LocalConnection implements GameConnection {
     this.driver = new GameDriver(host, {
       timers: browserTimers,
       botDelayMs: timing.botDelayMs,
-      rng: webRng,
+      rng: game.rng,
     })
     this.driver.schedule()
   }
@@ -166,9 +167,16 @@ export function createLocalConnection(p: {
   settings: SettingsUpdate
   storage?: Storage
   timing?: Timing
+  /** Tests only: a fixed random source for the deal, the first player, the bots. */
+  rng?: Rng
 }): GameConnection {
   const storage = p.storage ?? defaultStorage()
-  const game = new Game({ code: SOLO_CODE, hostId: HUMAN_ID, ...gameDeps })
+  const game = new Game({
+    code: SOLO_CODE,
+    hostId: HUMAN_ID,
+    rng: p.rng ?? webRng,
+    clock,
+  })
   game.updateSettings(p.settings)
   game.addPlayer(new Player({ id: HUMAN_ID, ...p.profile, isBot: false }))
   for (let i = 1; i <= p.botCount; i++) {
@@ -191,7 +199,7 @@ export function createLocalConnection(p: {
 function parseSave(value: unknown): Game | null {
   if (typeof value !== "object" || value === null) return null
   try {
-    const game = Game.fromState(value as GameState, gameDeps)
+    const game = Game.fromState(value as GameState, { rng: webRng, clock })
     const valid =
       game.isPlaying() &&
       game.getPlayerById(HUMAN_ID) !== undefined &&
