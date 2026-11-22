@@ -1,6 +1,6 @@
 "use client"
 
-import type { SettingsUpdate } from "@boom/engine"
+import type { GameView, SettingsUpdate } from "@boom/engine"
 import { ArrowLeft, Gears, Play } from "@getpapillon/papicons"
 import { useTranslations } from "next-intl"
 import { useEffect, useState } from "react"
@@ -32,6 +32,8 @@ export function SoloSetup() {
   const [profile, setProfile] = useState<Profile | null>(null)
   const [saved, setSaved] = useState(false)
   const [connection, setConnection] = useState<GameConnection | null>(null)
+  // Bumped for each new game: a fresh game screen, nothing kept from the last.
+  const [round, setRound] = useState(0)
   const [botCount, setBotCount] = useState(DEFAULT_BOTS)
   const [settings, setSettings] = useState<SettingsUpdate>({})
   const [editingProfile, setEditingProfile] = useState(false)
@@ -47,25 +49,31 @@ export function SoloSetup() {
   // The live connection is disposed on unmount or when replaced, nowhere else.
   useEffect(() => () => connection?.dispose(), [connection])
 
+  if (!profile) return null
+
+  const play = (botCount: number, settings: SettingsUpdate) => {
+    setConnection(createLocalConnection({ profile, botCount, settings }))
+    setRound((n) => n + 1)
+  }
+
   if (connection) {
     return (
       <main>
-        <GameScreen connection={connection} onLeave={() => router.push("/")} />
+        <GameScreen
+          key={round}
+          connection={connection}
+          onLeave={() => router.push("/")}
+          onPlayAgain={(game: GameView) =>
+            play(game.players.length - 1, { ...game.settings })
+          }
+        />
       </main>
     )
   }
-  if (!profile) return null
 
   // The table seats exactly me and the bots (the default 6 places would
   // turn the 6th bot away).
-  const start = () =>
-    setConnection(
-      createLocalConnection({
-        profile,
-        botCount,
-        settings: { ...settings, maxPlayers: botCount + 1 },
-      }),
-    )
+  const start = () => play(botCount, { ...settings, maxPlayers: botCount + 1 })
 
   const resume = () => {
     const resumed = resumeLocalConnection({})

@@ -140,7 +140,8 @@ class LocalConnection implements GameConnection {
   /** Persist, plan the next automatic step, then tell the listeners. */
   private commit() {
     if (this.disposed) return
-    if (this.game.isFinished()) removeSave(this.storage)
+    // Once over for me, there is nothing left to resume.
+    if (!resumable(this.game)) removeSave(this.storage)
     else writeJson(SOLO_SAVE_KEY, this.game.toState(), this.storage)
     this.driver.schedule()
     const state = this.state()
@@ -190,6 +191,12 @@ export function createLocalConnection(p: {
   return new LocalConnection(game, storage, p.timing ?? DEFAULT_TIMING)
 }
 
+/** A game in progress where I still play. */
+function resumable(game: Game): boolean {
+  const me = game.getPlayerById(HUMAN_ID)
+  return game.isPlaying() && me !== undefined && !me.eliminated
+}
+
 /**
  * A save is only a game in progress with the human still in it, that the
  * game screen can show (an older shape may lack fields the view needs).
@@ -198,11 +205,7 @@ function parseSave(value: unknown): Game | null {
   if (typeof value !== "object" || value === null) return null
   try {
     const game = Game.fromState(value as GameState, { rng: webRng, clock })
-    const valid =
-      game.isPlaying() &&
-      game.getPlayerById(HUMAN_ID) !== undefined &&
-      game.players.length >= 2
-    if (!valid) return null
+    if (!resumable(game) || game.players.length < 2) return null
     game.toView(HUMAN_ID)
     return game
   } catch {

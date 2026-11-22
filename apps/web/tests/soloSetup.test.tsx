@@ -3,11 +3,13 @@ import { act } from "react"
 import { describe, expect, it, vi } from "vitest"
 import { SoloSetup } from "../components/solo/SoloSetup"
 import { button, click, mount } from "./dom"
+import { gameView } from "./views"
 
 const local = vi.hoisted(() => ({
   createLocalConnection: vi.fn(),
   hasSoloSave: () => false,
   router: { push: () => {}, replace: () => {} },
+  screen: null as null | Record<string, unknown>,
 }))
 
 vi.mock("@/i18n/navigation", () => ({
@@ -27,7 +29,12 @@ vi.mock("@/lib/connection/local", () => ({
   hasSoloSave: local.hasSoloSave,
   resumeLocalConnection: () => null,
 }))
-vi.mock("@/components/game/GameScreen", () => ({ GameScreen: () => null }))
+vi.mock("@/components/game/GameScreen", () => ({
+  GameScreen: (props: Record<string, unknown>) => {
+    local.screen = props
+    return null
+  },
+}))
 
 describe("SoloSetup", () => {
   it("seats every bot: 9 bots make a table of 10", async () => {
@@ -43,6 +50,26 @@ describe("SoloSetup", () => {
       expect.objectContaining({
         botCount: 9,
         settings: expect.objectContaining({ maxPlayers: 10 }),
+      }),
+    )
+  })
+
+  it("« Rejouer » once out starts a new game at the same table", async () => {
+    local.createLocalConnection.mockReturnValue({ dispose: () => {} })
+    const root = await mount(<SoloSetup />)
+    await act(async () => {})
+    await click(button("Commencer", root))
+    local.createLocalConnection.mockClear()
+
+    const view = gameView({
+      settings: { visibility: "private", turnDuration: 15, maxPlayers: 4 },
+    })
+    const playAgain = local.screen?.onPlayAgain as (game: typeof view) => void
+    await act(async () => playAgain(view))
+    expect(local.createLocalConnection).toHaveBeenCalledWith(
+      expect.objectContaining({
+        botCount: 3,
+        settings: { visibility: "private", turnDuration: 15, maxPlayers: 4 },
       }),
     )
   })
