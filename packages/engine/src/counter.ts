@@ -2,6 +2,7 @@ import { COUNTER_WINDOW_MS } from "./constants.js"
 import { applyEffect } from "./effects.js"
 import type { Game } from "./Game.js"
 import { GameError } from "./GameError.js"
+import { addLog } from "./log.js"
 import type { Play } from "./pending.js"
 import { activePlayers } from "./turn.js"
 
@@ -41,6 +42,7 @@ export function counter(game: Game, playerId: string, cardId: string): void {
   if (!player || index === -1) throw new GameError("card-not-in-hand")
   const [card] = player.hand.splice(index, 1)
   game.ashes.push(card as (typeof game.ashes)[number])
+  addLog(game, { type: "countered", by: playerId })
   pending.counters.push(playerId)
   pending.passed = []
   pending.eligible = eligibleAfter(game, playerId)
@@ -68,7 +70,10 @@ export function closeWindow(game: Game): void {
   }
   game.pending = null
   // Odd number of counters: the play is cancelled; even: it applies.
-  if (pending.counters.length % 2 === 1) return
+  if (pending.counters.length % 2 === 1) {
+    addLog(game, { type: "cancelled" })
+    return
+  }
   resolveEffect(game, pending.play)
 }
 

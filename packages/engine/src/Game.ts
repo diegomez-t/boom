@@ -9,14 +9,16 @@ import {
 import { closeWindow, counter, pass } from "./counter.js"
 import { expireTribute, giveTribute, reorderTop } from "./effects.js"
 import { GameError } from "./GameError.js"
+import type { LogEntry } from "./log.js"
 import { Player } from "./Player.js"
 import type { Pending } from "./pending.js"
 import { startPlay } from "./play.js"
 import { type Clock, pickIndex, type Rng } from "./rng.js"
 import { Settings, type SettingsUpdate } from "./Settings.js"
 import { setUpTable } from "./setup.js"
-import { drawCard, expireDefuse, placeMegaPetard } from "./turn.js"
-import type { GameState, LogEntry, Peeks } from "./types.js"
+import { drawCard, eliminate, expireDefuse, placeMegaPetard } from "./turn.js"
+import type { GameState, Peeks } from "./types.js"
+import { buildView, type GameView } from "./view.js"
 
 export type GameDeps = { rng?: Rng; clock?: Clock }
 
@@ -128,15 +130,53 @@ export class Game {
   }
 
   removePlayer(playerId: string): void {
-    // Task 8 replaces this with elimination/forfeit handling during a game.
-    if (!this.isInLobby()) throw new GameError("game-started")
     const index = this.players.findIndex((p) => p.id === playerId)
     if (index === -1) throw new GameError("player-not-found")
-    this.players.splice(index, 1)
-    if (this.hostId === playerId && this.players.length > 0) {
-      const next = this.players[index % this.players.length] as Player
-      this.hostId = next.id
+    if (!this.isPlaying()) {
+      this.players.splice(index, 1)
+      if (this.hostId === playerId && this.players.length > 0) {
+        const next = this.players[index % this.players.length] as Player
+        this.hostId = next.id
+      }
+      return
     }
+    // Mid-game the seat stays (eliminated) so seat order and history hold.
+    const leaver = this.players[index] as Player
+    if (!leaver.eliminated) {
+      eliminate(this, playerId, "left")
+      this.settlePendingAfterLeave(playerId)
+    }
+    if (this.hostId === playerId) {
+      const n = this.players.length
+      const others = Array.from(
+        { length: n - 1 },
+        (_, i) => this.players[(index + 1 + i) % n] as Player,
+      )
+      const next = others.find((p) => !p.eliminated) ?? others[0]
+      if (next) this.hostId = next.id
+    }
+  }
+
+  // The current player's departure is settled by eliminate (turn passes and
+  // the pending action is cleared); only awaited bystanders remain here.
+  private settlePendingAfterLeave(playerId: string): void {
+    const pending = this.pending
+    if (!pending) return
+    if (pending.type === "tribute" && pending.from === playerId) {
+      this.pending = null
+      return
+    }
+    if (pending.type === "counter-window") {
+      pending.eligible = pending.eligible.filter((id) => id !== playerId)
+      pending.passed = pending.passed.filter((id) => id !== playerId)
+      if (pending.eligible.every((id) => pending.passed.includes(id))) {
+        closeWindow(this)
+      }
+    }
+  }
+
+  toView(viewerId: string): GameView {
+    return buildView(this, viewerId)
   }
 
   setAway(playerId: string, away: boolean): void {

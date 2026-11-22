@@ -1,11 +1,10 @@
 import type { Card } from "./cards.js"
 import type { GameStatus } from "./constants.js"
+import type { LogEntry } from "./log.js"
 import type { PlayerState } from "./Player.js"
 import type { Pending } from "./pending.js"
 import type { SettingsState } from "./Settings.js"
 
-// Placeholders refined by later tasks.
-export type LogEntry = unknown
 export type Peeks = Record<string, string[]>
 
 export type GameState = {
