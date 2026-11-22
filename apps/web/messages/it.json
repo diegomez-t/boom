@@ -980,7 +980,7 @@
           },
           {
             "q": "Faut-il créer un compte ou installer quelque chose ?",
-            "a": "Non. Boom se joue dans le navigateur, sur ordinateur comme sur téléphone, en français, anglais, espagnol et italien. Ton pseudo et ton avatar restent dans ton navigateur."
+            "a": "Non, rien d'obligatoire. Boom se joue dans le navigateur, sur ordinateur comme sur téléphone, en français, anglais, espagnol et italien. Si tu veux, tu peux l'installer comme une application : sur Android ou ordinateur, utilise le bouton « Installer l'application » de l'accueil (ou le menu de ton navigateur) ; sur iPhone et iPad, touche Partager puis « Sur l'écran d'accueil ». Ton pseudo et ton avatar restent dans ton navigateur."
           },
           {
             "q": "Comment signaler un problème ou un pseudo ?",
@@ -1124,6 +1124,11 @@
               "Ton choix de ne plus voir la proposition d'installer l'application",
               "Ne pas te la proposer à nouveau",
               "Dans ton navigateur (stockage local, <code>boom:installDismissed</code>), jusqu'à ce que tu l'effaces"
+            ],
+            [
+              "Les pages que tu as visitées, les fichiers du jeu, les icônes et les avatars (cache du service worker, pour que le jeu démarre plus vite et que la partie solo s'ouvre sans connexion)",
+              "Faire démarrer le jeu plus vite, et ouvrir une page déjà visitée sans connexion",
+              "Dans ton navigateur uniquement, jamais envoyés ailleurs, jusqu'à ce que tu effaces les données du site (réglages du navigateur)"
             ],
             [
               "Pseudo, avatar et jeton de session, puis les coups joués pendant une partie en ligne",
@@ -1318,5 +1323,14 @@
       ],
       "faqLink": "Toutes les questions"
     }
+  },
+  "install": {
+    "button": "Installer l'application",
+    "iosTitle": "Installe Boom sur ton écran d'accueil",
+    "iosText": "Joue en plein écran, comme avec une application :",
+    "shareStep": "touche Partager",
+    "homeStep": "puis « Sur l'écran d'accueil ».",
+    "moreMenu": "Sur iOS 26, Partager se trouve dans le menu « ••• » de Safari.",
+    "close": "Fermer"
   }
 }
