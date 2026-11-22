@@ -1,0 +1,65 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  width: 100%;
+  max-width: var(--card-width);
+  padding: var(--space-5);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: calc(var(--space-2) * -1) 0 0 calc(var(--space-3) * -1);
+}
+
+.back {
+  flex: none;
+  width: 44px;
+  padding: 0;
+  color: var(--ink-muted);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+.resume {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-bottom: var(--space-5);
+  border-bottom: 1.5px dashed var(--line);
+}
+
+.hint {
+  margin: 0;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1.5px dashed var(--line);
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+/* Buttons stay narrower than the card, centred in it. */
+.card > button,
+.resume > button {
+  align-self: center;
+  width: 100%;
+  max-width: var(--control-width);
+}

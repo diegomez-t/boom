@@ -9,7 +9,8 @@
     "dev": "turbo run dev",
     "build": "turbo run build",
     "test": "turbo run test",
-    "biome:check": "biome check ."
+    "biome:check": "biome check .",
+    "check:styles": "turbo run check:styles"
   },
   "devDependencies": {
     "@biomejs/biome": "2.3.5",

@@ -1,0 +1,51 @@
+.kinds {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kind {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  width: 100%;
+  height: 100%;
+  padding: var(--space-2) var(--space-1);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-title);
+  font-size: 0.8125rem;
+  line-height: 1.15;
+  text-align: center;
+  cursor: pointer;
+  transition: box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.kind:hover {
+  box-shadow: 2px 2px 0 var(--line);
+}
+
+.kind:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.drawing {
+  width: 52px;
+}
+
+@media (max-width: 640px) {
+  .kinds {
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  }
+
+  .drawing {
+    width: 44px;
+  }
+}

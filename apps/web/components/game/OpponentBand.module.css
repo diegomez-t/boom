@@ -1,0 +1,35 @@
+.band {
+  /* Room above the chips for their labels, and beside them for the shadow. */
+  margin: 0 calc(-1 * var(--space-4));
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+
+.list {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 12px var(--space-4) var(--space-2);
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex: 1 0 150px;
+  max-width: 240px;
+}
+
+.item > * {
+  flex: 1;
+}
+
+@media (max-width: 640px) {
+  .list {
+    gap: 6px;
+  }
+
+  .item {
+    flex: 0 0 auto;
+  }
+}

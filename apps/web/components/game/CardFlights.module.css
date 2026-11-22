@@ -1,0 +1,37 @@
+/* Out of the screen's flow: flights are placed in viewport pixels. */
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Invisible until its flight places it (the keyframes show it). */
+.ghost {
+  --card-width: 84px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* Above the card it covers on the Tas de cendres (data-under). */
+  z-index: 1;
+  display: block;
+  width: var(--card-width);
+  opacity: 0;
+  transform-origin: 0 0;
+}
+
+/* A card in flight sits above the table. */
+.ghost > * {
+  display: block;
+  filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.28));
+}
+
+/* The card that was on top of the Tas de cendres, lying where it was. */
+.ghost[data-under] {
+  z-index: 0;
+}
+
+.ghost[data-under] > * {
+  filter: drop-shadow(0 3px 6px rgb(0 0 0 / 0.16));
+}

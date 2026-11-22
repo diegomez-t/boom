@@ -1,0 +1,56 @@
+.avatar {
+  --_size: 40px;
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  width: var(--_size);
+  height: var(--_size);
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.avatar[data-size="sm"] {
+  --_size: 28px;
+}
+
+.avatar[data-size="lg"] {
+  --_size: 72px;
+}
+
+/* Turn marker: the hard offset shadow of the validated look. */
+.avatar[data-active] {
+  box-shadow: 3px 3px 0 var(--line);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.initial {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-title);
+  font-size: calc(var(--_size) * 0.5);
+  line-height: 1;
+}
+
+.badge {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+}

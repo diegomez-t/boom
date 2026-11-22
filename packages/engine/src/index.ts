@@ -1,6 +1,7 @@
 export * from "./actions.js"
 export * from "./bot/index.js"
 export * from "./cards.js"
+export { classifyPlay } from "./combos.js"
 export * from "./constants.js"
 export * from "./deck.js"
 export * from "./driver/index.js"

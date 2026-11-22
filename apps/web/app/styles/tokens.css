@@ -1,0 +1,75 @@
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  /* Encre sur papier */
+  --table: #fbfaf6;
+  --paper: #fbfaf6;
+  --ink: #151515;
+  --ink-muted: #5c5a53;
+  --line: #151515;
+  --btn-bg: #151515;
+  --btn-ink: #fbfaf6;
+  --family-danger: #c8321e;
+  --family-salut: #2f7d4a;
+  --family-esquive: #d9771f;
+  --family-reserve: #2a5aa8;
+  --family-vol: #7a3e8f;
+  --family-annulation: #9a7a1e;
+  /* Coloured text: darker where the family colour is under 4.5:1 on paper. */
+  --family-danger-text: #c8321e;
+  --family-salut-text: #2f7d4a;
+  --family-esquive-text: #a8560f;
+  --family-reserve-text: #2a5aa8;
+  --family-vol-text: #7a3e8f;
+  --family-annulation-text: #7d6316;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  /* Table de nuit, cartes sur papier sombre */
+  --table: #16181d;
+  --paper: #1f2229;
+  --ink: #ece3cf;
+  --ink-muted: #a69f8e;
+  --line: #ece3cf;
+  --btn-bg: #ece3cf;
+  --btn-ink: #16181d;
+  --family-danger: #ee6a55;
+  --family-salut: #58b97a;
+  --family-esquive: #f0a050;
+  --family-reserve: #6f9be0;
+  --family-vol: #b57fc8;
+  --family-annulation: #d4b04a;
+  --family-danger-text: #ee6a55;
+  --family-salut-text: #58b97a;
+  --family-esquive-text: #f0a050;
+  --family-reserve-text: #6f9be0;
+  --family-vol-text: #b57fc8;
+  --family-annulation-text: #d4b04a;
+}
+
+:root {
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --page-width: 960px;
+  /* Pages outside the table: one card, and controls narrower than it. */
+  --card-width: 560px;
+  --control-width: 320px;
+  --dur-fast: 120ms;
+  --dur-base: 240ms;
+  --dur-slow: 480ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-title: "IM Fell English SC", Georgia, serif;
+  --font-text: "IM Fell English", Georgia, serif;
+  /* Dark ink on a filled family colour (labels), in both themes. */
+  --on-family: #151515;
+}

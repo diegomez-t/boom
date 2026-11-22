@@ -1,0 +1,12 @@
+.panel {
+  padding: var(--space-4);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Raised: the same ink line with a hard offset shadow. */
+.panel[data-level="raised"] {
+  box-shadow: 3px 3px 0 var(--line);
+}

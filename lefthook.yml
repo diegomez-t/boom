@@ -3,3 +3,5 @@ pre-commit:
     biome:
       run: pnpm biome check --write --staged --no-errors-on-unmatched
       stage_fixed: true
+    styles:
+      run: pnpm check:styles

@@ -1,0 +1,204 @@
+/* A card: an SVG drawn in ink on paper, one family colour (--accent). */
+.card {
+  /* --card-width, set by a parent, overrides every size (hand, table). */
+  --_width: var(--card-width, 112px);
+  --accent: var(--ink);
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--_width);
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--_width) * 0.07);
+  background: none;
+  color: var(--ink);
+  filter: drop-shadow(0 3px 6px rgb(0 0 0 / 0.16));
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.card[data-size="sm"] {
+  --_width: var(--card-width, 64px);
+}
+
+.card[data-size="lg"] {
+  --_width: var(--card-width, 168px);
+}
+
+.card[data-family="danger"] {
+  --accent: var(--family-danger);
+}
+
+.card[data-family="salut"] {
+  --accent: var(--family-salut);
+}
+
+.card[data-family="esquive"] {
+  --accent: var(--family-esquive);
+}
+
+.card[data-family="reserve"] {
+  --accent: var(--family-reserve);
+}
+
+.card[data-family="vol"] {
+  --accent: var(--family-vol);
+}
+
+.card[data-family="annulation"] {
+  --accent: var(--family-annulation);
+}
+
+/* Camelotes and Fourre-Tout stay in ink only. */
+.card[data-family="camelote"] {
+  --accent: var(--ink);
+}
+
+.card[data-selected] {
+  transform: translateY(-14%);
+}
+
+button.card {
+  cursor: pointer;
+}
+
+button.card:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+button.card:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+@media (hover: hover) {
+  button.card:not(:disabled):not([data-selected]):hover {
+    transform: translateY(-5%);
+  }
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Frame */
+
+.face {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2.6;
+}
+
+.rule {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.pip {
+  fill: var(--accent);
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+
+.name {
+  fill: var(--ink);
+  font-family: var(--font-title);
+}
+
+.spark {
+  fill: var(--ink);
+  font-size: 18px;
+}
+
+/* Drawing classes: every colour reads --ink, --paper or --accent. */
+
+.line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ink {
+  fill: var(--ink);
+}
+
+.paper {
+  fill: var(--paper);
+}
+
+.paperStroke {
+  stroke: var(--paper);
+}
+
+.accent {
+  fill: var(--accent);
+}
+
+.accentStroke {
+  fill: none;
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hatch {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+.lettering {
+  font-family: var(--font-title);
+}
+
+/* Back: hatched lattice and a red BOOM medallion */
+
+.back {
+  --accent: var(--family-danger);
+  isolation: isolate;
+}
+
+/* A pile of more than one card shows two edges behind the top one. */
+.back[data-stack]::before,
+.back[data-stack]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1.5px solid var(--ink);
+  border-radius: inherit;
+  background: var(--paper);
+}
+
+.back[data-stack]::before {
+  transform: translate(3px, 3px);
+}
+
+.back[data-stack]::after {
+  z-index: -2;
+  transform: translate(6px, 6px);
+}
+
+.count {
+  position: absolute;
+  right: -8px;
+  bottom: -8px;
+  display: grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  border: 1.5px solid var(--ink);
+  border-radius: 15px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-title);
+  font-size: 15px;
+  line-height: 1;
+}
