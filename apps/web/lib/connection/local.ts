@@ -104,9 +104,12 @@ class LocalConnection implements GameConnection {
     })
   }
 
+  /**
+   * Like online, leaving only steps away: the save stays for « Reprendre ».
+   * It goes when the game ends, once I am out, or with a new solo game.
+   */
   async leave() {
     this.dispose()
-    removeSave(this.storage)
   }
 
   dispose() {

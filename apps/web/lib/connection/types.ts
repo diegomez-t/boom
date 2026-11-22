@@ -22,6 +22,7 @@ export interface GameConnection {
   removeBot(botId: string): Promise<void>
   start(): Promise<void>
   replay(): Promise<void>
+  /** From the menu. Online gives the seat up; solo keeps the save to resume. */
   leave(): Promise<void>
   dispose(): void
 }
