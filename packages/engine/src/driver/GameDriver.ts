@@ -20,6 +20,12 @@ export type DriverOptions = {
 }
 
 type Step = { key: string; handle: TimerHandle }
+// Consecutive failed acts of one player at one decision point.
+type Failures = { key: string; count: number }
+
+// Failed acts at one decision point after which the driver draws for a player
+// whose own turn it is: drawing is always allowed there.
+const FAILURES_BEFORE_DRAW = 3
 // Once fired, a deadline gets no second shot unless the engine says it is early.
 type Deadline = { key: string; handle: TimerHandle; fired: boolean }
 
@@ -44,8 +50,10 @@ export class GameDriver {
   private readonly timers: Timers
   private readonly botDelayMs: [number, number]
   private readonly rng: Rng
-  private readonly bot: Bot
+  // One bot per seat: a bot's memory can never mix seats.
+  private readonly bots = new Map<string, Bot>()
   private readonly steps = new Map<string, Step>()
+  private readonly failures = new Map<string, Failures>()
   private deadline: Deadline | null = null
   // The turn the timer belongs to, its time left while paused, the running
   // timer, and the last turn whose timer ran out.
@@ -60,7 +68,6 @@ export class GameDriver {
     this.timers = options.timers
     this.botDelayMs = options.botDelayMs
     this.rng = options.rng
-    this.bot = new Bot({ rng: options.rng })
   }
 
   // To call after every change of state.
@@ -174,18 +181,46 @@ export class GameDriver {
       return
     }
     try {
-      // The action comes from the current view, never from the game.
-      const action = this.bot.decide(game.toView(playerId))
+      const action = this.fallsBackToDraw(playerId, key)
+        ? ({ type: "draw" } as const)
+        : // The action comes from the current view, never from the game.
+          this.botFor(playerId).decide(game.toView(playerId))
       if (!action) {
         // A player who must act always has a move: the game could stall.
         console.error(`driver: no move for ${playerId} who must act at ${key}`)
         return
       }
       this.host.act(playerId, action)
+      this.failures.delete(playerId)
     } catch (error) {
       console.error(`driver: step for ${playerId} failed`, error)
+      const failed = this.failures.get(playerId)
+      const count = failed?.key === key ? failed.count + 1 : 1
+      this.failures.set(playerId, { key, count })
       this.schedule()
     }
+  }
+
+  private botFor(playerId: string): Bot {
+    let bot = this.bots.get(playerId)
+    if (!bot) {
+      bot = new Bot({ rng: this.rng })
+      this.bots.set(playerId, bot)
+    }
+    return bot
+  }
+
+  // Outside the player's own turn, the deadlines settle windows and tributes:
+  // the bot's own move is retried until then.
+  private fallsBackToDraw(playerId: string, key: string): boolean {
+    const game = this.host.game
+    const failed = this.failures.get(playerId)
+    return (
+      failed?.key === key &&
+      failed.count >= FAILURES_BEFORE_DRAW &&
+      game.currentPlayerId === playerId &&
+      !game.pending
+    )
   }
 
   private scheduleDeadline(key: string): void {
