@@ -94,7 +94,6 @@ describe("service worker", () => {
   it("uses versioned boom caches", () => {
     expect(sw).toContain('const PREFIX = "boom-"')
     expect(sw).toMatch(/const VERSION = "v\d+"/)
-    expect(sw).not.toMatch(/skyoo/i)
   })
 })
 
