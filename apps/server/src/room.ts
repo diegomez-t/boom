@@ -89,8 +89,6 @@ export class Room {
     const seat = this.game.getPlayerById(session.playerId)
     // Leaving a running game is final: the seat stays only for the record.
     if (seat?.left) throw new RoomError("game-started")
-    clearTimeout(session.awayTimer)
-    session.awayTimer = undefined
     if (seat) {
       this.game.setAway(session.playerId, false)
     } else {
@@ -103,6 +101,10 @@ export class Room {
         }),
       )
     }
+    // Only now is the seat secured: a failed join leaves an absence under
+    // way untouched.
+    clearTimeout(session.awayTimer)
+    session.awayTimer = undefined
     session.gameCode = this.code
     const channel = playerChannel(this.code, session.playerId)
     for (const id of session.sockets) this.io.in(id).socketsJoin(channel)
