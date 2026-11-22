@@ -214,6 +214,13 @@ describe("GameScreen", () => {
     expect(lines[4]?.textContent).toBe("Lina joue Colis Piégé sur toi.")
   })
 
+  it("has a heading for the page, read but not shown", async () => {
+    await mount(fakeConnection(async () => {}))
+    const heading = screen().querySelector("h1")
+    expect(heading?.textContent).toBe("Boom — partie en cours")
+    expect(heading?.classList.contains("visually-hidden")).toBe(true)
+  })
+
   it("plays a selection that needs no target", async () => {
     const connection = fakeConnection(async () => {})
     await mount(connection)

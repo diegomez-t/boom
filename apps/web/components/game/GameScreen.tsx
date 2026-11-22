@@ -176,6 +176,7 @@ export function GameScreen({
 
   return (
     <div className={styles.screen}>
+      <h1 className="visually-hidden">{t("game.heading")}</h1>
       <GameHeader odds={drawOdds(game)} onLeave={leave} />
       <OpponentBand
         players={opponents(game.players, me.id)}
