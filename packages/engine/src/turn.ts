@@ -19,6 +19,8 @@ export function nextPlayerAfter(game: Game, playerId: string): Player {
 }
 
 export function passTurnTo(game: Game, playerId: string, owed: number): void {
+  // The player whose turn ends stops seeing the top of the reserve.
+  if (game.currentPlayerId) delete game.peeks[game.currentPlayerId]
   game.currentPlayerId = playerId
   game.turnsOwed = owed
   game.turnNumber += 1
