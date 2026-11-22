@@ -36,6 +36,16 @@ describe("avatars", () => {
     expect(new Set(contents).size).toBe(12)
   })
 
+  it("names each face in every language", () => {
+    expect(AVATARS.find((a) => a.id === "face-07")?.name).toEqual({
+      fr: "Visage 7",
+      en: "Face 7",
+      es: "Cara 7",
+      it: "Volto 7",
+    })
+    expect(AVATARS.find((a) => a.id === "bot")?.name.it).toBe("Bot")
+  })
+
   it("avatarHue is stable and within 0..11", () => {
     for (const seed of ["", "Ada", "Zoé", "face-01", "x".repeat(200)]) {
       const hue = avatarHue(seed)
