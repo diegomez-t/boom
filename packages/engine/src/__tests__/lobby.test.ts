@@ -3,8 +3,8 @@ import { Game } from "../Game.js"
 import { GameError } from "../GameError.js"
 import { Player } from "../Player.js"
 
-const mk = (id: string) =>
-  new Player({ id, name: id, avatar: "a", isBot: false })
+const mk = (id: string, isBot = false) =>
+  new Player({ id, name: id, avatar: "a", isBot })
 
 function lobby(n: number): Game {
   const game = new Game({ code: "ABCD", hostId: "p1" })
@@ -53,6 +53,62 @@ describe("lobby", () => {
     game.removePlayer("p1")
     expect(game.hostId).toBe("p2")
     expect(game.players.map((p) => p.id)).toEqual(["p2", "p3"])
+  })
+
+  it("never hands the host to a bot or an away player", () => {
+    const game = lobby(1)
+    game.addPlayer(mk("bot", true))
+    game.addPlayer(mk("p2"))
+    game.addPlayer(mk("p3"))
+    game.setAway("p2", true)
+    game.removePlayer("p1")
+    expect(game.hostId).toBe("p3")
+  })
+
+  it("hands the host over in seat order, wrapping around", () => {
+    const game = lobby(3)
+    game.hostId = "p3"
+    game.removePlayer("p3")
+    expect(game.hostId).toBe("p1")
+  })
+
+  it("falls back to an away human when no present one is left", () => {
+    const game = lobby(1)
+    game.addPlayer(mk("bot", true))
+    game.addPlayer(mk("p2"))
+    game.setAway("p2", true)
+    game.removePlayer("p1")
+    expect(game.hostId).toBe("p2")
+  })
+
+  it("keeps the host when only bots are left", () => {
+    const game = lobby(1)
+    game.addPlayer(mk("bot", true))
+    game.removePlayer("p1")
+    expect(game.hostId).toBe("p1")
+  })
+
+  it("an away host hands over, and does not take it back on return", () => {
+    const game = lobby(1)
+    game.addPlayer(mk("bot", true))
+    game.addPlayer(mk("p2"))
+    game.setAway("p1", true)
+    expect(game.hostId).toBe("p2")
+    game.setAway("p1", false)
+    expect(game.hostId).toBe("p2")
+  })
+
+  it("a guest stepping away leaves the host alone", () => {
+    const game = lobby(2)
+    game.setAway("p2", true)
+    expect(game.hostId).toBe("p1")
+  })
+
+  it("an away host with only bots left stays host", () => {
+    const game = lobby(1)
+    game.addPlayer(mk("bot", true))
+    game.setAway("p1", true)
+    expect(game.hostId).toBe("p1")
   })
 
   it("rejects settings changes after start", () => {

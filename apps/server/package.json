@@ -1,0 +1,38 @@
+{
+  "name": "@boom/server",
+  "description": "Hono + Socket.IO game server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/src/app.d.ts",
+      "default": "./dist/src/app.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/src/index.js",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@vitest/coverage-istanbul": "^5.1.1",
+    "socket.io-client": "^4.8.4",
+    "tsx": "^4.23.15",
+    "vitest": "^5.1.1"
+  },
+  "dependencies": {
+    "@boom/engine": "workspace:*",
+    "@boom/protocol": "workspace:*",
+    "@hono/node-server": "^2.1.11",
+    "hono": "^4.13.19",
+    "socket.io": "^4.8.4",
+    "zod": "^4.6.7"
+  }
+}
