@@ -1,0 +1,63 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-title);
+  font-size: 1rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+/* Solid ink with a small offset shadow, like a stamped label. */
+.button[data-variant="primary"] {
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  box-shadow: 2px 2px 0 var(--line);
+}
+
+.button[data-variant="danger"] {
+  border-color: var(--family-danger);
+  color: var(--family-danger);
+}
+
+.button[data-variant="primary"]:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.button[data-variant="secondary"]:hover:not(:disabled),
+.button[data-variant="ghost"]:hover:not(:disabled),
+.button[data-variant="danger"]:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.button[data-variant="ghost"] {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

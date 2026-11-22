@@ -1,0 +1,40 @@
+/* Same width as the top bar. */
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: var(--page-width);
+  margin-top: auto;
+  padding-top: var(--space-4);
+  border-top: 1.5px solid var(--line);
+  font-size: 0.9375rem;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+}
+
+.link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.copyright {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+}

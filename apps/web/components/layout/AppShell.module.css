@@ -1,0 +1,58 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  min-height: 100dvh;
+  padding: var(--space-4);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: var(--page-width);
+}
+
+.switches {
+  display: flex;
+  flex: none;
+  gap: var(--space-2);
+}
+
+/* Shrinks first: a long name is cut, the switches stay on the same line. */
+.profile {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: 44px;
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-title);
+  font-size: 1.0625rem;
+}
+
+button.profile {
+  cursor: pointer;
+}
+
+button.profile:hover {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+button.profile:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

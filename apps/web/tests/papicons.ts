@@ -3,4 +3,12 @@
 // Every icon used by a tested component is listed here.
 const Icon = () => null
 
-export { Icon as Cross }
+export {
+  Icon as ChevronDown,
+  Icon as ColorTheme,
+  Icon as Cross,
+  Icon as Moon,
+  Icon as Sparkles,
+  Icon as Sun,
+  Icon as User,
+}
