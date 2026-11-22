@@ -5,13 +5,15 @@
  *   app starts faster.
  * - Pages come from the network first; the last copy of each visited page is
  *   kept, so a solo game (played entirely in the browser) still opens
- *   without a connection. Other pages fall back to /offline.html.
+ *   without a connection. The page also asks for its language's home and
+ *   solo game to be kept, visited or not. Other pages fall back to
+ *   /offline.html.
  * - The game server (/socket.io) and other domains are never touched.
  *
- * Bump VERSION only when this file's caching logic changes: Next's files
- * carry a hash in their name, so a new deploy doesn't need it.
+ * Bump VERSION when this file's caching logic or offline.html changes: Next's
+ * files carry a hash in their name, so a new deploy doesn't need it.
  */
-const VERSION = "v1"
+const VERSION = "v2"
 const PREFIX = "boom-"
 const SHELL_CACHE = `${PREFIX}shell-${VERSION}`
 const STATIC_CACHE = `${PREFIX}static-${VERSION}`
@@ -19,6 +21,9 @@ const PAGES_CACHE = `${PREFIX}pages-${VERSION}`
 const AVATARS_CACHE = `${PREFIX}avatars-${VERSION}`
 const OFFLINE_URL = "/offline.html"
 const SHELL = [OFFLINE_URL, "/icon"]
+/** The pages a page may ask to keep: a language's home and its solo game. */
+const OFFLINE_PAGE = /^\/(fr|en|es|it)(\/solo)?$/
+const HOME_PAGE = /^\/(fr|en|es|it)$/
 /** Older entries are dropped beyond these counts. */
 const MAX_STATIC_ENTRIES = 400
 const MAX_PAGES = 60
@@ -76,37 +81,110 @@ self.addEventListener("fetch", (event) => {
   }
 })
 
-// The page lists the build files it loaded before the worker took control:
-// keep them, so even the first visit opens offline.
+// Once the worker controls it, the page sends:
+// - "cache-urls": the build files it loaded before that, so even the first
+//   visit opens offline;
+// - "cache-pages": its language's home and solo game, kept with the build
+//   files they need, so a solo game opens offline without being visited.
 self.addEventListener("message", (event) => {
   const { data } = event
-  if (data?.type !== "cache-urls" || !Array.isArray(data.urls)) return
-  const urls = data.urls.filter(
-    (href) =>
-      typeof href === "string" &&
-      new URL(href, self.location.origin).origin === self.location.origin &&
-      new URL(href, self.location.origin).pathname.startsWith("/_next/static/"),
-  )
-  event.waitUntil(
-    caches
-      .open(STATIC_CACHE)
-      .then((cache) => cache.addAll(urls))
-      .catch(() => {}),
-  )
+  if (data?.type === "cache-urls" && Array.isArray(data.urls)) {
+    const files = data.urls
+      .map(sameOriginPath)
+      .filter((path) => path?.startsWith("/_next/static/"))
+    event.waitUntil(keepStaticFiles(files))
+  } else if (data?.type === "cache-pages" && Array.isArray(data.paths)) {
+    const pages = data.paths
+      .map(sameOriginPath)
+      .filter((path) => path && OFFLINE_PAGE.test(path))
+    event.waitUntil(Promise.all(pages.map(keepPage)))
+  }
 })
+
+/** The path of an address on this site, or null (another site, not text). */
+const sameOriginPath = (href) => {
+  if (typeof href !== "string") return null
+  try {
+    const url = new URL(href, self.location.origin)
+    return url.origin === self.location.origin ? url.pathname : null
+  } catch {
+    return null
+  }
+}
 
 /** Only complete, same-origin answers are worth keeping. */
 const cacheable = (response) => response.ok && response.type === "basic"
 
-const store = async (name, max, request, response) => {
-  const cache = await caches.open(name)
-  await cache.put(request, response)
+/** Drops the oldest entries beyond `max` (keys come back oldest first). */
+const trim = async (cache, max) => {
   const keys = await cache.keys()
-  // Keys come back oldest first.
   await Promise.all(
     keys
       .slice(0, Math.max(0, keys.length - max))
       .map((key) => cache.delete(key)),
+  )
+}
+
+const store = async (name, max, request, response) => {
+  const cache = await caches.open(name)
+  await cache.put(request, response)
+  await trim(cache, max)
+}
+
+/** Downloads the build files not kept yet; one failure doesn't stop the rest. */
+const keepStaticFiles = async (paths) => {
+  const cache = await caches.open(STATIC_CACHE)
+  await Promise.all(
+    [...new Set(paths)].map(async (path) => {
+      try {
+        if (await cache.match(path)) return
+        const response = await fetch(path)
+        if (cacheable(response)) await cache.put(path, response)
+      } catch {
+        // Offline or gone: the page's own visit will fetch it.
+      }
+    }),
+  )
+  await trim(cache, MAX_STATIC_ENTRIES)
+}
+
+/** The build files a page loads: scripts, styles and fonts it names. */
+const staticFilesIn = (html) =>
+  Array.from(
+    html.matchAll(/["'(](\/_next\/static\/[^"'()\s\\]+)/g),
+    (match) => match[1],
+  )
+
+/** Fetches a page and keeps it with the build files it needs. */
+const keepPage = async (path) => {
+  try {
+    const response = await fetch(path, { cache: "no-cache" })
+    if (!cacheable(response)) return
+    const html = await response.clone().text()
+    await store(PAGES_CACHE, MAX_PAGES, path, response)
+    await keepStaticFiles(staticFilesIn(html))
+  } catch {
+    // Offline: kept at the next visit.
+  }
+}
+
+/**
+ * The site's root only redirects to a language. Offline, send the player to
+ * a kept home instead: the language of their cookie, or else the home kept
+ * most recently.
+ */
+const keptHome = async () => {
+  const cache = await caches.open(PAGES_CACHE)
+  const cookie = await self.cookieStore?.get("NEXT_LOCALE").catch(() => null)
+  const preferred = cookie?.value ? `/${cookie.value}` : null
+  if (preferred && HOME_PAGE.test(preferred) && (await cache.match(preferred)))
+    return preferred
+  const keys = await cache.keys()
+  return (
+    keys
+      .map((key) => new URL(key.url).pathname)
+      .reverse()
+      .find((path) => HOME_PAGE.test(path)) ?? null
   )
 }
 
@@ -123,8 +201,14 @@ const networkFirstPage = async (event) => {
     }
     return response
   } catch {
+    const cached = await caches.match(request, { ignoreSearch: true })
+    if (cached) return cached
+    if (new URL(request.url).pathname === "/") {
+      const home = await keptHome()
+      if (home)
+        return Response.redirect(new URL(home, self.location.origin).href, 302)
+    }
     return (
-      (await caches.match(request, { ignoreSearch: true })) ??
       (await caches.match(OFFLINE_URL)) ??
       new Response("Offline", {
         status: 503,

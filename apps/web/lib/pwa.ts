@@ -6,6 +6,15 @@
 
 export const SERVICE_WORKER_URL = "/sw.js"
 
+/**
+ * Pages the worker keeps for a language, visited or not, so a solo game opens
+ * without a connection (public/sw.js accepts only these).
+ */
+export const offlinePages = (locale: string) => [
+  `/${locale}`,
+  `/${locale}/solo`,
+]
+
 /** Set once the player closes the install offer, so it stays closed. */
 export const INSTALL_DISMISSED_KEY = "boom:installDismissed"
 
