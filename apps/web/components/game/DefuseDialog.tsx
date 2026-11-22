@@ -41,6 +41,8 @@ export function DefuseDialog({
     { label: t("middle"), at: middle },
     { label: t("bottom"), at: reserveCount },
   ]
+  // Shortcuts may coincide (a small Réserve): only the first one is pressed.
+  const pressed = shortcuts.findIndex(({ at }) => at === position)
   const where =
     position === 0
       ? t("atTop")
@@ -83,11 +85,11 @@ export function DefuseDialog({
         {where}
       </p>
       <div className={styles.shortcuts}>
-        {shortcuts.map(({ label, at }) => (
+        {shortcuts.map(({ label, at }, index) => (
           <InkButton
             key={label}
             variant="ghost"
-            aria-pressed={position === at}
+            aria-pressed={index === pressed}
             onClick={() => setPosition(at)}
           >
             {label}

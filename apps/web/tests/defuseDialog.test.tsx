@@ -38,6 +38,21 @@ describe("DefuseDialog", () => {
     expect(onPlace.mock.calls).toEqual([[0], [3], [7]])
   })
 
+  it("presses one shortcut only when they point at the same place", async () => {
+    const pressed = (root: HTMLElement) =>
+      [...root.querySelectorAll("button[aria-pressed='true']")].map(
+        (b) => b.textContent,
+      )
+    for (const count of [0, 1]) {
+      const { root } = await show(count)
+      expect(pressed(root), `reserve of ${count}`).toEqual(["dessus"])
+      unmount(root)
+    }
+    const { root } = await show(1)
+    await click(button("dessous", root))
+    expect(pressed(root)).toEqual(["dessous"])
+  })
+
   it("places where the slider points", async () => {
     const { root, onPlace } = await show(7)
     const slider = root.querySelector('input[type="range"]') as HTMLInputElement
