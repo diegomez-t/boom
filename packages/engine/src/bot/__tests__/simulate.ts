@@ -1,3 +1,5 @@
+import { expect } from "vitest"
+import type { Card } from "../../cards.js"
 import { buildSeries } from "../../deck.js"
 import { Game } from "../../Game.js"
 import { Player } from "../../Player.js"
@@ -30,13 +32,36 @@ export function expectedCards(n: number): number {
   return buildSeries(n).length + (n - 1)
 }
 
+// Every card exists once, the n - 1 Méga-Pétards are in the reserve, the
+// ashes or being placed (never in a hand), and the views count them right.
+export function checkInvariants(game: Game, n: number): void {
+  const pending = game.pending
+  const held: Card[] = pending?.type === "defuse" ? [pending.card] : []
+  const hands = game.players.flatMap((p) => p.hand)
+  const all = [...hands, ...game.reserve, ...game.ashes, ...held]
+  expect(new Set(all.map((c) => c.id)).size).toBe(all.length)
+  const megas = (cards: Card[]) =>
+    cards.filter((c) => c.kind === "mega-petard").length
+  expect(megas(hands)).toBe(0)
+  expect(megas(game.reserve) + megas(game.ashes) + megas(held)).toBe(n - 1)
+  const viewer = game.players[0]?.id as string
+  expect(game.toView(viewer).megaLeft).toBe(megas(game.reserve) + held.length)
+}
+
 export type Simulation = {
   game: Game
   bots: Map<string, Bot>
   clock: { now: number }
+  // Share of answers to windows, tributes and defuses left unsaid.
+  silence: number
+  silent: Rng
 }
 
-export function newBotGame(n: number, seed: number): Simulation {
+export function newBotGame(
+  n: number,
+  seed: number,
+  options: { silence?: number } = {},
+): Simulation {
   const clock = { now: 0 }
   const settings = new Settings()
   settings.update({ maxPlayers: n })
@@ -54,18 +79,32 @@ export function newBotGame(n: number, seed: number): Simulation {
     bots.set(id, new Bot({ rng: mulberry32(seed * 100 + i) }))
   }
   game.start()
-  return { game, bots, clock }
+  return {
+    game,
+    bots,
+    clock,
+    silence: options.silence ?? 0,
+    silent: mulberry32(seed * 7919),
+  }
+}
+
+// Only what has a deadline can be left unanswered.
+function staysSilent(sim: Simulation): boolean {
+  const type = sim.game.pending?.type
+  if (sim.silence === 0 || !type || type === "reorder") return false
+  return sim.silent() < sim.silence
 }
 
 // One step: the first player to act whose bot answers plays; when no bot
-// answers, the clock jumps past the deadline and the game expires it.
-export function step(sim: Simulation): void {
+// answers (or every answer is left unsaid), the clock jumps past the
+// deadline and the game expires it.
+export function step(sim: Simulation): "acted" | "expired" {
   const { game, bots, clock } = sim
   for (const id of game.getPlayersToAct()) {
     const action = bots.get(id)?.decide(game.toView(id))
-    if (action) {
+    if (action && !staysSilent(sim)) {
       game.apply(id, action)
-      return
+      return "acted"
     }
   }
   const pending = game.pending
@@ -74,4 +113,5 @@ export function step(sim: Simulation): void {
   }
   clock.now = pending.endsAt
   game.expire()
+  return "expired"
 }
