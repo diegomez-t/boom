@@ -132,7 +132,7 @@ export class Game {
   removePlayer(playerId: string): void {
     const index = this.players.findIndex((p) => p.id === playerId)
     if (index === -1) throw new GameError("player-not-found")
-    if (!this.isPlaying()) {
+    if (this.isInLobby()) {
       this.players.splice(index, 1)
       if (this.hostId === playerId && this.players.length > 0) {
         const next = this.players[index % this.players.length] as Player
@@ -140,9 +140,11 @@ export class Game {
       }
       return
     }
-    // Mid-game the seat stays (eliminated) so seat order and history hold.
+    // In game or finished the seat stays (marked left) so seat order and
+    // history hold; backToLobby drops it.
     const leaver = this.players[index] as Player
-    if (!leaver.eliminated) {
+    leaver.left = true
+    if (this.isPlaying() && !leaver.eliminated) {
       eliminate(this, playerId, "left")
       this.settlePendingAfterLeave(playerId)
     }
@@ -152,7 +154,9 @@ export class Game {
         { length: n - 1 },
         (_, i) => this.players[(index + 1 + i) % n] as Player,
       )
-      const next = others.find((p) => !p.eliminated) ?? others[0]
+      const next =
+        others.find((p) => !p.eliminated && !p.left) ??
+        others.find((p) => !p.left)
       if (next) this.hostId = next.id
     }
   }
@@ -305,6 +309,9 @@ export class Game {
 
   backToLobby(): void {
     if (!this.isFinished()) throw new GameError("invalid-turn-state")
+    this.players = this.players.filter((p) => !p.left)
+    const host = this.players.find((p) => p.id === this.hostId)
+    if (!host && this.players[0]) this.hostId = this.players[0].id
     for (const p of this.players) {
       p.hand = []
       p.eliminated = false

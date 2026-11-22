@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest"
+import { Game } from "../Game.js"
 import { GameError } from "../GameError.js"
 import { rigGame } from "./helpers.js"
 
@@ -140,10 +141,73 @@ describe("leaving mid-game", () => {
     expect(() => game.removePlayer("nobody")).toThrow(GameError)
   })
 
-  it("removes a player from a finished game's seats", () => {
+  it("keeps a leaver's seat in a finished game until back to the lobby", () => {
     const { game } = rigGame({ players: 2, hands: {}, reserve: [] })
     game.removePlayer("p2")
     game.removePlayer("p2")
+    expect(game.players.map((p) => p.id)).toEqual(["p1", "p2"])
+    expect(game.eliminationOrder).toEqual(["p2"])
+    game.backToLobby()
     expect(game.players.map((p) => p.id)).toEqual(["p1"])
+  })
+})
+
+describe("back to the lobby after departures", () => {
+  // p3 leaves mid-game, then p2 explodes: p1 wins.
+  function finishedWithoutP3() {
+    const rig = rigGame({
+      players: 3,
+      hands: {},
+      reserve: ["planque", "mega-petard"],
+    })
+    rig.game.removePlayer("p3")
+    rig.game.apply("p1", { type: "draw" })
+    rig.game.apply("p2", { type: "draw" })
+    expect(rig.game.status).toBe("finished")
+    expect(rig.game.winnerId).toBe("p1")
+    return rig
+  }
+
+  it("does not bring back players who left mid-game", () => {
+    const { game } = finishedWithoutP3()
+    expect(game.getPlayerById("p3")?.left).toBe(true)
+    expect(game.getPlayerById("p2")?.left).toBe(false)
+    game.backToLobby()
+    expect(game.players.map((p) => p.id)).toEqual(["p1", "p2"])
+    expect(game.players.every((p) => !p.eliminated && !p.left)).toBe(true)
+    expect(game.hostId).toBe("p1")
+  })
+
+  it("a host leaving a finished game hands over to a remaining player", () => {
+    const { game } = finishedWithoutP3()
+    game.removePlayer("p1")
+    expect(game.hostId).toBe("p2")
+    expect(game.winnerId).toBe("p1")
+    expect(game.players.map((p) => p.id)).toEqual(["p1", "p2", "p3"])
+    game.backToLobby()
+    expect(game.players.map((p) => p.id)).toEqual(["p2"])
+    expect(game.hostId).toBe("p2")
+  })
+
+  it("a host who left mid-game is not host back in the lobby", () => {
+    const { game } = rigGame({
+      players: 3,
+      hands: {},
+      reserve: ["planque"],
+    })
+    game.removePlayer("p1")
+    game.removePlayer("p2")
+    expect(game.status).toBe("finished")
+    game.backToLobby()
+    expect(game.players.map((p) => p.id)).toEqual(["p3"])
+    expect(game.hostId).toBe("p3")
+  })
+
+  it("keeps the departure through toState/fromState", () => {
+    const { game } = finishedWithoutP3()
+    const copy = Game.fromState(JSON.parse(JSON.stringify(game.toState())))
+    expect(copy.getPlayerById("p3")?.left).toBe(true)
+    copy.backToLobby()
+    expect(copy.players.map((p) => p.id)).toEqual(["p1", "p2"])
   })
 })
