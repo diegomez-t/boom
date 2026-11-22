@@ -1,6 +1,7 @@
 import { TRIBUTE_MS } from "./constants.js"
 import type { Game } from "./Game.js"
 import { GameError } from "./GameError.js"
+import { addLog } from "./log.js"
 import type { Play } from "./pending.js"
 import { pickIndex, shuffle } from "./rng.js"
 import {
@@ -20,7 +21,9 @@ function topIds(game: Game): string[] {
 // Hands the danger over: the new target owes 2 turns plus the turns the
 // author had not played yet (the current turn counts as used).
 function passDanger(game: Game, targetId: string): void {
-  passTurnTo(game, targetId, 2 + (game.turnsOwed - 1))
+  const owed = 2 + (game.turnsOwed - 1)
+  passTurnTo(game, targetId, owed)
+  addLog(game, { type: "turns", playerId: targetId, owed })
 }
 
 export function applyEffect(game: Game, play: Play): void {
@@ -49,6 +52,7 @@ export function applyEffect(game: Game, play: Play): void {
     }
     case "grand-chambard":
       game.reserve = shuffle(game.reserve, game.rng)
+      addLog(game, { type: "shuffled", by: play.by })
       game.peeks = {}
       return
     case "fond-de-caisse":
@@ -115,6 +119,7 @@ function transfer(game: Game, from: string, to: string, cardId: string): void {
   }
   const [card] = giver.hand.splice(index, 1)
   receiver.hand.push(card as (typeof giver.hand)[number])
+  addLog(game, { type: "card-taken", from, to, kind: card?.kind })
   game.pending = null
 }
 

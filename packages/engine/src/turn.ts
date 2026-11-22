@@ -1,6 +1,7 @@
 import { DEFUSE_FALLBACK_MS, GAME_STATUS } from "./constants.js"
 import type { Game } from "./Game.js"
 import { GameError } from "./GameError.js"
+import { addLog } from "./log.js"
 import type { Player } from "./Player.js"
 import { pickIndex } from "./rng.js"
 
@@ -45,8 +46,6 @@ export function eliminate(
 ): void {
   const player = game.getPlayerById(playerId)
   if (!player || player.eliminated) throw new GameError("player-not-found")
-  // reason is recorded in the log by a later task.
-  void reason
   const pending = game.pending
   if (pending?.type === "defuse" && pending.playerId === playerId) {
     // The bomb goes back into the reserve, never to the ashes.
@@ -61,10 +60,16 @@ export function eliminate(
   player.hand = []
   player.eliminated = true
   game.eliminationOrder.push(playerId)
+  delete game.peeks[playerId]
+  addLog(game, {
+    type: reason === "exploded" ? "exploded" : "left",
+    by: playerId,
+  })
   const survivors = activePlayers(game)
   if (survivors.length <= 1) {
     game.status = GAME_STATUS.FINISHED
     game.winnerId = survivors[0]?.id ?? null
+    if (game.winnerId) addLog(game, { type: "won", by: game.winnerId })
     game.pending = null
     return
   }
@@ -79,6 +84,7 @@ export function drawCard(game: Game, from: "top" | "bottom"): void {
   const player = game.getPlayerById(playerId) as Player
   const card = from === "top" ? game.reserve.shift() : game.reserve.pop()
   if (!card) throw new GameError("invalid-turn-state")
+  addLog(game, { type: "drew", by: playerId, from })
   if (card.kind !== "mega-petard") {
     player.hand.push(card)
     endTurn(game)
@@ -92,6 +98,7 @@ export function drawCard(game: Game, from: "top" | "bottom"): void {
   }
   const [fuse] = player.hand.splice(index, 1)
   game.ashes.push(fuse as Player["hand"][number])
+  addLog(game, { type: "defused", by: playerId })
   // The Méga-Pétard waits in the pending action until it is placed back.
   const { turnDuration } = game.settings.toJson()
   const ms = turnDuration > 0 ? turnDuration * 1000 : DEFUSE_FALLBACK_MS

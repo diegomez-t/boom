@@ -4,6 +4,7 @@ import { classifyPlay } from "./combos.js"
 import { openWindow } from "./counter.js"
 import type { Game } from "./Game.js"
 import { GameError } from "./GameError.js"
+import { addLog } from "./log.js"
 import type { PlayEffect } from "./pending.js"
 import { activePlayers } from "./turn.js"
 
@@ -55,6 +56,14 @@ export function startPlay(
     player.hand.splice(player.hand.indexOf(card), 1)
     game.ashes.push(card)
   }
+  addLog(game, {
+    type: "played",
+    by: playerId,
+    kinds,
+    effect,
+    ...(targetId !== undefined ? { targetId } : {}),
+    ...(effect === "brelan" ? { named: action.named as CardKind } : {}),
+  })
   openWindow(game, {
     by: playerId,
     cardIds: played.map((c) => c.id),
