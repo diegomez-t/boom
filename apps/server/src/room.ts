@@ -204,11 +204,15 @@ export class Room {
     if (this.disposed) return
     this.driver.schedule()
     const { turnEndsAt } = this.driver
+    // The room's clock, the one turnEndsAt and the engine deadlines read.
+    const serverNow = nodeTimers.now()
     for (const player of this.game.players) {
       if (player.isBot) continue
-      this.io
-        .to(playerChannel(this.code, player.id))
-        .emit("game:state", { game: this.game.toView(player.id), turnEndsAt })
+      this.io.to(playerChannel(this.code, player.id)).emit("game:state", {
+        game: this.game.toView(player.id),
+        turnEndsAt,
+        serverNow,
+      })
     }
     this.checkPresence()
     // The lobby list changes while the room is listed, and once when it stops.

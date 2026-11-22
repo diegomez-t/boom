@@ -1,5 +1,5 @@
 import { GAME_STATUS, type GameView, type SettingsUpdate } from "@boom/engine"
-import { BOT_NAMES, CODE_ALPHABET } from "@boom/protocol"
+import { BOT_NAMES, CODE_ALPHABET, type RoomState } from "@boom/protocol"
 import { Server } from "socket.io"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import {
@@ -70,6 +70,19 @@ describe("rooms", () => {
     await until(() => a.states.length > 0)
     expect(last(a).status).toBe(GAME_STATUS.LOBBY)
     expect(last(a).hostId).toBe(a.playerId)
+  })
+
+  it("each state carries the server's clock", async () => {
+    server = await startTestServer()
+    const a = await client("Ana")
+    const received: RoomState[] = []
+    a.socket.on("game:state", (s) => received.push(s))
+    const before = Date.now()
+    await emitAck(a.socket, "game:create", { settings: {} })
+    await until(() => received.length > 0)
+    const { serverNow } = received[0] as RoomState
+    expect(serverNow).toBeGreaterThanOrEqual(before)
+    expect(serverNow).toBeLessThanOrEqual(Date.now())
   })
 
   it("B joins by lowercase code and both receive 2 players", async () => {
