@@ -6,10 +6,11 @@ Ce fichier guide Claude Code (claude.ai/code) pour travailler sur Boom.
 
 ```bash
 pnpm install        # installer les dépendances
-pnpm dev            # lancer tous les serveurs de développement (serveur : http://localhost:3001, GET /health)
+pnpm dev            # lancer tous les serveurs de développement (serveur : http://localhost:3001, GET /health ; web : http://localhost:3000)
 pnpm build          # construire tous les paquets et apps
 pnpm test           # lancer tous les tests
 pnpm biome:check    # vérifier le formatage et le lint (Biome)
+pnpm check:styles   # règles de style du site
 ```
 
 Ajouter ou retirer une dépendance : toujours `pnpm add` / `pnpm remove`, jamais d'édition manuelle.
