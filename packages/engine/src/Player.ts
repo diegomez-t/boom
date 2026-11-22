@@ -8,6 +8,7 @@ export type PlayerState = {
   isAway: boolean
   hand: Card[]
   eliminated: boolean
+  left: boolean
 }
 
 export class Player {
@@ -18,6 +19,8 @@ export class Player {
   isAway = false
   hand: Card[] = []
   eliminated = false
+  // Left a game in progress or finished: the seat is dropped back in the lobby.
+  left = false
 
   constructor(p: { id: string; name: string; avatar: string; isBot: boolean }) {
     this.id = p.id
@@ -35,6 +38,7 @@ export class Player {
       isAway: this.isAway,
       hand: this.hand.map((c) => ({ ...c })),
       eliminated: this.eliminated,
+      left: this.left,
     }
   }
 
@@ -43,6 +47,7 @@ export class Player {
     player.isAway = s.isAway
     player.hand = s.hand.map((c) => ({ ...c }))
     player.eliminated = s.eliminated
+    player.left = s.left
     return player
   }
 }
