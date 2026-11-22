@@ -133,11 +133,8 @@ export class Game {
     const index = this.players.findIndex((p) => p.id === playerId)
     if (index === -1) throw new GameError("player-not-found")
     if (this.isInLobby()) {
+      if (this.hostId === playerId) this.pickHost()
       this.players.splice(index, 1)
-      if (this.hostId === playerId && this.players.length > 0) {
-        const next = this.players[index % this.players.length] as Player
-        this.hostId = next.id
-      }
       return
     }
     // In game or finished the seat stays (marked left) so seat order and
@@ -148,17 +145,22 @@ export class Game {
       eliminate(this, playerId, "left")
       this.settlePendingAfterLeave(playerId)
     }
-    if (this.hostId === playerId) {
-      const n = this.players.length
-      const others = Array.from(
-        { length: n - 1 },
-        (_, i) => this.players[(index + 1 + i) % n] as Player,
-      )
-      const next =
-        others.find((p) => !p.eliminated && !p.left) ??
-        others.find((p) => !p.left)
-      if (next) this.hostId = next.id
-    }
+    if (this.hostId === playerId) this.pickHost()
+  }
+
+  // Hands the host over to the first seat after it, in seat order, held by a
+  // present human (one still in the game first, else an eliminated one, who
+  // can still replay); failing that, to any human still seated, even away.
+  // With no human left, the host stays.
+  private pickHost(): void {
+    const index = this.players.findIndex((p) => p.id === this.hostId)
+    const humans = [
+      ...this.players.slice(index + 1),
+      ...this.players.slice(0, index + 1),
+    ].filter((p) => p.id !== this.hostId && !p.isBot && !p.left)
+    const present = humans.filter((p) => !p.isAway)
+    const next = present.find((p) => !p.eliminated) ?? present[0] ?? humans[0]
+    if (next) this.hostId = next.id
   }
 
   // The current player's departure is settled by eliminate (turn passes and
@@ -188,6 +190,8 @@ export class Game {
     const player = this.getPlayerById(playerId)
     if (!player) throw new GameError("player-not-found")
     player.isAway = away
+    // Coming back does not take the host back.
+    if (away && this.hostId === playerId) this.pickHost()
   }
 
   updateSettings(update: SettingsUpdate): void {
