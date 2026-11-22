@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { GameError } from "../GameError.js"
+import { eliminate } from "../turn.js"
 import { rigGame } from "./helpers.js"
 
 const kinds = (cards: { kind: string }[]) => cards.map((c) => c.kind)
@@ -205,5 +206,47 @@ describe("elimination", () => {
   it("backToLobby throws unless the game is finished", () => {
     const { game } = rigGame({ players: 2, hands: {}, reserve: ["planque"] })
     expect(codeOf(() => game.backToLobby())).toBe("invalid-turn-state")
+  })
+
+  it("leaving during a defuse keeps the mega-petard in the reserve", () => {
+    const { game } = rigGame({
+      players: 3,
+      hands: { p1: ["coupe-meche", "planque"] },
+      reserve: ["mega-petard", "tribut"],
+    })
+    game.apply("p1", { type: "draw" })
+    eliminate(game, "p1", "left")
+    expect(game.reserve.filter((c) => c.kind === "mega-petard")).toHaveLength(1)
+    expect(game.ashes.some((c) => c.kind === "mega-petard")).toBe(false)
+    expect(game.pending).toBeNull()
+    expect(game.currentPlayerId).toBe("p2")
+  })
+
+  it("turnNumber increments after an explosion", () => {
+    const { game } = rigGame({
+      players: 3,
+      hands: {},
+      reserve: ["mega-petard"],
+    })
+    game.apply("p1", { type: "draw" })
+    expect(game.turnNumber).toBe(2)
+  })
+
+  it("guards invalid actions around a defuse", () => {
+    const { game } = rigGame({
+      players: 3,
+      hands: { p1: ["coupe-meche"] },
+      reserve: ["mega-petard", "planque"],
+    })
+    expect(codeOf(() => game.apply("p1", { type: "place", position: 0 }))).toBe(
+      "invalid-turn-state",
+    )
+    game.apply("p1", { type: "draw" })
+    expect(codeOf(() => game.apply("p1", { type: "draw" }))).toBe(
+      "invalid-turn-state",
+    )
+    expect(codeOf(() => game.apply("p2", { type: "draw" }))).toBe(
+      "not-your-turn",
+    )
   })
 })

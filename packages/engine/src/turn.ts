@@ -45,6 +45,16 @@ export function eliminate(
   if (!player || player.eliminated) throw new GameError("player-not-found")
   // reason is recorded in the log by a later task.
   void reason
+  const pending = game.pending
+  if (pending?.type === "defuse" && pending.playerId === playerId) {
+    // The bomb goes back into the reserve, never to the ashes.
+    game.reserve.splice(
+      pickIndex(game.reserve.length + 1, game.rng),
+      0,
+      pending.card,
+    )
+    game.pending = null
+  }
   game.ashes.push(...player.hand)
   player.hand = []
   player.eliminated = true
@@ -80,13 +90,10 @@ export function drawCard(game: Game, from: "top" | "bottom"): void {
   }
   const [fuse] = player.hand.splice(index, 1)
   game.ashes.push(fuse as Player["hand"][number])
-  // The Méga-Pétard stays in the drawer's hand until it is placed back.
-  player.hand.push(card)
-  const ms =
-    game.settings.toJson().turnDuration > 0
-      ? game.settings.toJson().turnDuration * 1000
-      : DEFUSE_FALLBACK_MS
-  game.pending = { type: "defuse", playerId, endsAt: game.clock() + ms }
+  // The Méga-Pétard waits in the pending action until it is placed back.
+  const { turnDuration } = game.settings.toJson()
+  const ms = turnDuration > 0 ? turnDuration * 1000 : DEFUSE_FALLBACK_MS
+  game.pending = { type: "defuse", playerId, endsAt: game.clock() + ms, card }
 }
 
 export function placeMegaPetard(game: Game, position: number): void {
@@ -97,11 +104,9 @@ export function placeMegaPetard(game: Game, position: number): void {
   ) {
     throw new GameError("invalid-position")
   }
-  const player = game.getPlayerById(game.currentPlayerId as string) as Player
-  const index = player.hand.findIndex((c) => c.kind === "mega-petard")
-  const [card] = player.hand.splice(index, 1)
-  if (!card) throw new GameError("invalid-turn-state")
-  game.reserve.splice(position, 0, card)
+  const pending = game.pending
+  if (pending?.type !== "defuse") throw new GameError("invalid-turn-state")
+  game.reserve.splice(position, 0, pending.card)
   endTurn(game)
 }
 

@@ -1,4 +1,4 @@
-import type { CameloteKind, CardKind } from "./cards.js"
+import type { CameloteKind, Card, CardKind } from "./cards.js"
 
 export type PlayEffect =
   | Exclude<
@@ -27,5 +27,5 @@ export type Pending =
       endsAt: number
     }
   | { type: "tribute"; from: string; to: string; endsAt: number }
-  | { type: "defuse"; playerId: string; endsAt: number }
+  | { type: "defuse"; playerId: string; endsAt: number; card: Card }
   | { type: "reorder"; playerId: string; cardIds: string[] }
