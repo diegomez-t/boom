@@ -5,3 +5,5 @@ dist/
 .turbo/
 **/tests/coverage/
 .env
+.next/
+next-env.d.ts

@@ -1,0 +1,48 @@
+{
+  "app": {
+    "name": "Boom",
+    "description": "Le jeu de cartes où l'on s'élimine à coups de bombes."
+  },
+  "settings": {
+    "theme": {
+      "label": "Thème",
+      "system": "Système",
+      "light": "Clair",
+      "dark": "Sombre"
+    },
+    "locale": {
+      "label": "Langue"
+    }
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "text": "Cette page n'existe pas ou n'existe plus.",
+    "home": "Retour à l'accueil"
+  },
+  "errors": {
+    "game-full": "La partie est complète.",
+    "game-started": "La partie a déjà commencé.",
+    "not-playing": "Tu ne participes plus à cette partie.",
+    "not-your-turn": "Ce n'est pas ton tour.",
+    "invalid-turn-state": "Cette action n'est pas possible maintenant.",
+    "too-few-players": "Il faut au moins 2 joueurs pour commencer.",
+    "too-many-players": "Il y a trop de joueurs dans cette partie.",
+    "player-not-found": "Joueur introuvable.",
+    "card-not-in-hand": "Cette carte n'est pas dans ta main.",
+    "invalid-combination": "Cette combinaison de cartes n'est pas valide.",
+    "invalid-target": "Cette cible n'est pas valide.",
+    "nothing-to-counter": "Il n'y a rien à contrer.",
+    "not-eligible": "Tu ne peux pas faire cela.",
+    "invalid-position": "Cette position n'est pas valide.",
+    "invalid-order": "Cet ordre n'est pas valide.",
+    "deadline-not-reached": "Le délai n'est pas encore écoulé.",
+    "invalid-payload": "Demande invalide.",
+    "rate-limited": "Trop de demandes, patiente un instant.",
+    "game-not-found": "Partie introuvable.",
+    "not-host": "Seul l'hôte peut faire cela.",
+    "not-in-game": "Tu n'es pas dans cette partie.",
+    "session-required": "Crée d'abord ton profil.",
+    "server-full": "Le serveur est complet, réessaie plus tard.",
+    "unknown": "Une erreur est survenue."
+  }
+}
