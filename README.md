@@ -1,6 +1,6 @@
 # Boom
 
-Jeu de cartes en ligne. Monorepo pnpm + Turborepo ; le moteur de règles vit dans `packages/engine` (`@boom/engine`).
+Jeu de cartes en ligne. Monorepo pnpm + Turborepo ; le moteur de règles vit dans `packages/engine` (`@boom/engine`), le protocole dans `packages/protocol` et le serveur (Hono + Socket.IO) dans `apps/server` (`@boom/server`).
 
 ## Prérequis
 
@@ -11,6 +11,7 @@ Jeu de cartes en ligne. Monorepo pnpm + Turborepo ; le moteur de règles vit dan
 
 ```bash
 pnpm install        # installer les dépendances
+pnpm dev            # lancer le serveur de développement (port 3001, GET /health)
 pnpm build          # construire tous les paquets
 pnpm test           # lancer les tests
 pnpm biome:check    # formatage et lint
