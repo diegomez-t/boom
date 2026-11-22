@@ -14,11 +14,15 @@ Comme le site et le serveur sont sur la même adresse, le navigateur ne fait auc
 
 **Il suffit de merger ou de pousser sur `main`.** Dokploy reconstruit et redéploie tout seul (déclencheur `push`) :
 
-- le site, si `apps/web`, `packages`, `Dockerfile` ou `pnpm-lock.yaml` changent ;
-- le serveur, si `apps/server`, `packages`, `Dockerfile` ou `pnpm-lock.yaml` changent.
+- le site, si `apps/web`, `packages` ou un fichier de build de la racine changent ;
+- le serveur, si `apps/server`, `packages` ou un fichier de build de la racine changent.
+
+Les fichiers de build de la racine : `Dockerfile`, `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`,
+`turbo.json`.
 
 En parallèle, GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)) lance `pnpm biome:check`,
-`pnpm check:styles`, `pnpm build` et `pnpm test` sur chaque PR. Merge seulement quand c'est vert.
+`pnpm check:styles`, `pnpm build` et `pnpm test` sur chaque PR, et construit les deux images Docker (`--target server`
+et `--target web`) pour que le `Dockerfile` reste valide. Merge seulement quand c'est vert.
 
 Pour suivre un déploiement : Dokploy → projet **boom** → l'app → onglet **Deployments** (journaux du build).
 
@@ -30,8 +34,11 @@ Pour suivre un déploiement : Dokploy → projet **boom** → l'app → onglet *
 | Build | Dockerfile, contexte `.`, cible `web` | Dockerfile, contexte `.`, cible `server` |
 | Variables | `PORT=3000` | `PORT=3001`, `WEB_ORIGIN=https://boom.gomezdiego.dev` |
 | Build args | `NEXT_PUBLIC_SERVER_URL`, `NEXT_PUBLIC_SITE_URL` (tous deux `https://boom.gomezdiego.dev`), `NEXT_PUBLIC_CONTACT_EMAIL`, `INDEXNOW_KEY`, et `GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION` une fois connus | — |
-| Domaine | `boom.gomezdiego.dev`, chemin `/`, port 3000, HTTPS Let's Encrypt | `boom.gomezdiego.dev`, chemin `/socket.io`, port 3001, HTTPS Let's Encrypt |
-| Chemins surveillés | `apps/web/**`, `packages/**`, `Dockerfile`, `pnpm-lock.yaml` | `apps/server/**`, `packages/**`, `Dockerfile`, `pnpm-lock.yaml` |
+| Domaine | `boom.gomezdiego.dev`, chemin `/`, port 3000, HTTPS Let's Encrypt | `boom.gomezdiego.dev`, chemin `/socket.io`, port 3001, HTTPS Let's Encrypt, **« Strip path » désactivé** |
+| Chemins surveillés | `apps/web/**`, `packages/**`, `Dockerfile`, `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `turbo.json` | `apps/server/**`, `packages/**`, `Dockerfile`, `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `turbo.json` |
+
+- **Domaine `/socket.io` : laisser « Strip path » décoché.** Socket.IO attend ses requêtes sur `/socket.io/…` ; si
+  Traefik retire le préfixe, le serveur ne les reconnaît plus et aucune partie en ligne ne se connecte.
 
 - **Les `NEXT_PUBLIC_*`** sont figées dans le site **au moment du build** (build args). Après les avoir changées,
   redéploie le site.
@@ -47,6 +54,10 @@ Pour suivre un déploiement : Dokploy → projet **boom** → l'app → onglet *
   connexions par IP au proxy, avec un middleware Traefik (`inFlightReq` avec `sourceCriterion.ipStrategy`, ou
   `rateLimit`) attaché au routeur du domaine `/socket.io` de l'app `server` (Dokploy → app `server` → **Advanced** →
   **Traefik**).
+- **Même chose pour l'aperçu des parties** (`/<langue>/game/<code>/opengraph-image`) : l'image est dessinée à la
+  demande pour n'importe quel code. Elle est gardée un jour (`Cache-Control: public, max-age=86400, immutable`), mais
+  un robot qui varie les codes la fait redessiner à chaque fois : un middleware `rateLimit` par IP sur le routeur de
+  l'app `web` (même écran, app `web`) limite ce coût.
 
 ## DNS
 
