@@ -4,6 +4,9 @@ import type { ErrorCode } from "./errors.js"
 export type RoomState = {
   game: GameView
   turnEndsAt: number | null
+  // The server's clock when the state was sent, so a client can correct its
+  // own clock's skew before reading turnEndsAt or a pending action's endsAt.
+  serverNow: number
 }
 
 export type PublicGameSummary = {
