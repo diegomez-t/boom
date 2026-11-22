@@ -175,6 +175,11 @@
       "label": "Ta main",
       "count": "Ta main · {count, plural, =0 {aucune carte} one {# carte} other {# cartes}}"
     },
+    "out": {
+      "label": "Hors jeu",
+      "title": "Tu as sauté !",
+      "line": "Tu regardes la fin de la partie."
+    },
     "turn": {
       "mine": "Ton tour",
       "mineTimed": "Ton tour · {time}",

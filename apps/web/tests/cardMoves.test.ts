@@ -35,7 +35,8 @@ describe("cardMoves", () => {
     const next = gameView({
       log: [entry(9, { type: "drew", by: "hugo", from: "top" })],
     })
-    expect(newEntries(prev, next)).toEqual([])
+    // Unknown, not empty: what happened in between is lost.
+    expect(newEntries(prev, next)).toBeNull()
     expect(cardMoves(prev, next)).toEqual([])
   })
 
@@ -43,6 +44,7 @@ describe("cardMoves", () => {
     const next = after([{ type: "drew", by: "hugo", from: "top" }], {
       code: "OTHER0",
     })
+    expect(newEntries(prev, next)).toBeNull()
     expect(cardMoves(prev, next)).toEqual([])
   })
 
@@ -51,7 +53,8 @@ describe("cardMoves", () => {
       { type: "drew", by: "hugo", from: "top" },
       { type: "shuffled", by: "hugo" },
     ])
-    expect(newEntries(prev, next).map((e) => e.seq)).toEqual([2, 3])
+    expect(newEntries(prev, next)?.map((e) => e.seq)).toEqual([2, 3])
+    expect(newEntries(prev, prev)).toEqual([])
   })
 
   it("a draw by someone else flies a back from the Réserve to them", () => {
@@ -84,6 +87,26 @@ describe("cardMoves", () => {
       [],
     )
     expect(cardMoves(before, next)).toEqual([
+      { from: "reserve", to: { player: "me" } },
+    ])
+  })
+
+  it("my draw stays face down when two cards came to me at once", () => {
+    const given = card("c7", "coupe-meche")
+    const drawn = card("c8", "planque")
+    const next = withHand(
+      after([
+        { type: "card-taken", from: "hugo", to: "me", kind: "coupe-meche" },
+        { type: "drew", by: "me", from: "top" },
+      ]),
+      [card("c1", "planque"), card("c2", "tribut"), given, drawn],
+    )
+    expect(cardMoves(prev, next)).toEqual([
+      {
+        from: { player: "hugo" },
+        to: { player: "me" },
+        card: ghost(2, 0, "coupe-meche"),
+      },
       { from: "reserve", to: { player: "me" } },
     ])
   })

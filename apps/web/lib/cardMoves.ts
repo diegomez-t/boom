@@ -7,15 +7,15 @@ export type Anchor = "reserve" | "ashes" | { player: string }
 export type CardMove = { from: Anchor; to: Anchor; card?: CardView }
 
 /**
- * The journal entries `next` adds after the last one `prev` showed. None
- * across games, or when that last entry is gone from `next` (a gap: what
- * happened in between is unknown, so nothing is guessed).
+ * The journal entries `next` adds after the last one `prev` showed, or null
+ * when that cannot be known: another game, or a gap (that last entry is gone
+ * from `next`, so what happened in between is lost and nothing is guessed).
  */
-export function newEntries(prev: GameView, next: GameView): LogEntry[] {
-  if (prev.code !== next.code) return []
+export function newEntries(prev: GameView, next: GameView): LogEntry[] | null {
+  if (prev.code !== next.code) return null
   const last = prev.log.at(-1)?.seq
   if (last === undefined) return next.log
-  if (!next.log.some((entry) => entry.seq === last)) return []
+  if (!next.log.some((entry) => entry.seq === last)) return null
   return next.log.filter((entry) => entry.seq > last)
 }
 
@@ -28,7 +28,7 @@ const handOf = (view: GameView) =>
  * to this viewer: public plays, and my own cards.
  */
 export function cardMoves(prev: GameView, next: GameView): CardMove[] {
-  const entries = newEntries(prev, next)
+  const entries = newEntries(prev, next) ?? []
   if (entries.length === 0) return []
   const me = next.viewerId
   const before = new Set(handOf(prev).map((c) => c.id))

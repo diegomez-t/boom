@@ -7,8 +7,12 @@ import { PlayingCard } from "@/components/cards/PlayingCard"
 import { type Anchor, type CardMove, cardMoves, toMs } from "@/lib/cardMoves"
 import styles from "./CardFlights.module.css"
 
-/** A move on its way; `order` staggers the moves of one update. */
-type Flight = CardMove & { key: number; order: number }
+/**
+ * A move on its way; `order` staggers the moves of one update. An `under`
+ * flight stays put on the Tas de cendres: the card that was on top, shown
+ * until the last card flying there lands (`order` more staggers).
+ */
+type Flight = CardMove & { key: number; order: number; under?: boolean }
 
 const anchorName = (target: Anchor) =>
   typeof target === "string" ? target : `player:${target.player}`
@@ -27,13 +31,16 @@ const box = (element: HTMLElement | null | undefined) => {
 }
 
 /**
- * Where the ghost lands, and what stays hidden until it does: the top of
- * the Tas de cendres, or my new card in its own slot. A hand or a chip
- * stays in view.
+ * Where the ghost lands, and what stays hidden until it does: the new top
+ * card of the Tas de cendres, or my new card in its own slot. A hand or a
+ * chip stays in view.
  */
 function landing(move: CardMove) {
   const place = anchor(move.to)
-  if (move.to === "ashes") return { place, hide: place, exact: true }
+  if (move.to === "ashes") {
+    const top = place?.firstElementChild as HTMLElement | null | undefined
+    return { place, hide: top, exact: true }
+  }
   const slot =
     move.card &&
     place?.querySelector<HTMLElement>(
@@ -84,10 +91,27 @@ export function CardFlights({ game }: { game: GameView }) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     const moves = cardMoves(prev, game)
     if (moves.length === 0) return
-    setFlights((current) => [
-      ...current,
-      ...moves.map((move, order) => ({ ...move, order, key: count.current++ })),
-    ])
+    const flying = moves.map((move, order) => ({
+      ...move,
+      order,
+      key: count.current++,
+    }))
+    // The card the new ones cover stays in view while they fly in.
+    const last = flying.filter((flight) => flight.to === "ashes").at(-1)
+    const under: Flight[] =
+      last && prev.ashesTop
+        ? [
+            {
+              from: "ashes",
+              to: "ashes",
+              card: prev.ashesTop,
+              order: last.order,
+              under: true,
+              key: count.current++,
+            },
+          ]
+        : []
+    setFlights((current) => [...current, ...under, ...flying])
   }, [game])
 
   const land = (key: number) =>
@@ -129,17 +153,27 @@ function CardFlight({
     const { width, height } = ghost.getBoundingClientRect()
     const { duration, stagger, easing } = motion()
     const delay = flight.order * stagger
-    const run = ghost.animate(
-      [
-        // A pile is card-sized; a card leaving a hand has no slot any more.
-        { opacity: 1, transform: over(from, width, height, pile(flight.from)) },
-        { opacity: 1, transform: over(to, width, height, exact) },
-      ],
-      { duration, delay, easing, fill: "both" },
-    )
-    const hidden = hide?.animate([{ opacity: 0 }, { opacity: 0 }], {
-      duration: duration + delay,
-    })
+    const start = over(from, width, height, pile(flight.from))
+    const end = over(to, width, height, exact)
+    // An under card holds still; a flying one leaves a pile (card-sized) or
+    // a hand (its card has no slot any more) and hides its landing spot.
+    const run = flight.under
+      ? ghost.animate([{ opacity: 1, transform: end }], {
+          duration: duration + delay,
+          fill: "both",
+        })
+      : ghost.animate(
+          [
+            { opacity: 1, transform: start },
+            { opacity: 1, transform: end },
+          ],
+          { duration, delay, easing, fill: "both" },
+        )
+    const hidden = flight.under
+      ? undefined
+      : hide?.animate([{ opacity: 0 }, { opacity: 0 }], {
+          duration: duration + delay,
+        })
     let live = true
     run.finished.then(
       () => live && landed.current(),
@@ -153,7 +187,11 @@ function CardFlight({
   }, [flight])
 
   return (
-    <span ref={ref} className={styles.ghost}>
+    <span
+      ref={ref}
+      className={styles.ghost}
+      data-under={flight.under || undefined}
+    >
       {flight.card ? <PlayingCard card={flight.card} /> : <CardBack />}
     </span>
   )

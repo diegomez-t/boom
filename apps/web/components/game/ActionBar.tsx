@@ -14,6 +14,8 @@ type Props = {
   turn: "mine" | "other" | "over"
   /** Whose turn it is, when it is not mine. */
   currentName: string
+  /** I am out of the game: the bar only says whose turn it is. */
+  out?: boolean
   /** A pending action (Contrordre window, Tribut…) holds the turn. */
   held: boolean
   /** An action is in flight: buttons wait for it. */
@@ -37,6 +39,7 @@ function clock(ms: number): string {
 export function ActionBar({
   turn,
   currentName,
+  out = false,
   held,
   busy = false,
   heldHint,
@@ -53,7 +56,7 @@ export function ActionBar({
   const playable = selection.kind === "play"
 
   const hint = (() => {
-    if (turn === "over") return ""
+    if (turn === "over" || out) return ""
     if (held) return heldHint
     if (turn === "other") return t("game.hint.wait", { name: currentName })
     if (selection.kind === "none") return t("game.hint.choose")
@@ -93,18 +96,20 @@ export function ActionBar({
       <p className={styles.hint} aria-live="polite">
         {hint}
       </p>
-      <div className={styles.buttons}>
-        <InkButton
-          variant="primary"
-          disabled={!free || !playable}
-          onClick={onPlay}
-        >
-          {label}
-        </InkButton>
-        <InkButton disabled={!free} onClick={onDraw}>
-          {t("game.actions.draw")}
-        </InkButton>
-      </div>
+      {!out && (
+        <div className={styles.buttons}>
+          <InkButton
+            variant="primary"
+            disabled={!free || !playable}
+            onClick={onPlay}
+          >
+            {label}
+          </InkButton>
+          <InkButton disabled={!free} onClick={onDraw}>
+            {t("game.actions.draw")}
+          </InkButton>
+        </div>
+      )}
     </section>
   )
 }

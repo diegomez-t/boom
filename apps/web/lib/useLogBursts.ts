@@ -11,12 +11,15 @@ export type Bursts = {
   stamp: number | null
 }
 
+const NONE: Bursts = { explosions: {}, stamp: null }
+
 /**
  * The explosions and Contrordres the journal announced since this screen
- * opened: what was already in it at first sight sets nothing off.
+ * opened: what was already in it at first sight sets nothing off. A new
+ * game, or a gap in the journal, clears them.
  */
 export function useLogBursts(game: GameView | undefined): Bursts {
-  const [bursts, setBursts] = useState<Bursts>({ explosions: {}, stamp: null })
+  const [bursts, setBursts] = useState<Bursts>(NONE)
   const previous = useRef(game)
 
   // Before paint, so the burst starts with the state that shows the outcome.
@@ -25,6 +28,8 @@ export function useLogBursts(game: GameView | undefined): Bursts {
     previous.current = game
     if (!prev || !game || prev === game) return
     const entries = newEntries(prev, game)
+    // Another game, or a gap: what was going on is over.
+    if (entries === null) return setBursts(NONE)
     const exploded = entries.flatMap(({ seq, event }) =>
       event.type === "exploded" ? [[event.by, seq] as const] : [],
     )
