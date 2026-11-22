@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "next-intl"
 import styles from "./Stepper.module.css"
 
 type Props = {
@@ -9,8 +10,10 @@ type Props = {
   step?: number
   onChange: (value: number) => void
   label: string
-  decrementLabel: string
-  incrementLabel: string
+  /** Defaults to the generic `ink.minus` message. */
+  decrementLabel?: string
+  /** Defaults to the generic `ink.plus` message. */
+  incrementLabel?: string
 }
 
 export function Stepper({
@@ -23,6 +26,7 @@ export function Stepper({
   decrementLabel,
   incrementLabel,
 }: Props) {
+  const t = useTranslations("ink")
   const set = (next: number) => onChange(Math.min(max, Math.max(min, next)))
   return (
     <fieldset className={styles.stepper}>
@@ -31,7 +35,7 @@ export function Stepper({
         <button
           type="button"
           className={styles.button}
-          aria-label={decrementLabel}
+          aria-label={decrementLabel ?? t("minus")}
           disabled={value <= min}
           onClick={() => set(value - step)}
         >
@@ -43,7 +47,7 @@ export function Stepper({
         <button
           type="button"
           className={styles.button}
-          aria-label={incrementLabel}
+          aria-label={incrementLabel ?? t("plus")}
           disabled={value >= max}
           onClick={() => set(value + step)}
         >

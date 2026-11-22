@@ -25,7 +25,7 @@ export function AppShell({ profile, onEditProfile, children }: Props) {
 
   const chip = profile ? (
     <>
-      <Avatar id={profile.avatar} name={profile.name} size="md" />
+      <Avatar id={profile.avatar} name={profile.name} size="md" decorative />
       <span className={styles.name}>{profile.name}</span>
     </>
   ) : (
@@ -36,7 +36,7 @@ export function AppShell({ profile, onEditProfile, children }: Props) {
   )
 
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <header className={styles.top}>
         {onEditProfile ? (
           <button
@@ -54,8 +54,8 @@ export function AppShell({ profile, onEditProfile, children }: Props) {
           <LocaleSwitch />
         </div>
       </header>
-      {children}
+      <main className={styles.main}>{children}</main>
       <Footer />
-    </main>
+    </div>
   )
 }

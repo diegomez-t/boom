@@ -1,3 +1,4 @@
+import { NextIntlClientProvider } from "next-intl"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { InkButton } from "../components/ink/InkButton"
@@ -6,6 +7,14 @@ import { InkPanel } from "../components/ink/InkPanel"
 import { Segmented } from "../components/ink/Segmented"
 import { Stepper } from "../components/ink/Stepper"
 import { Toggle } from "../components/ink/Toggle"
+import fr from "../messages/fr.json"
+
+const intl = (node: React.ReactNode) =>
+  renderToStaticMarkup(
+    <NextIntlClientProvider locale="fr" messages={fr} timeZone="UTC">
+      {node}
+    </NextIntlClientProvider>,
+  )
 
 describe("ink kit", () => {
   it.each(["primary", "secondary", "ghost", "danger"] as const)(
@@ -25,34 +34,33 @@ describe("ink kit", () => {
   })
 
   it("a closed InkDialog is not open", () => {
-    const html = renderToStaticMarkup(
-      <InkDialog open={false} onClose={() => {}} title="T" closeLabel="Fermer">
+    const html = intl(
+      <InkDialog open={false} onClose={() => {}} title="T">
         corps
       </InkDialog>,
     )
+    expect(html).toContain(`aria-label="${fr.ink.close}"`)
     expect(html).toContain("<dialog")
     expect(html).not.toMatch(/<dialog[^>]*\sopen/)
   })
 
   it("Stepper disables minus at the minimum and plus at the maximum", () => {
     const render = (value: number) =>
-      renderToStaticMarkup(
+      intl(
         <Stepper
           value={value}
           min={2}
           max={4}
           onChange={() => {}}
           label="Joueurs"
-          decrementLabel="Moins"
-          incrementLabel="Plus"
         />,
       )
+    const button = (html: string, label: string) =>
+      html.match(new RegExp(`<button[^>]*aria-label="${label}"[^>]*>`))?.[0]
     const atMin = render(2)
-    expect(atMin).toMatch(
-      /aria-label="Moins"[^>]*disabled|disabled[^>]*aria-label="Moins"/,
-    )
-    expect(atMin).not.toMatch(/aria-label="Plus"[^>]*disabled/)
-    expect(render(4)).toMatch(/aria-label="Plus"[^>]*disabled/)
+    expect(button(atMin, fr.ink.minus)).toContain("disabled")
+    expect(button(atMin, fr.ink.plus)).not.toContain("disabled")
+    expect(button(render(4), fr.ink.plus)).toContain("disabled")
   })
 
   it("Segmented is a radiogroup with the chosen option checked", () => {
