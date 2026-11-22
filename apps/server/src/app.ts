@@ -33,6 +33,8 @@ export async function createServer(o: {
   webOrigin: string
   timing?: Partial<ServerTiming>
   maxRooms?: number
+  /** Socket.IO heartbeat (ms); defaults to Socket.IO's own. */
+  heartbeat?: { pingInterval: number; pingTimeout: number }
 }): Promise<{ url: string; close(): Promise<void> }> {
   const timing = { ...DEFAULT_SERVER_TIMING, ...o.timing }
   const sessions = new Sessions()
@@ -53,6 +55,7 @@ export async function createServer(o: {
   })
 
   const io: TypedServer = new Server(httpServer, {
+    ...o.heartbeat,
     cors: { origin: origins },
     // Every legitimate packet is tiny: larger ones close the connection.
     maxHttpBufferSize: 16_000,

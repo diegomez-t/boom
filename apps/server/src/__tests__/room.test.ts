@@ -405,11 +405,15 @@ describe("bots", () => {
   it("a bot takes a numbered name once every firework name is taken", async () => {
     server = await startTestServer()
     const a = await client(BOT_NAMES[0])
-    await emitAck(a.socket, "game:create", { settings: { maxPlayers: 10 } })
-    for (let i = 0; i < 9; i++) await emitAck(a.socket, "game:bot:add")
-    await until(() => last(a)?.players.length === 10)
+    // The host takes the first name: the n-th bot finds none left.
+    const n = BOT_NAMES.length
+    await emitAck(a.socket, "game:create", {
+      settings: { maxPlayers: n + 1 },
+    })
+    for (let i = 0; i < n; i++) await emitAck(a.socket, "game:bot:add")
+    await until(() => last(a)?.players.length === n + 1)
     const names = last(a).players.map((p) => p.name)
-    expect(names).toEqual([...BOT_NAMES, "Bot 9"])
+    expect(names).toEqual([...BOT_NAMES, `Bot ${n}`])
   })
 
   it("a bot's face is drawn with the cryptographic rng, never Math.random", async () => {
