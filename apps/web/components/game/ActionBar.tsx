@@ -16,6 +16,8 @@ type Props = {
   currentName: string
   /** A pending action (Contrordre window, Tribut…) holds the turn. */
   held: boolean
+  /** An action is in flight: buttons wait for it. */
+  busy?: boolean
   /** What the bar says while held (who is choosing). */
   heldHint: string
   selection: Selection
@@ -36,6 +38,7 @@ export function ActionBar({
   turn,
   currentName,
   held,
+  busy = false,
   heldHint,
   selection,
   turnEndsAt,
@@ -45,7 +48,7 @@ export function ActionBar({
 }: Props) {
   const t = useTranslations()
   const now = useNow(1000, turn === "mine" && turnEndsAt !== null)
-  const free = turn === "mine" && !held
+  const free = turn === "mine" && !held && !busy
   // Targets and named cards are chosen in pickers once Jouer is pressed.
   const playable = selection.kind === "play"
 

@@ -313,6 +313,115 @@ describe("GameScreen", () => {
     expect(screen().querySelector("[data-choices]")).toBeNull()
   })
 
+  it("sends one action per press while it is in flight", async () => {
+    let finish = () => {}
+    const connection = fakeConnection(
+      () =>
+        new Promise<void>((resolve) => {
+          finish = resolve
+        }),
+    )
+    await mount(connection)
+    const draw = button("Piocher")
+    await click(draw)
+    await click(draw)
+    expect(connection.act).toHaveBeenCalledTimes(1)
+    expect(button("Piocher").disabled).toBe(true)
+    await act(async () => finish())
+    expect(button("Piocher").disabled).toBe(false)
+  })
+
+  it("gives one card per press while it is in flight", async () => {
+    const connection = fakeConnection(
+      () => new Promise<void>(() => {}),
+      roomWith({
+        pending: {
+          type: "tribute",
+          from: "me",
+          to: "lina",
+          endsAt: Date.now() + 15_000,
+        },
+      }),
+    )
+    await mount(connection)
+    await click(
+      screen().querySelector('[data-choices] [aria-label="Colis Piégé"]'),
+    )
+    await click(button("Donner"))
+    await click(button("Donner"))
+    expect(connection.act).toHaveBeenCalledTimes(1)
+    expect(button("Donner").disabled).toBe(true)
+  })
+
+  it("a new state frees the actions", async () => {
+    const connection = fakeConnection(() => new Promise<void>(() => {}))
+    await mount(connection)
+    await click(button("Piocher"))
+    expect(button("Piocher").disabled).toBe(true)
+    await act(async () => connection.emit({ ...room }))
+    expect(button("Piocher").disabled).toBe(false)
+  })
+
+  it("the banner buttons counter and pass", async () => {
+    const connection = fakeConnection(
+      async () => {},
+      roomWith({
+        currentPlayerId: "lina",
+        players: game.players.map((p) =>
+          p.id === "me"
+            ? {
+                ...p,
+                hand: [{ id: "k1", kind: "contrordre", spark: false }],
+                handCount: 1,
+              }
+            : p,
+        ),
+        pending: {
+          type: "counter-window",
+          play: {
+            by: "lina",
+            kinds: ["colis-piege"],
+            effect: "colis-piege",
+            targetId: "me",
+          },
+          counters: [],
+          eligible: ["me", "hugo", "max"],
+          passed: [],
+          endsAt: Date.now() + 3000,
+        },
+      }),
+    )
+    await mount(connection)
+    await click(button("Contrordre"))
+    expect(connection.act).toHaveBeenLastCalledWith({
+      type: "counter",
+      cardId: "k1",
+    })
+    await click(button("Laisser passer"))
+    expect(connection.act).toHaveBeenLastCalledWith({ type: "pass" })
+  })
+
+  it("keeps my peek in view while someone else reorders", async () => {
+    const peek = [{ id: "r1", kind: "planque" as const, spark: false }]
+    const theirs = fakeConnection(
+      async () => {},
+      roomWith({ peek, pending: { type: "reorder", playerId: "lina" } }),
+    )
+    await mount(theirs)
+    expect(screen().querySelector("[data-peek]")).not.toBeNull()
+  })
+
+  it("hides my peek behind my own reorder dialog", async () => {
+    const peek = [{ id: "r1", kind: "planque" as const, spark: false }]
+    const mine = fakeConnection(
+      async () => {},
+      roomWith({ peek, pending: { type: "reorder", playerId: "me" } }),
+    )
+    await mount(mine)
+    expect(screen().querySelector("[data-peek]")).toBeNull()
+    expect(button("Valider l'ordre")).toBeDefined()
+  })
+
   it("asks me for a card when I owe a Tribut", async () => {
     const connection = fakeConnection(
       async () => {},

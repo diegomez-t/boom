@@ -76,4 +76,29 @@ describe("Countdown", () => {
       vi.useRealTimers()
     }
   })
+
+  it("stops ticking once the time is up", async () => {
+    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] })
+    try {
+      await mount(<Countdown endsAt={NOW + 100} offset={0} totalMs={3000} />)
+      expect(vi.getTimerCount()).toBe(1)
+      vi.spyOn(Date, "now").mockReturnValue(NOW + 200)
+      await act(async () => {
+        vi.advanceTimersByTime(100)
+      })
+      expect(vi.getTimerCount()).toBe(0)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it("does not tick at all for a time already up", async () => {
+    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] })
+    try {
+      await mount(<TurnTimer turnEndsAt={NOW - 50} offset={0} />)
+      expect(vi.getTimerCount()).toBe(0)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
 })

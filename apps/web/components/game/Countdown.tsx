@@ -22,7 +22,8 @@ const FULL = 100
 /** Seconds left inside a ring that empties, refreshed every 100 ms. */
 export function Countdown({ endsAt, offset, totalMs, label }: Props) {
   const t = useTranslations("game.timer")
-  const now = useNow(100)
+  // On our clock, the time runs out at endsAt - offset: stop ticking there.
+  const now = useNow(100, true, endsAt - offset)
   const left = remainingMs(endsAt, offset, now)
   const seconds = Math.ceil(left / 1000)
   const share = totalMs > 0 ? Math.min(left, totalMs) / totalMs : 0
