@@ -379,6 +379,71 @@ describe("GameDriver", () => {
     expect(t.by("p2")[0]?.at).toBe(1800)
   })
 
+  it("draws for a player whose own turn failed 3 times in a row", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {})
+    // Never a draw from the bot: only the fallback draws.
+    vi.spyOn(Bot.prototype, "decide").mockReturnValue({ type: "pass" })
+    const t = botTurn(cycle(0.5), 3)
+    t.fake.advance(2700)
+    expect(error).toHaveBeenCalledTimes(3)
+    expect(t.acts).toEqual([])
+    t.fake.advance(900)
+    expect(t.by("p2").map((a) => [a.action, a.at])).toEqual([
+      [{ type: "draw" }, 3600],
+    ])
+  })
+
+  it("keeps retrying the bot's own move outside its own turn", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {})
+    const decide = vi.spyOn(Bot.prototype, "decide")
+    const t = chambard(["p2"])
+    playChambard(t.host)
+    t.host.act("p3", { type: "pass" })
+    // From now on every act fails: p2's window answer never lands.
+    let fails = 0
+    const act = t.host.act
+    t.host.act = (id, action) => {
+      fails++
+      throw new Error(`hiccup ${id} ${action.type}`)
+    }
+    t.fake.advance(2999)
+    expect(fails).toBeGreaterThanOrEqual(3)
+    expect(decide).toHaveBeenCalledTimes(fails)
+    expect(error).toHaveBeenCalledTimes(fails)
+    t.host.act = act
+    // The deadline closes the window.
+    t.fake.advance(1)
+    expect(t.expires()).toBe(1)
+    expect(t.by("p2")).toEqual([])
+  })
+
+  it("gives each driven seat its own bot", () => {
+    const error = vi.spyOn(console, "error")
+    const decide = vi.spyOn(Bot.prototype, "decide")
+    const t = setup({
+      players: 3,
+      hands: {},
+      reserve: Array(30).fill("planque"),
+      bots: ["p2", "p3"],
+    })
+    t.game.setAway("p1", true)
+    t.driver.schedule()
+    t.fake.advance(10_000)
+    expect(error).not.toHaveBeenCalled()
+    const seats = new Map<string, Set<unknown>>()
+    decide.mock.calls.forEach(([view], i) => {
+      const bots = seats.get(view.viewerId) ?? new Set()
+      bots.add(decide.mock.contexts[i])
+      seats.set(view.viewerId, bots)
+    })
+    expect([...seats.keys()].sort()).toEqual(["p1", "p2", "p3"])
+    for (const bots of seats.values()) expect(bots.size).toBe(1)
+    const all = [...seats.values()].flatMap((bots) => [...bots])
+    expect(new Set(all).size).toBe(3)
+    // Each seat decided several times, always with its own bot.
+    expect(t.acts.length).toBeGreaterThanOrEqual(6)
+  })
+
   it("does nothing once the game is over", () => {
     const t = botTurn()
     t.game.status = GAME_STATUS.FINISHED
