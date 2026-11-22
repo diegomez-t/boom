@@ -3,6 +3,7 @@ import { IM_Fell_English, IM_Fell_English_SC } from "next/font/google"
 import { notFound } from "next/navigation"
 import { hasLocale, NextIntlClientProvider } from "next-intl"
 import { getTranslations, setRequestLocale } from "next-intl/server"
+import { ServiceWorker } from "@/components/pwa/ServiceWorker"
 import { JsonLd } from "@/components/site/JsonLd"
 import { ThemeScript } from "@/components/theme/ThemeScript"
 import { ThemeSync } from "@/components/theme/ThemeSync"
@@ -97,6 +98,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         <JsonLd data={await siteJsonLd(locale)} />
         <NextIntlClientProvider>
           <ThemeSync />
+          <ServiceWorker />
           {children}
         </NextIntlClientProvider>
       </body>

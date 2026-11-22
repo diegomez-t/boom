@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbfaf6">
+<title>Boom</title>
+<link rel="icon" href="/icon" type="image/png">
+<style>
+  :root { color-scheme: light; --table: #fbfaf6; --ink: #151515; --muted: #5c5a53; --btn-bg: #151515; --btn-ink: #fbfaf6; }
+  @media (prefers-color-scheme: dark) { :root { color-scheme: dark; --table: #16181d; --ink: #ece3cf; --muted: #a69f8e; --btn-bg: #ece3cf; --btn-ink: #16181d; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 16px; background: var(--table); color: var(--ink); font-family: "IM Fell English", Georgia, serif; line-height: 1.5; }
+  main { width: 100%; max-width: 420px; padding: 32px 24px; border: 2px solid var(--ink); border-radius: 10px; text-align: center; }
+  img { width: 72px; height: 72px; border-radius: 10px; }
+  h1 { margin: 16px 0 8px; font-family: "IM Fell English SC", Georgia, serif; font-size: 1.75rem; font-weight: 400; }
+  p { margin: 0 0 24px; color: var(--muted); font-size: 1.125rem; }
+  button { min-height: 44px; padding: 0 24px; border: 2px solid var(--ink); border-radius: 6px; background: var(--btn-bg); color: var(--btn-ink); box-shadow: 2px 2px 0 var(--ink); font-family: "IM Fell English SC", Georgia, serif; font-size: 1rem; cursor: pointer; }
+  button:active { transform: translate(2px, 2px); box-shadow: none; }
+  button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/icon" alt="" width="72" height="72">
+  <h1 id="title">Pas de connexion</h1>
+  <p id="text">Cette page n'est pas disponible hors connexion. Elle se rechargera dès que la connexion reviendra.</p>
+  <button id="retry" type="button">Réessayer</button>
+</main>
+<script>
+  // The locale: next-intl's cookie, then the browser's language.
+  var TEXT = {
+    fr: ["Pas de connexion", "Cette page n'est pas disponible hors connexion. Elle se rechargera dès que la connexion reviendra.", "Réessayer"],
+    en: ["No connection", "This page isn't available offline. It will reload as soon as you're back online.", "Try again"],
+    es: ["Sin conexión", "Esta página no está disponible sin conexión. Se recargará en cuanto vuelva la conexión.", "Reintentar"],
+    it: ["Nessuna connessione", "Questa pagina non è disponibile offline. Si ricaricherà appena torna la connessione.", "Riprova"]
+  };
+  var cookie = (document.cookie.match(/(?:^|; )NEXT_LOCALE=([a-z]{2})/) || [])[1];
+  var lang = TEXT[cookie] ? cookie : (navigator.language || "fr").slice(0, 2);
+  var t = TEXT[lang] || TEXT.fr;
+  document.documentElement.lang = TEXT[lang] ? lang : "fr";
+  document.getElementById("title").textContent = t[0];
+  document.getElementById("text").textContent = t[1];
+  document.getElementById("retry").textContent = t[2];
+  document.getElementById("retry").addEventListener("click", function () { location.reload(); });
+  window.addEventListener("online", function () { location.reload(); });
+</script>
+</body>
+</html>

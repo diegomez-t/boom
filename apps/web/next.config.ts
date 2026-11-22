@@ -21,7 +21,25 @@ const SECURITY_HEADERS = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/:path*", headers: SECURITY_HEADERS }]
+    return [
+      { source: "/:path*", headers: SECURITY_HEADERS },
+      {
+        // Never cached: a deploy's new worker must be picked up at once.
+        source: "/sw.js",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "no-cache, no-store, must-revalidate",
+          },
+          { key: "Service-Worker-Allowed", value: "/" },
+        ],
+      },
+      {
+        // The generated icons change rarely: let browsers keep them a day.
+        source: "/:file(icon|apple-icon)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400" }],
+      },
+    ]
   },
 }
 

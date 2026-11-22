@@ -10,6 +10,7 @@ import { InkPanel } from "@/components/ink/InkPanel"
 import { Toast } from "@/components/ink/Toast"
 import { AppShell } from "@/components/layout/AppShell"
 import { ProfileDialog } from "@/components/profile/ProfileDialog"
+import { InstallPrompt } from "@/components/pwa/InstallPrompt"
 import { useRouter } from "@/i18n/navigation"
 import { hasSoloSave } from "@/lib/connection/local"
 import { createOnlineGame } from "@/lib/connection/online"
@@ -175,6 +176,8 @@ export function Home({ children }: { children?: React.ReactNode }) {
           )}
         </form>
       </InkPanel>
+
+      <InstallPrompt />
 
       {children}
 
