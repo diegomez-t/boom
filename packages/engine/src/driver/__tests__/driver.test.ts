@@ -1,68 +1,15 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { type Rig, rigGame } from "../../__tests__/helpers.js"
-import type { GameAction } from "../../actions.js"
+import type { Rig } from "../../__tests__/helpers.js"
 import { Bot } from "../../bot/index.js"
 import { GAME_STATUS } from "../../constants.js"
 import type { Rng } from "../../rng.js"
-import { type DriverHost, GameDriver } from "../GameDriver.js"
-import type { Timers } from "../timers.js"
+import type { DriverHost } from "../GameDriver.js"
 import { createFakeTimers } from "./fakeTimers.js"
+import { cycle, type RigDriverOptions, rigDriver } from "./rigDriver.js"
 
-type Act = { id: string; action: GameAction; at: number }
-
-// Cycles through the given values, so delays stay predictable.
-function cycle(...values: number[]): Rng {
-  let i = 0
-  return () => values[i++ % values.length] as number
-}
-
-function setup(
-  rig: Rig,
-  options: {
-    rng?: Rng
-    timers?: (fake: ReturnType<typeof createFakeTimers>) => Timers
-    failActs?: number
-  } = {},
-) {
-  const { game, clock } = rigGame(rig)
-  const fake = createFakeTimers(clock)
-  const acts: Act[] = []
-  let expires = 0
-  let failActs = options.failActs ?? 0
-  const host: DriverHost = {
-    game,
-    act(id, action) {
-      if (failActs > 0) {
-        failActs--
-        throw new Error("network hiccup")
-      }
-      game.apply(id, action)
-      acts.push({ id, action, at: clock.now })
-      driver.schedule()
-    },
-    expire() {
-      expires++
-      game.expire()
-      driver.schedule()
-    },
-  }
-  const driver = new GameDriver(host, {
-    timers: options.timers ? options.timers(fake) : fake,
-    botDelayMs: [600, 1200],
-    rng: options.rng ?? cycle(0.5),
-  })
-  driver.schedule()
-  return {
-    game,
-    clock,
-    fake,
-    host,
-    driver,
-    acts,
-    expires: () => expires,
-    by: (id: string) => acts.filter((a) => a.id === id),
-  }
-}
+// No turn timer here: these tests cover bots and engine deadlines alone.
+const setup = (rig: Rig, options?: RigDriverOptions) =>
+  rigDriver({ turnDuration: 0, ...rig }, options)
 
 const quietReserve = ["planque", "planque", "planque", "planque"]
 
@@ -336,6 +283,70 @@ describe("GameDriver", () => {
     expect(t.fake.pending()).toBe(0)
     t.fake.advance(60_000)
     expect(t.expires()).toBe(1)
+  })
+
+  it("drops a deadline whose decision point changed behind its back", () => {
+    const t = chambard([], ["contrordre"])
+    playChambard(t.host)
+    t.fake.advance(1000)
+    // A counter without schedule(): the window now ends at 4000 ms.
+    t.game.apply("p3", { type: "counter", cardId: "contrordre-1" })
+    t.fake.advance(2000)
+    expect(t.expires()).toBe(0)
+    expect(t.fake.pending()).toBe(1)
+    t.fake.advance(999)
+    expect(t.expires()).toBe(0)
+    t.fake.advance(1)
+    expect(t.expires()).toBe(1)
+    expect(t.game.pending).toBeNull()
+  })
+
+  it("re-schedules after an unexpected expire error", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {})
+    const t = setup(
+      {
+        players: 3,
+        hands: { p1: ["grand-chambard", "boulon-rouille"] },
+        reserve: [...quietReserve],
+      },
+      {
+        // The window closes, then the host fails before schedule().
+        expire: (game) => {
+          game.expire()
+          throw new Error("broadcast failed")
+        },
+      },
+    )
+    playChambard(t.host)
+    t.game.setAway("p1", true)
+    t.driver.schedule()
+    t.fake.advance(3000)
+    expect(error).toHaveBeenCalledTimes(1)
+    expect(t.game.pending).toBeNull()
+    t.fake.advance(900)
+    expect(t.by("p1")).toHaveLength(2)
+    expect(t.by("p1")[1]?.at).toBe(3900)
+  })
+
+  it("does not re-arm an early deadline once disposed", () => {
+    const t = setup(
+      {
+        players: 3,
+        hands: { p1: ["grand-chambard"] },
+        reserve: [...quietReserve],
+      },
+      {
+        timers: (fake) => ({ ...fake, now: () => fake.now() + 5 }),
+        expire: (game, driver) => {
+          driver.dispose()
+          game.expire()
+        },
+      },
+    )
+    playChambard(t.host)
+    t.fake.advance(2995)
+    expect(t.expires()).toBe(1)
+    expect(t.fake.pending()).toBe(0)
   })
 
   it("plays for an away player who owes a tribute", () => {
