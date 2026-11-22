@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
-import { SITE_NAME } from "@/lib/site"
+import { COPYRIGHT_YEAR, SITE_NAME } from "@/lib/site"
 import styles from "./Footer.module.css"
 
 const PAGES = [
@@ -26,7 +26,7 @@ export function Footer() {
         ))}
       </nav>
       <p className={styles.copyright}>
-        {t("copyright", { year: new Date().getFullYear(), site: SITE_NAME })}
+        {t("copyright", { year: COPYRIGHT_YEAR, site: SITE_NAME })}
       </p>
     </footer>
   )

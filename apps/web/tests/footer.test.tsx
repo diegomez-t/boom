@@ -1,6 +1,6 @@
 import { NextIntlClientProvider } from "next-intl"
 import { renderToStaticMarkup } from "react-dom/server"
-import { describe, expect, it, vi } from "vitest"
+import { afterEach, describe, expect, it, vi } from "vitest"
 import { Footer } from "../components/site/Footer"
 import fr from "../messages/fr.json"
 
@@ -31,7 +31,33 @@ describe("Footer", () => {
     expect(html).toContain(`>${label}</a>`)
   })
 
-  it("shows the current year", () => {
+  it("shows the current year outside a build", () => {
     expect(html).toContain(`© ${new Date().getFullYear()} Boom`)
+  })
+})
+
+describe("Footer year in a build", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs()
+    vi.resetModules()
+  })
+
+  // next.config.ts sets BOOM_BUILD_YEAR: the server's HTML and the browser
+  // show the same year, even across New Year.
+  it("is the build's year, the same on the server and in the browser", async () => {
+    vi.stubEnv("BOOM_BUILD_YEAR", "2031")
+    vi.resetModules()
+    const { Footer: Fresh } = await import("../components/site/Footer")
+    const built = renderToStaticMarkup(
+      <NextIntlClientProvider locale="fr" messages={fr} timeZone="UTC">
+        <Fresh />
+      </NextIntlClientProvider>,
+    )
+    expect(built).toContain("© 2031 Boom")
+  })
+
+  it("is set once by the Next config", async () => {
+    const { default: config } = await import("../next.config")
+    expect(config.env?.BOOM_BUILD_YEAR).toBe(String(new Date().getFullYear()))
   })
 })
