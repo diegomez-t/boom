@@ -81,10 +81,17 @@ export function InstallPrompt() {
   )
 
   if (prompt) {
+    // The offer works once: hide it whatever the answer, even when the
+    // browser refuses to show its dialog.
     const install = async () => {
-      await prompt.prompt()
-      await prompt.userChoice.catch(() => undefined)
-      setPrompt(null)
+      try {
+        await prompt.prompt()
+        await prompt.userChoice
+      } catch {
+        // Refused or already used: nothing to tell the player.
+      } finally {
+        setPrompt(null)
+      }
     }
     return (
       <div className={styles.bar}>
