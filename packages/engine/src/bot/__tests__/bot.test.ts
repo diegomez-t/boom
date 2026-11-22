@@ -197,18 +197,27 @@ describe("Bot", () => {
     })
   })
 
-  it("places the mega-petard on top", () => {
-    const { game } = rigGame({
-      players: 2,
-      hands: { p1: ["coupe-meche"] },
-      reserve: ["mega-petard", "planque", "tribut"],
-    })
-    game.apply("p1", { type: "draw" })
-    expect(game.pending?.type).toBe("defuse")
-    expect(bot.decide(game.toView("p1"))).toEqual({
-      type: "place",
-      position: 0,
-    })
+  it("places the mega-petard on top half the time, else anywhere", () => {
+    const defuse = () => {
+      const { game } = rigGame({
+        players: 2,
+        hands: { p1: ["coupe-meche"] },
+        reserve: ["mega-petard", "planque", "tribut"],
+      })
+      game.apply("p1", { type: "draw" })
+      expect(game.pending?.type).toBe("defuse")
+      return game.toView("p1")
+    }
+    const sequence = (...values: number[]) => {
+      let i = 0
+      return () => values[i++] ?? 0
+    }
+    expect(bot.decide(defuse())).toEqual({ type: "place", position: 0 })
+    // Not on top: a uniform position among the 3 (reserveCount 2, plus 1).
+    const deep = new Bot({ rng: sequence(0.5, 0.99) })
+    expect(deep.decide(defuse())).toEqual({ type: "place", position: 2 })
+    const middle = new Bot({ rng: sequence(0.9, 0.4) })
+    expect(middle.decide(defuse())).toEqual({ type: "place", position: 1 })
   })
 
   it("sends seen mega-petards to the bottom of the three", () => {
