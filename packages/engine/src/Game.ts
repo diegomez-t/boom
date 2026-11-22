@@ -6,9 +6,11 @@ import {
   MAX_PLAYERS,
   MIN_PLAYERS,
 } from "./constants.js"
+import { closeWindow, counter, pass } from "./counter.js"
 import { GameError } from "./GameError.js"
 import { Player } from "./Player.js"
 import type { Pending } from "./pending.js"
+import { startPlay } from "./play.js"
 import { type Clock, pickIndex, type Rng } from "./rng.js"
 import { Settings, type SettingsUpdate } from "./Settings.js"
 import { setUpTable } from "./setup.js"
@@ -189,8 +191,17 @@ export class Game {
         if (pending) throw new GameError("invalid-turn-state")
         drawCard(this, "top")
         return
+      case "play":
+        startPlay(this, playerId, action)
+        return
+      case "counter":
+        counter(this, playerId, action.cardId)
+        return
+      case "pass":
+        pass(this, playerId)
+        return
       default:
-        // play, counter, pass, give, reorder: later tasks.
+        // give, reorder: later tasks.
         throw new GameError("invalid-turn-state")
     }
   }
@@ -214,7 +225,11 @@ export class Game {
       expireDefuse(this)
       return
     }
-    // counter-window and tribute expiry: later tasks.
+    if (pending.type === "counter-window") {
+      closeWindow(this)
+      return
+    }
+    // tribute expiry: later task.
     throw new GameError("invalid-turn-state")
   }
 
