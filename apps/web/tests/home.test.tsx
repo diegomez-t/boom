@@ -2,7 +2,9 @@
 import { act } from "react"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import { Home } from "../components/home/Home"
+import { HomeAbout } from "../components/home/HomeAbout"
 import type { Profile } from "../lib/profile"
+import fr from "../messages/fr.json"
 import { click, mount } from "./dom"
 
 const push = vi.fn()
@@ -61,7 +63,11 @@ const resumes = (root: HTMLElement) =>
 describe("Home", () => {
   it("offers the three ways to play and joining by code", async () => {
     const root = await home()
-    expect(root.querySelector("h1")?.textContent).toBe("Boom")
+    // One h1: the name, then what the game is, for search engines.
+    expect(root.querySelectorAll("h1")).toHaveLength(1)
+    expect(root.querySelector("h1")?.textContent).toBe(
+      `Boom ${fr.seo.home.h1Sub}`,
+    )
     const text = root.textContent ?? ""
     expect(text).toContain("Jouer seul")
     expect(text).toContain("Créer une partie privée")
@@ -112,5 +118,39 @@ describe("Home", () => {
     session.ensureSession.mockRejectedValue(new Error("offline"))
     const root = await home()
     expect(resumes(root)).toHaveLength(0)
+  })
+})
+
+describe("Home indexable block", () => {
+  it("tells what Boom is, why play it, how and a short FAQ, under the actions", async () => {
+    const root = await mount(
+      <Home>
+        <HomeAbout />
+      </Home>,
+    )
+    await act(async () => {})
+    const main = root.querySelector("main") as HTMLElement
+    const headings = [...main.querySelectorAll("section > h2")].map(
+      (h) => h.textContent,
+    )
+    const home = fr.seo.home
+    expect(headings).toEqual([
+      home.aboutTitle,
+      home.featuresTitle,
+      home.howTitle,
+      home.faqTitle,
+    ])
+    // Below the card holding the actions.
+    const actions = main.querySelector('[role="group"]') as HTMLElement
+    const about = main.querySelector("section > h2") as HTMLElement
+    expect(
+      actions.compareDocumentPosition(about) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
+    expect(main.querySelectorAll("ol > li")).toHaveLength(home.steps.length)
+    expect(main.querySelectorAll("details")).toHaveLength(home.faq.length)
+    const links = [...main.querySelectorAll("a")].map((a) =>
+      a.getAttribute("href"),
+    )
+    expect(links).toEqual(expect.arrayContaining(["/rules", "/faq"]))
   })
 })

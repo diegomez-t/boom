@@ -1,10 +1,27 @@
+import type { Metadata } from "next"
 import { setRequestLocale } from "next-intl/server"
 import { Home } from "@/components/home/Home"
+import { HomeAbout } from "@/components/home/HomeAbout"
+import { JsonLd } from "@/components/site/JsonLd"
+import { faqJsonLd, howToJsonLd, type Locale, pageMetadata } from "@/lib/seo"
 
 type Props = { params: Promise<{ locale: string }> }
 
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = (await params).locale as Locale
+  return pageMetadata({ locale, path: "/" })
+}
+
 export default async function HomePage({ params }: Props) {
-  const { locale } = await params
+  const locale = (await params).locale as Locale
   setRequestLocale(locale)
-  return <Home />
+  return (
+    <>
+      <JsonLd data={await faqJsonLd(locale)} />
+      <JsonLd data={await howToJsonLd(locale)} />
+      <Home>
+        <HomeAbout />
+      </Home>
+    </>
+  )
 }

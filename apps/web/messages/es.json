@@ -1244,5 +1244,79 @@
         ]
       }
     }
+  },
+  "seo": {
+    "title": "Boom — jeu de cartes explosif en ligne et gratuit, entre amis ou contre des bots",
+    "description": "Boom est un jeu de cartes d'élimination en ligne, gratuit et sans compte : pioche, joue tes cartes et évite le Méga-Pétard, le dernier debout gagne. De 2 à 10 joueurs, seul contre des bots ou entre amis, sur ordinateur et sur mobile.",
+    "keywords": "jeu de cartes en ligne, jeu de cartes gratuit, jeu de cartes explosif, jeu de cartes multijoueur, jeu de cartes entre amis, jeu de cartes sans inscription, jeu d'élimination, jouer aux cartes en ligne, jeu de société en ligne, jeu de cartes contre des bots, Boom",
+    "ogAlt": "Boom : un Méga-Pétard dessiné à l'encre, mèche allumée, à côté du nom du jeu",
+    "breadcrumbHome": "Accueil",
+    "pages": {
+      "solo": "Joue à Boom seul contre 1 à 9 bots, sans compte et sans attendre. Ta partie en cours est gardée dans ton navigateur.",
+      "lobby": "Les parties publiques de Boom en attente de joueurs : rejoins-en une ou crée la tienne.",
+      "rules": "Les règles complètes de Boom : le matériel, la mise en place, un tour de jeu, chaque carte, les combinaisons et ce qui change en ligne.",
+      "faq": "Toutes les réponses sur Boom : lancer une partie seul ou entre amis, les règles, quelques conseils de stratégie et tes données.",
+      "about": "Boom, le jeu de cartes explosif en ligne, gratuit, sans publicité et sans compte : qui le fait, et les crédits.",
+      "legal": "Mentions légales du site Boom.",
+      "privacy": "Comment Boom traite tes données : pas de compte, pas de publicité, pas de traceur.",
+      "terms": "Conditions d'utilisation du jeu Boom."
+    },
+    "titles": {
+      "solo": "Jouer seul",
+      "lobby": "Parties publiques"
+    },
+    "game": {
+      "title": "Rejoins ma partie de {site} — code {code}",
+      "description": "On t'attend ! Clique pour rejoindre la partie : un jeu de cartes explosif en ligne, gratuit et sans compte, dans le navigateur.",
+      "invite": "Rejoins ma partie de {site}",
+      "alt": "Invitation à une partie de Boom, avec le code de la partie"
+    },
+    "home": {
+      "h1Sub": "Jeu de cartes explosif en ligne et gratuit",
+      "aboutTitle": "Boom, le jeu de cartes où le dernier debout gagne",
+      "aboutText": [
+        "Boom est un jeu de cartes d'élimination en ligne, gratuit et sans compte. Dans la Réserve se cachent des Méga-Pétards : à ton tour, tu joues autant de cartes que tu veux, puis tu pioches. Tombe sur un Méga-Pétard sans Coupe-Mèche pour l'éteindre, et tu sautes.",
+        "Pour t'en sortir, regarde le dessus de la Réserve, mélange-la, passe ton tour ou refile le danger à tes voisins. Joue seul contre des bots, crée une partie privée et partage son code avec tes amis, ou rejoins une partie publique, dans le navigateur, sur ordinateur, tablette ou téléphone."
+      ],
+      "featuresTitle": "Pourquoi jouer à Boom",
+      "features": [
+        "Gratuit, sans compte, sans téléchargement et sans publicité",
+        "De 2 à 10 joueurs : seul contre 1 à 9 bots, ou en ligne entre amis",
+        "Des parties rapides, de 10 à 20 minutes",
+        "En français, anglais, espagnol et italien, sur tous les écrans"
+      ],
+      "howTitle": "Comment jouer à Boom",
+      "steps": [
+        "Choisis un pseudo et un avatar.",
+        "Joue seul contre des bots, crée une partie privée et envoie son code à tes amis, ou rejoins une partie publique.",
+        "À ton tour, joue autant de cartes que tu veux pour voir, déplacer ou refiler le danger, puis pioche une carte.",
+        "Si tu pioches un Méga-Pétard, seul un Coupe-Mèche te sauve. Le dernier joueur encore en jeu gagne."
+      ],
+      "rulesLink": "Lire les règles complètes",
+      "faqTitle": "Questions fréquentes",
+      "faq": [
+        {
+          "q": "Qu'est-ce que Boom ?",
+          "a": "Boom est un jeu de cartes d'élimination en ligne et gratuit. Chacun pioche à son tour en évitant les Méga-Pétards cachés dans la Réserve ; celui qui en pioche un sans Coupe-Mèche est éliminé. Le dernier joueur encore en jeu gagne."
+        },
+        {
+          "q": "Faut-il créer un compte ou télécharger une application ?",
+          "a": "Non. Boom se joue directement dans le navigateur, sur ordinateur, tablette ou téléphone, sans compte, sans téléchargement et sans publicité. Il suffit de choisir un pseudo et un avatar."
+        },
+        {
+          "q": "À combien de joueurs peut-on jouer ?",
+          "a": "De 2 à 10 joueurs. Seul, tu joues contre 1 à 9 bots ; en ligne, l'hôte choisit le nombre de places et peut compléter la table avec des bots."
+        },
+        {
+          "q": "Comment jouer avec mes amis ?",
+          "a": "Clique sur « Créer une partie privée », puis envoie le code de 6 caractères ou le lien à tes amis. L'hôte lance la partie quand tout le monde est là."
+        },
+        {
+          "q": "Combien de temps dure une partie ?",
+          "a": "De 10 à 20 minutes environ. Il n'y a pas de manches : on joue jusqu'au dernier survivant."
+        }
+      ],
+      "faqLink": "Toutes les questions"
+    }
   }
 }
