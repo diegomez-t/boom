@@ -7,7 +7,7 @@ import {
   MIN_PLAYERS,
 } from "./constants.js"
 import { closeWindow, counter, pass } from "./counter.js"
-import { expireTribute, giveTribute, reorderTop } from "./effects.js"
+import { expireTribute, giveTribute, nothing, reorderTop } from "./effects.js"
 import { GameError } from "./GameError.js"
 import type { LogEntry } from "./log.js"
 import { Player } from "./Player.js"
@@ -168,6 +168,7 @@ export class Game {
     if (!pending) return
     if (pending.type === "tribute" && pending.from === playerId) {
       this.pending = null
+      nothing(this, playerId, pending.to)
       return
     }
     if (pending.type === "counter-window") {

@@ -60,7 +60,10 @@ export function applyEffect(game: Game, play: Play): void {
       return
     case "tribut": {
       const target = game.getPlayerById(play.targetId as string)
-      if (!target || target.eliminated || target.hand.length === 0) return
+      if (!target || target.eliminated || target.hand.length === 0) {
+        nothing(game, play.targetId as string, play.by)
+        return
+      }
       game.pending = {
         type: "tribute",
         from: target.id,
@@ -71,15 +74,16 @@ export function applyEffect(game: Game, play: Play): void {
     }
     case "pair": {
       const hand = game.getPlayerById(play.targetId as string)?.hand ?? []
-      if (hand.length === 0) return
       const card = hand[pickIndex(hand.length, game.rng)]
       if (card) transfer(game, play.targetId as string, play.by, card.id)
+      else nothing(game, play.targetId as string, play.by)
       return
     }
     case "brelan": {
       const hand = game.getPlayerById(play.targetId as string)?.hand ?? []
       const card = hand.find((c) => c.kind === play.named)
       if (card) transfer(game, play.targetId as string, play.by, card.id)
+      else nothing(game, play.targetId as string, play.by)
       return
     }
     default:
@@ -108,6 +112,10 @@ export function reorderTop(
   )
   game.peeks[playerId] = [...order]
   game.pending = null
+}
+
+export function nothing(game: Game, from: string, to: string): void {
+  addLog(game, { type: "nothing", from, to })
 }
 
 function transfer(game: Game, from: string, to: string, cardId: string): void {
@@ -141,6 +149,7 @@ export function expireTribute(game: Game): void {
   const card = hand[pickIndex(hand.length, game.rng)]
   if (!card) {
     game.pending = null
+    nothing(game, pending.from, pending.to)
     return
   }
   transfer(game, pending.from, pending.to, card.id)

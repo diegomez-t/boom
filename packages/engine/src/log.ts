@@ -22,6 +22,8 @@ export type LogEvent =
   | { type: "turns"; playerId: string; owed: number }
   // kind is only visible to from and to (stripped in the views of others).
   | { type: "card-taken"; from: string; to: string; kind?: CardKind }
+  // A Paire, Brelan or Tribut by to that took nothing from from.
+  | { type: "nothing"; from: string; to: string }
   | { type: "won"; by: string }
 
 // visibleTo: null = public.

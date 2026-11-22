@@ -96,6 +96,11 @@ describe("pair and brelan", () => {
     game.apply("p3", { type: "pass" })
     expect(ids(game.getPlayerById("p2")?.hand ?? [])).toEqual(["tribut-1"])
     expect(game.getPlayerById("p1")?.hand).toHaveLength(1)
+    expect(game.toView("p3").log.at(-1)?.event).toEqual({
+      type: "nothing",
+      from: "p2",
+      to: "p1",
+    })
   })
 
   it("brelan cannot name a mega-petard, nor omit the name", () => {
@@ -170,6 +175,11 @@ describe("pair and brelan", () => {
     expect(game.getPlayerById("p1")?.hand).toHaveLength(2)
     expect(game.pending).toBeNull()
     expect(game.currentPlayerId).toBe("p1")
+    expect(game.toView("p3").log.at(-1)?.event).toEqual({
+      type: "nothing",
+      from: "p2",
+      to: "p1",
+    })
   })
 
   it("rejects a combination that repeats a card id", () => {

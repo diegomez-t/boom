@@ -107,7 +107,10 @@ describe("guards", () => {
       targetId: "p2",
     })
     pair.game.apply("p2", { type: "pass" })
-    expect(pair.game.log.map((e) => e.event.type)).toEqual(["played"])
+    expect(pair.game.log.map((e) => e.event.type)).toEqual([
+      "played",
+      "nothing",
+    ])
 
     const brelan = rigGame({
       players: 2,

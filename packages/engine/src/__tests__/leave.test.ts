@@ -43,6 +43,15 @@ describe("leaving mid-game", () => {
     expect(b.game.pending?.type).toBe("tribute")
     b.game.removePlayer("p2")
     expect(b.game.pending).toBeNull()
+    expect(
+      b.game
+        .toView("p3")
+        .log.slice(-2)
+        .map((e) => e.event),
+    ).toEqual([
+      { type: "left", by: "p2" },
+      { type: "nothing", from: "p2", to: "p1" },
+    ])
     expect(b.game.getPlayersToAct()).toEqual(["p1"])
     b.game.apply("p1", { type: "draw" })
     expect(b.game.currentPlayerId).toBe("p3")
