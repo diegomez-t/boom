@@ -1,5 +1,5 @@
 import { createServer as createHttpServer } from "node:http"
-import type { RoomState } from "@boom/protocol"
+import type { PublicGameSummary, RoomState } from "@boom/protocol"
 import { createServer } from "@boom/server"
 import { Server } from "socket.io"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
@@ -7,6 +7,7 @@ import {
   createOnlineGame,
   joinOnlineGame,
   onConnectionStatus,
+  watchLobby,
 } from "../lib/connection/online"
 import { ConnectionError } from "../lib/connection/types"
 import { type Client, createClient, ensureSession } from "../lib/socket"
@@ -38,6 +39,15 @@ async function until(cond: () => boolean, ms = 3000) {
     if (Date.now() > end) throw new Error("timeout")
     await new Promise((resolve) => setTimeout(resolve, 5))
   }
+}
+
+/** A port nothing listens on (until a test starts a server there). */
+async function freePort() {
+  const probe = createHttpServer()
+  await new Promise<void>((resolve) => probe.listen(0, resolve))
+  const address = probe.address()
+  await new Promise((resolve) => probe.close(resolve))
+  return typeof address === "object" && address ? address.port : 0
 }
 
 beforeAll(async () => {
@@ -174,6 +184,71 @@ describe("online connection", () => {
     }
     expect(statuses).toEqual(["online", "reconnecting", "online"])
   })
+})
+
+describe("first connection", () => {
+  it("reaches online once the server comes up after a failed first attempt", async () => {
+    const port = await freePort()
+    const client = createClient(`http://localhost:${port}`, memoryStorage())
+    clients.push(client)
+    const statuses: string[] = []
+    onConnectionStatus((s) => statuses.push(s), client)
+    const lists: PublicGameSummary[][] = []
+    const stop = watchLobby(
+      { name: "Hal", avatar: "face-06" },
+      { onGames: (games) => lists.push(games), onError: () => undefined },
+      client,
+    )
+    await until(() => statuses.includes("reconnecting"))
+
+    const late = await createServer({
+      port,
+      webOrigin: "http://localhost:3000",
+    })
+    try {
+      await until(() => statuses.at(-1) === "online" && lists.length > 0, 8000)
+    } finally {
+      stop()
+      client.socket.close()
+      await late.close()
+    }
+    expect(statuses).toEqual(["online", "reconnecting", "online"])
+  }, 12_000)
+
+  it("a hello sent before the first connection goes out once", async () => {
+    const port = await freePort()
+    const client = createClient(`http://localhost:${port}`, memoryStorage())
+    clients.push(client)
+    const statuses: string[] = []
+    onConnectionStatus((s) => statuses.push(s), client)
+    const session = ensureSession({ name: "Ivy", avatar: "face-01" }, client)
+    await until(() => statuses.includes("reconnecting"))
+
+    const http = createHttpServer()
+    const io = new Server(http)
+    let hellos = 0
+    io.on("connection", (socket) => {
+      socket.on("session:hello", (_p, ack) => {
+        hellos++
+        const n = hellos
+        ack({
+          ok: true,
+          data: { token: `t${n}`, playerId: `p${n}`, gameCode: null },
+        })
+      })
+    })
+    await new Promise<void>((resolve) => http.listen(port, resolve))
+    try {
+      expect((await session).playerId).toBe("p1")
+      await until(() => statuses.at(-1) === "online", 8000)
+      await new Promise((resolve) => setTimeout(resolve, 150))
+    } finally {
+      client.socket.close()
+      await io.close()
+    }
+    // A second hello without the token would open a second session.
+    expect(hellos).toBe(1)
+  }, 12_000)
 })
 
 describe("seat ownership", () => {
