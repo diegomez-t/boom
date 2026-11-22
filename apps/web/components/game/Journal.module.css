@@ -1,0 +1,89 @@
+.journal {
+  min-width: 0;
+  padding: var(--space-2) 10px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.title {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.empty {
+  margin: 0;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+/* Newest line: a short fade so the eye catches what just happened. */
+.line:last-child {
+  animation: appear var(--dur-slow) var(--ease-out);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.card[data-family="danger"] {
+  color: var(--family-danger-text);
+}
+
+.card[data-family="salut"] {
+  color: var(--family-salut-text);
+}
+
+.card[data-family="esquive"] {
+  color: var(--family-esquive-text);
+}
+
+.card[data-family="reserve"] {
+  color: var(--family-reserve-text);
+}
+
+.card[data-family="vol"] {
+  color: var(--family-vol-text);
+}
+
+.card[data-family="annulation"] {
+  color: var(--family-annulation-text);
+}
+
+/* On a phone, only the latest line, without the title. */
+@media (max-width: 640px) {
+  .journal {
+    font-size: 12.5px;
+  }
+
+  .title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .line:not(:last-child) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line:last-child {
+    animation: none;
+  }
+}

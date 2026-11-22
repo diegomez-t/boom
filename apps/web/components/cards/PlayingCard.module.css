@@ -1,6 +1,7 @@
 /* A card: an SVG drawn in ink on paper, one family colour (--accent). */
 .card {
-  --_width: 112px;
+  /* --card-width, set by a parent, overrides every size (hand, table). */
+  --_width: var(--card-width, 112px);
   --accent: var(--ink);
   position: relative;
   display: inline-block;
@@ -16,11 +17,11 @@
 }
 
 .card[data-size="sm"] {
-  --_width: 64px;
+  --_width: var(--card-width, 64px);
 }
 
 .card[data-size="lg"] {
-  --_width: 168px;
+  --_width: var(--card-width, 168px);
 }
 
 .card[data-family="danger"] {

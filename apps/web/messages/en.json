@@ -137,5 +137,145 @@
       "name": "Fourre-Tout",
       "effect": "Joker de Camelote : remplace n'importe quel modèle dans une Paire ou un Brelan."
     }
+  },
+  "game": {
+    "header": {
+      "logo": "Boom",
+      "reserve": "Réserve : {count, plural, =0 {aucune carte} one {# carte} other {# cartes}}",
+      "mega": "{count, plural, =0 {aucun Méga-Pétard} one {# Méga-Pétard} other {# Méga-Pétards}}",
+      "odds": "{oneIn, plural, =1 {Méga-Pétard assuré} other {environ 1 chance sur #}}",
+      "short": "{count, plural, =0 {aucune carte} one {# carte} other {# cartes}}",
+      "menu": "Menu de la partie",
+      "leave": "Quitter la partie"
+    },
+    "opponents": {
+      "label": "Adversaires",
+      "cards": "{count, plural, =0 {aucune carte} one {# carte} other {# cartes}}",
+      "playing": "joue…",
+      "away": "absent · un bot joue",
+      "eliminated": "éliminé",
+      "bot": "bot",
+      "host": "hôte",
+      "turns": "{count} tours"
+    },
+    "table": {
+      "label": "Table",
+      "reserve": "Réserve",
+      "ashes": "Tas de cendres",
+      "ashesShort": "Cendres",
+      "ashesEmpty": "Tas de cendres vide"
+    },
+    "journal": {
+      "title": "Journal",
+      "empty": "La partie commence."
+    },
+    "hand": {
+      "label": "Ta main",
+      "count": "Ta main · {count, plural, =0 {aucune carte} one {# carte} other {# cartes}}"
+    },
+    "turn": {
+      "mine": "Ton tour",
+      "mineTimed": "Ton tour · {time}",
+      "other": "Tour de {name}",
+      "over": "Partie terminée"
+    },
+    "hint": {
+      "wait": "{name} joue…",
+      "choose": "Choisis des cartes à jouer, ou pioche pour finir ton tour.",
+      "pending": "Une action est en cours.",
+      "needsTarget": "Choisis d'abord une cible.",
+      "needsTargetAndName": "Choisis d'abord une cible et la carte à demander."
+    },
+    "invalid": {
+      "coupe-meche": "Le Coupe-Mèche se joue seul, quand tu pioches un Méga-Pétard.",
+      "no-effect": "Seule, cette carte n'a aucun effet : il en faut deux identiques.",
+      "mixed": "Ces cartes ne forment pas une combinaison.",
+      "lone-contrordre": "Le Contrordre se joue pour annuler l'action d'un autre joueur.",
+      "too-many": "Une combinaison compte trois cartes au plus."
+    },
+    "actions": {
+      "label": "Actions",
+      "play": "Jouer",
+      "playCard": "Jouer {card}",
+      "playPair": "Jouer la Paire",
+      "playBrelan": "Jouer le Brelan",
+      "draw": "Piocher"
+    },
+    "log": {
+      "you": "toi",
+      "someone": "quelqu'un",
+      "combo": {
+        "pair": "Paire",
+        "brelan": "Brelan"
+      },
+      "played": {
+        "other": "{name} joue {card}.",
+        "me": "Tu joues {card}."
+      },
+      "playedOn": {
+        "other": "{name} joue {card} sur {target}.",
+        "me": "Tu joues {card} sur {target}."
+      },
+      "pair": {
+        "other": "{name} joue une {card} sur {target}.",
+        "me": "Tu joues une {card} sur {target}."
+      },
+      "brelan": {
+        "other": "{name} joue un {card} sur {target} et demande {named}.",
+        "me": "Tu joues un {card} sur {target} et demandes {named}."
+      },
+      "brelanUnnamed": {
+        "other": "{name} joue un {card} sur {target}.",
+        "me": "Tu joues un {card} sur {target}."
+      },
+      "countered": {
+        "other": "{card} de {name}.",
+        "me": "Tu joues {card}."
+      },
+      "cancelled": "L'action est annulée.",
+      "drew": {
+        "other": "{name} pioche une carte.",
+        "me": "Tu pioches une carte."
+      },
+      "drewBottom": {
+        "other": "{name} pioche la carte du dessous de la Réserve.",
+        "me": "Tu pioches la carte du dessous de la Réserve."
+      },
+      "defused": {
+        "other": "{name} a replacé un {card}.",
+        "me": "Tu as replacé un {card}."
+      },
+      "exploded": {
+        "other": "{name} a sauté sur un {card}.",
+        "me": "Tu as sauté sur un {card}."
+      },
+      "left": {
+        "other": "{name} a quitté la partie.",
+        "me": "Tu as quitté la partie."
+      },
+      "shuffled": {
+        "other": "{name} mélange la Réserve.",
+        "me": "Tu mélanges la Réserve."
+      },
+      "turns": {
+        "other": "{name} doit jouer {owed} tours.",
+        "me": "Tu dois jouer {owed} tours."
+      },
+      "taken": {
+        "other": "{to} prend une carte à {from}.",
+        "toMe": "Tu prends une carte à {from}.",
+        "fromMe": "{to} te prend une carte."
+      },
+      "takenCard": {
+        "other": "{to} prend {card} à {from}.",
+        "toMe": "Tu prends {card} à {from}.",
+        "fromMe": "{to} te prend {card}."
+      },
+      "nothing": "Rien à prendre chez {from}.",
+      "won": {
+        "other": "{name} gagne la partie !",
+        "me": "Tu gagnes la partie !"
+      }
+    }
   }
 }
