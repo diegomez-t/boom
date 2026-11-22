@@ -66,5 +66,76 @@
     "session-required": "Crée d'abord ton profil.",
     "server-full": "Le serveur est complet, réessaie plus tard.",
     "unknown": "Une erreur est survenue."
+  },
+  "cards": {
+    "back": "Dos de carte",
+    "mega-petard": {
+      "name": "Méga-Pétard",
+      "effect": "Celui qui le pioche est éliminé, sauf s'il joue un Coupe-Mèche."
+    },
+    "coupe-meche": {
+      "name": "Coupe-Mèche",
+      "effect": "Te sauve d'un Méga-Pétard, que tu replaces en secret dans la Réserve."
+    },
+    "patate-chaude": {
+      "name": "Patate Chaude",
+      "effect": "Ton tour finit sans piocher et le joueur suivant joue 2 tours."
+    },
+    "colis-piege": {
+      "name": "Colis Piégé",
+      "effect": "Ton tour finit sans piocher et le joueur de ton choix joue 2 tours."
+    },
+    "planque": {
+      "name": "Planque",
+      "effect": "Ton tour finit sans piocher."
+    },
+    "longue-vue": {
+      "name": "Longue-Vue",
+      "effect": "Regarde en secret les 3 premières cartes de la Réserve."
+    },
+    "main-habile": {
+      "name": "Main Habile",
+      "effect": "Regarde les 3 premières cartes de la Réserve et remets-les dans l'ordre de ton choix."
+    },
+    "grand-chambard": {
+      "name": "Grand Chambard",
+      "effect": "Mélange toute la Réserve."
+    },
+    "fond-de-caisse": {
+      "name": "Fond de Caisse",
+      "effect": "Finis ton tour en piochant la carte du dessous de la Réserve."
+    },
+    "tribut": {
+      "name": "Tribut",
+      "effect": "Un joueur de ton choix te donne une carte, qu'il choisit."
+    },
+    "contrordre": {
+      "name": "Contrordre",
+      "effect": "Annule l'action d'une carte ou d'une combinaison, même hors de ton tour."
+    },
+    "boulon-rouille": {
+      "name": "Boulon Rouillé",
+      "effect": "Aucun effet seul ; deux identiques forment une Paire qui vole une carte au hasard."
+    },
+    "bobine-de-fil": {
+      "name": "Bobine de Fil",
+      "effect": "Aucun effet seule ; deux identiques forment une Paire qui vole une carte au hasard."
+    },
+    "allumette-mouillee": {
+      "name": "Allumette Mouillée",
+      "effect": "Aucun effet seule ; deux identiques forment une Paire qui vole une carte au hasard."
+    },
+    "bout-de-ficelle": {
+      "name": "Bout de Ficelle",
+      "effect": "Aucun effet seul ; deux identiques forment une Paire qui vole une carte au hasard."
+    },
+    "vieux-ressort": {
+      "name": "Vieux Ressort",
+      "effect": "Aucun effet seul ; deux identiques forment une Paire qui vole une carte au hasard."
+    },
+    "fourre-tout": {
+      "name": "Fourre-Tout",
+      "effect": "Joker de Camelote : remplace n'importe quel modèle dans une Paire ou un Brelan."
+    }
   }
 }
