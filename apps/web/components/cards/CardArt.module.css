@@ -1,0 +1,32 @@
+/* Same colour rule as a card: ink and paper, one family colour (--accent). */
+.art {
+  --accent: var(--ink);
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--ink);
+}
+
+.art[data-family="danger"] {
+  --accent: var(--family-danger);
+}
+
+.art[data-family="salut"] {
+  --accent: var(--family-salut);
+}
+
+.art[data-family="esquive"] {
+  --accent: var(--family-esquive);
+}
+
+.art[data-family="reserve"] {
+  --accent: var(--family-reserve);
+}
+
+.art[data-family="vol"] {
+  --accent: var(--family-vol);
+}
+
+.art[data-family="annulation"] {
+  --accent: var(--family-annulation);
+}

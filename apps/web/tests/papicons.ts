@@ -4,6 +4,8 @@
 const Icon = () => null
 
 export {
+  Icon as ArrowDown,
+  Icon as ArrowUp,
   Icon as ChevronDown,
   Icon as ColorTheme,
   Icon as Cross,

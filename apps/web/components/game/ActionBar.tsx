@@ -1,12 +1,13 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import { useEffect, useState } from "react"
 import { InkButton } from "@/components/ink/InkButton"
 import { cardEffectKey, cardNameKey } from "@/lib/cards"
 import { remainingMs } from "@/lib/clock"
 import type { Selection } from "@/lib/selection"
+import { useNow } from "@/lib/useNow"
 import styles from "./ActionBar.module.css"
+import { TurnTimer } from "./TurnTimer"
 
 type Props = {
   /** "mine": my turn; "other": someone else's; "over": game finished. */
@@ -15,23 +16,13 @@ type Props = {
   currentName: string
   /** A pending action (Contrordre window, Tribut…) holds the turn. */
   held: boolean
+  /** What the bar says while held (who is choosing). */
+  heldHint: string
   selection: Selection
   turnEndsAt: number | null
   offset: number
   onPlay: () => void
   onDraw: () => void
-}
-
-/** The current time, refreshed every second while `ticking`. */
-function useNow(ticking: boolean): number {
-  const [now, setNow] = useState(() => Date.now())
-  useEffect(() => {
-    if (!ticking) return
-    setNow(Date.now())
-    const timer = setInterval(() => setNow(Date.now()), 1000)
-    return () => clearInterval(timer)
-  }, [ticking])
-  return now
 }
 
 /** m:ss */
@@ -45,6 +36,7 @@ export function ActionBar({
   turn,
   currentName,
   held,
+  heldHint,
   selection,
   turnEndsAt,
   offset,
@@ -52,21 +44,20 @@ export function ActionBar({
   onDraw,
 }: Props) {
   const t = useTranslations()
-  const now = useNow(turn === "mine" && turnEndsAt !== null)
+  const now = useNow(1000, turn === "mine" && turnEndsAt !== null)
   const free = turn === "mine" && !held
-  const playable =
-    selection.kind === "play" && !selection.needsTarget && !selection.needsName
+  // Targets and named cards are chosen in pickers once Jouer is pressed.
+  const playable = selection.kind === "play"
 
   const hint = (() => {
     if (turn === "over") return ""
-    if (held) return t("game.hint.pending")
+    if (held) return heldHint
     if (turn === "other") return t("game.hint.wait", { name: currentName })
     if (selection.kind === "none") return t("game.hint.choose")
     if (selection.kind === "invalid")
       return t(`game.invalid.${selection.reason}`)
-    if (selection.needsName) return t("game.hint.needsTargetAndName")
-    if (selection.needsTarget) return t("game.hint.needsTarget")
-    if (selection.effect === "pair" || selection.effect === "brelan") return ""
+    if (selection.effect === "brelan") return t("game.hint.needsTargetAndName")
+    if (selection.effect === "pair") return t("game.hint.needsTarget")
     return t(cardEffectKey(selection.effect))
   })()
 
@@ -83,6 +74,9 @@ export function ActionBar({
   return (
     <section className={styles.bar} aria-label={t("game.actions.label")}>
       <p className={styles.turn} data-mine={turn === "mine" || undefined}>
+        {turn !== "over" && (
+          <TurnTimer turnEndsAt={turnEndsAt} offset={offset} />
+        )}
         {turn === "over"
           ? t("game.turn.over")
           : turn === "other"

@@ -1,25 +1,42 @@
 "use client"
 
-import type { GameAction, PlayerView } from "@boom/engine"
+import {
+  type CardKind,
+  DEFUSE_FALLBACK_MS,
+  type GameAction,
+  type PlayerView,
+} from "@boom/engine"
 import { useTranslations } from "next-intl"
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Toast } from "@/components/ink/Toast"
 import { ConnectionError, type GameConnection } from "@/lib/connection/types"
+import { pendingHint } from "@/lib/pendingHint"
 import { drawOdds } from "@/lib/risk"
 import { describeSelection } from "@/lib/selection"
 import { useConnection } from "@/lib/useConnection"
 import { ActionBar } from "./ActionBar"
+import { CounterBanner } from "./CounterBanner"
+import { DefuseDialog } from "./DefuseDialog"
 import { GameHeader } from "./GameHeader"
+import { GameOverDialog } from "./GameOverDialog"
 import styles from "./GameScreen.module.css"
 import { Hand } from "./Hand"
+import { NamePicker } from "./NamePicker"
 import { OpponentBand } from "./OpponentBand"
+import { PeekStrip } from "./PeekStrip"
+import { ReorderDialog } from "./ReorderDialog"
 import { TableCenter } from "./TableCenter"
+import { TargetPicker } from "./TargetPicker"
+import { TributePicker } from "./TributePicker"
 
 type Props = {
   connection: GameConnection
   /** Called once the viewer has left the game from the menu. */
   onLeave?: () => void
 }
+
+/** After Jouer: the target to choose, then (Brelan) the card to ask for. */
+type Picking = { step: "target" } | { step: "name"; targetId: string } | null
 
 /** The others in play order, starting after the viewer. */
 function opponents(players: PlayerView[], viewerId: string): PlayerView[] {
@@ -32,24 +49,42 @@ export function GameScreen({ connection, onLeave }: Props) {
   const t = useTranslations()
   const { room, offset } = useConnection(connection)
   const [selected, setSelected] = useState<string[]>([])
+  const [picking, setPicking] = useState<Picking>(null)
   const [error, setError] = useState<string | null>(null)
   const handRef = useRef<HTMLUListElement>(null)
+  // The hand as it was when a play was sent: once the hand shown differs,
+  // the play went through and focus moves into the new hand.
+  const focusAfter = useRef<string | null>(null)
 
   const game = room?.game
   const me = game?.players.find((player) => player.id === connection.playerId)
+  const hand = me?.hand ?? []
+  const handKey = hand.map((card) => card.id).join()
+
+  useEffect(() => {
+    if (focusAfter.current === null || focusAfter.current === handKey) return
+    focusAfter.current = null
+    handRef.current?.querySelector("button")?.focus()
+  }, [handKey])
+
   if (!room || !game || !me) return null
 
-  const hand = me.hand ?? []
   // Cards that left the hand (played, stolen) drop out of the selection.
   const chosen = hand.filter((card) => selected.includes(card.id))
   const selection = describeSelection(chosen)
   const current = game.players.find((p) => p.id === game.currentPlayerId)
+  const pending = game.pending
   const turn =
     game.status !== "playing"
       ? "over"
       : game.currentPlayerId === me.id
         ? "mine"
         : "other"
+  // A picker closes for good once the play is no longer possible.
+  const canPick = turn === "mine" && !pending && selection.kind === "play"
+  if (picking && !canPick) setPicking(null)
+  const nameOf = (id: string) =>
+    game.players.find((p) => p.id === id)?.name ?? ""
 
   const run = (task: Promise<void>) =>
     task.catch((reason: unknown) =>
@@ -67,17 +102,29 @@ export function GameScreen({ connection, onLeave }: Props) {
         ? ids.filter((id) => id !== cardId)
         : [...ids.filter((id) => hand.some((c) => c.id === id)), cardId],
     )
-  const play = () => {
-    // Targets and named cards are chosen in pickers (not here yet).
-    if (selection.kind !== "play" || selection.needsTarget) return
+  const send = (choice: { targetId?: string; named?: CardKind } = {}) => {
+    setPicking(null)
+    focusAfter.current = handKey
     const cardIds = chosen.map((card) => card.id)
     run(
-      connection.act({ type: "play", cardIds }).then(() => {
-        setSelected([])
-        // Jouer is now disabled: keep keyboard focus in the hand.
-        handRef.current?.querySelector("button")?.focus()
-      }),
+      connection.act({ type: "play", cardIds, ...choice }).then(
+        () => setSelected([]),
+        (reason: unknown) => {
+          focusAfter.current = null
+          throw reason
+        },
+      ),
     )
+  }
+  const play = () => {
+    if (selection.kind !== "play") return
+    if (selection.needsTarget) setPicking({ step: "target" })
+    else send()
+  }
+  const pickTarget = (targetId: string) => {
+    if (selection.kind === "play" && selection.needsName) {
+      setPicking({ step: "name", targetId })
+    } else send({ targetId })
   }
   const leave = () => run(connection.leave().then(() => onLeave?.()))
 
@@ -93,7 +140,19 @@ export function GameScreen({ connection, onLeave }: Props) {
         hostId={game.hostId}
       />
       <TableCenter view={game} />
+      {game.peek && pending?.type !== "reorder" && (
+        <PeekStrip cards={game.peek} />
+      )}
       <div className={styles.bottom}>
+        {pending?.type === "counter-window" && (
+          <CounterBanner
+            pending={pending}
+            view={game}
+            offset={offset}
+            onCounter={(cardId) => act({ type: "counter", cardId })}
+            onPass={() => act({ type: "pass" })}
+          />
+        )}
         {!me.eliminated && (
           <Hand
             ref={handRef}
@@ -105,7 +164,8 @@ export function GameScreen({ connection, onLeave }: Props) {
         <ActionBar
           turn={turn}
           currentName={current?.name ?? ""}
-          held={game.pending !== null}
+          held={pending !== null}
+          heldHint={pendingHint(game, t)}
           selection={selection}
           turnEndsAt={room.turnEndsAt}
           offset={offset}
@@ -113,6 +173,59 @@ export function GameScreen({ connection, onLeave }: Props) {
           onDraw={() => act({ type: "draw" })}
         />
       </div>
+
+      {canPick && picking?.step === "target" && (
+        <TargetPicker
+          players={game.players}
+          viewerId={me.id}
+          onPick={pickTarget}
+          onCancel={() => setPicking(null)}
+        />
+      )}
+      {canPick && picking?.step === "name" && (
+        <NamePicker
+          onPick={(named) => send({ targetId: picking.targetId, named })}
+          onCancel={() => setPicking(null)}
+        />
+      )}
+      {pending?.type === "tribute" && pending.from === me.id && (
+        <TributePicker
+          key={pending.endsAt}
+          hand={hand}
+          to={nameOf(pending.to)}
+          endsAt={pending.endsAt}
+          offset={offset}
+          onGive={(cardId) => act({ type: "give", cardId })}
+        />
+      )}
+      {pending?.type === "defuse" && pending.playerId === me.id && (
+        <DefuseDialog
+          key={pending.endsAt}
+          reserveCount={game.reserveCount}
+          endsAt={pending.endsAt}
+          totalMs={
+            game.settings.turnDuration > 0
+              ? game.settings.turnDuration * 1000
+              : DEFUSE_FALLBACK_MS
+          }
+          offset={offset}
+          onPlace={(position) => act({ type: "place", position })}
+        />
+      )}
+      {pending?.type === "reorder" && pending.playerId === me.id && (
+        <ReorderDialog
+          cards={game.peek ?? []}
+          onReorder={(order) => act({ type: "reorder", order })}
+        />
+      )}
+      {game.status === "finished" && (
+        <GameOverDialog
+          view={game}
+          canReplay={game.hostId === me.id}
+          onReplay={() => run(connection.replay())}
+          onHome={leave}
+        />
+      )}
       <Toast message={error} onDismiss={() => setError(null)} />
     </div>
   )
