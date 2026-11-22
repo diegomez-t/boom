@@ -30,6 +30,7 @@ export function plainText(message: string, locale: MessagesLocale) {
     editor: EDITOR,
     host: HOST.name,
     location: site.host.location,
+    phone: site.host.phone,
     region: site.host.region,
     age: MINIMUM_AGE,
   }

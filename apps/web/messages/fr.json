@@ -40,6 +40,7 @@
     },
     "host": {
       "location": "8 rue de la Ville l'Évêque, 75008 Paris, France",
+      "phone": "+33 1 84 13 00 00",
       "region": "Europe (Union européenne)"
     }
   },
@@ -1048,7 +1049,7 @@
       "hosting": {
         "heading": "Hébergement",
         "body": [
-          "<b>{host}</b>, {location} — <hostLink>scaleway.com</hostLink>. Le serveur est situé en {region}."
+          "<b>{host}</b>, {location}, tél. {phone} — <hostLink>scaleway.com</hostLink>. Le serveur est situé en {region}."
         ]
       },
       "ip": {
@@ -1079,7 +1080,7 @@
       "summary": {
         "heading": "Ce qu'il faut retenir",
         "items": [
-          "Pas de compte, pas d'e-mail, pas de base de données, pas de cookie de suivi, pas de statistiques, pas de publicité.",
+          "Pas de compte, pas de base de données, pas de cookie de suivi, pas de statistiques, pas de publicité. Le site ne te demande aucun e-mail : écrire à l'adresse de contact reste facultatif.",
           "Ton pseudo et ton avatar sont gardés <b>dans ton navigateur</b>. Le serveur ne les garde qu'en mémoire, le temps de ta visite et de tes parties en ligne, sans les écrire nulle part.",
           "Rien n'est vendu ni partagé à des fins commerciales."
         ]
@@ -1139,6 +1140,11 @@
               "Adresse IP",
               "Acheminer les connexions",
               "Le jeu ne l'enregistre pas. Le serveur web peut la garder dans ses journaux techniques pour une durée limitée."
+            ],
+            [
+              "Ton adresse e-mail et le contenu de ton message, si tu écris à l'adresse de contact",
+              "Te répondre",
+              "Chez le fournisseur de messagerie de l'éditeur, le temps de traiter ta demande, puis un an au plus pour en assurer le suivi"
             ]
           ]
         },
@@ -1151,7 +1157,7 @@
         "heading": "Base légale",
         "items": [
           "<b>Exécution du service</b> que tu demandes : faire une partie.",
-          "<b>Intérêt légitime</b> à faire fonctionner et protéger le site (journaux techniques du serveur)."
+          "<b>Intérêt légitime</b> à faire fonctionner et protéger le site (journaux techniques du serveur) et à répondre aux messages envoyés à l'adresse de contact."
         ],
         "after": [
           "Le stockage local et le cookie de langue servent uniquement au fonctionnement du site : ils ne demandent donc pas de consentement."

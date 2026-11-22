@@ -85,7 +85,7 @@ describe("legal pages", () => {
   it.each(["legal", "privacy", "terms"] as const)(
     "%s shows the update date",
     (namespace) => {
-      expect(page(namespace)).toContain("Mis à jour le 22 novembre 2026")
+      expect(page(namespace)).toContain("Mis à jour le 23 novembre 2026")
     },
   )
 
@@ -93,8 +93,10 @@ describe("legal pages", () => {
     expect(page(namespace)).not.toContain("Mis à jour le")
   })
 
-  it("names the host and the minimum age", () => {
+  it("names the host with its address and phone, and the minimum age", () => {
     expect(page("legal")).toContain("Scaleway SAS")
+    expect(text(page("legal"))).toContain(fr.site.host.location)
+    expect(text(page("legal"))).toContain("+33 1 84 13 00 00")
     expect(page("terms")).toContain("moins de 15 ans")
     expect(page("privacy")).toContain("moins de 15 ans")
   })
@@ -117,6 +119,19 @@ describe("privacy page", () => {
     expect(text(html)).toContain("en mémoire seulement")
     expect(text(html)).toContain("pas de cookie de suivi")
     expect(text(html)).toContain("CNIL")
+  })
+
+  it("covers emails sent to the contact address, which stay optional", () => {
+    expect(text(html)).not.toContain("pas d'e-mail")
+    expect(text(html)).toContain(
+      "écrire à l'adresse de contact reste facultatif",
+    )
+    const row = fr.privacy.sections.data.table.rows.find(([data]) =>
+      data.includes("si tu écris à l'adresse de contact"),
+    )
+    expect(row?.[1]).toContain("Te répondre")
+    expect(row?.[2]).toContain("fournisseur de messagerie")
+    expect(row?.[2]).toContain("un an au plus")
   })
 })
 

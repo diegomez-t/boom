@@ -58,6 +58,7 @@ export function useRichText(namespace: ProseNamespace) {
       editor: EDITOR,
       host: HOST.name,
       location: tSite("host.location"),
+      phone: tSite("host.phone"),
       region: tSite("host.region"),
       age: MINIMUM_AGE,
       b: (chunks) => <strong>{chunks}</strong>,
