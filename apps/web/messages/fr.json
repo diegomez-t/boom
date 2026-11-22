@@ -9,7 +9,8 @@
     "avatar": "Avatar",
     "save": "Enregistrer",
     "close": "Fermer",
-    "setup": "Créer mon profil"
+    "setup": "Créer mon profil",
+    "avatarCredit": "Visages : <dicebear>DiceBear</dicebear>, style <source>Notionists</source> de Zoish, licence <licence>CC0 1.0</licence>."
   },
   "ink": {
     "close": "Fermer",
@@ -1027,7 +1028,7 @@
       }
     },
     "credits": {
-      "avatarsLicence": "Licence précisée sur la page du style"
+      "avatarsLicence": "Visages de Zoish, licence CC0 1.0 (domaine public)"
     }
   },
   "legal": {

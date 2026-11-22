@@ -31,6 +31,11 @@
   object-fit: cover;
 }
 
+/* The faces are black strokes: flip them to light ones on the dark paper. */
+[data-theme="dark"] .image {
+  filter: invert(1);
+}
+
 .initial {
   display: grid;
   place-items: center;
