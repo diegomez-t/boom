@@ -18,6 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function HomePage({ params }: Props) {
   const locale = (await params).locale as Locale
+  if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
   return (
     <>
