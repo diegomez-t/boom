@@ -323,6 +323,11 @@ describe("tribut", () => {
     expect(game.pending).toBeNull()
     expect(game.ashes.map((c) => c.id)).toEqual(["tribut-1"])
     expect(game.currentPlayerId).toBe("p1")
+    expect(game.toView("p3").log.at(-1)?.event).toEqual({
+      type: "nothing",
+      from: "p2",
+      to: "p1",
+    })
   })
 })
 
