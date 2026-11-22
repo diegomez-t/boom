@@ -86,6 +86,7 @@ export default function OnlineGamePage() {
           <GameScreen
             connection={connection}
             onLeave={() => router.push("/")}
+            onGone={setFailure}
           />
         </main>
       )}
