@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server"
 import { OgLine, OgTitle, shareImage } from "@/components/og/images"
 import { routing } from "@/i18n/routing"
-import { type Locale, OG_SIZE } from "@/lib/seo"
+import { OG_SIZE, toLocale } from "@/lib/seo"
 import { SITE_NAME } from "@/lib/site"
 
 /** The link preview of every page, in each language. */
@@ -16,7 +16,8 @@ export function generateStaticParams() {
 }
 
 export default async function Image({ params }: Props) {
-  const locale = (await params).locale as Locale
+  // An image route answers any address: an unknown language gets the default.
+  const locale = toLocale((await params).locale)
   const t = await getTranslations({ locale })
   return shareImage(
     <OgTitle size={180}>{SITE_NAME}</OgTitle>,

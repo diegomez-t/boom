@@ -3,7 +3,7 @@ import type { ReactNode } from "react"
 import { OG_SIZE } from "@/lib/seo"
 import { SITE_URL } from "@/lib/site"
 import { MegaPetardMark } from "./MegaPetardMark"
-import { loadOgFonts, OG_COLORS, sx, TEXT_FONT, TITLE_FONT } from "./ogKit"
+import { loadOgFonts, OG_COLORS, TEXT_FONT, TITLE_FONT } from "./ogKit"
 
 const { ink, inkMuted, paper, danger } = OG_COLORS
 
@@ -19,7 +19,7 @@ const HOST = new URL(SITE_URL).host
 export async function shareImage(...lines: ReactNode[]) {
   return new ImageResponse(
     <div
-      {...sx({
+      style={{
         display: "flex",
         width: "100%",
         height: "100%",
@@ -27,28 +27,28 @@ export async function shareImage(...lines: ReactNode[]) {
         background: paper,
         color: ink,
         fontFamily: TEXT_FONT,
-      })}
+      }}
     >
       <div
-        {...sx({
+        style={{
           display: "flex",
           flex: 1,
           padding: 10,
           border: `6px solid ${ink}`,
-        })}
+        }}
       >
         <div
-          {...sx({
+          style={{
             display: "flex",
             flex: 1,
             alignItems: "center",
             gap: 64,
             padding: "0 64px",
             border: `2px solid ${ink}`,
-          })}
+          }}
         >
           <div
-            {...sx({
+            style={{
               display: "flex",
               flex: "none",
               alignItems: "center",
@@ -59,21 +59,21 @@ export async function shareImage(...lines: ReactNode[]) {
               borderRadius: 22,
               background: paper,
               boxShadow: `10px 10px 0 ${ink}`,
-            })}
+            }}
           >
             <MegaPetardMark width={190} height={393} />
           </div>
           <div
-            {...sx({
+            style={{
               display: "flex",
               flexDirection: "column",
               flex: 1,
               gap: 20,
-            })}
+            }}
           >
             {lines}
             <div
-              {...sx({
+              style={{
                 display: "flex",
                 marginTop: 12,
                 paddingTop: 16,
@@ -81,7 +81,7 @@ export async function shareImage(...lines: ReactNode[]) {
                 color: inkMuted,
                 fontFamily: TITLE_FONT,
                 fontSize: 30,
-              })}
+              }}
             >
               {HOST}
             </div>
@@ -103,12 +103,12 @@ export function OgTitle({
 }) {
   return (
     <div
-      {...sx({
+      style={{
         display: "flex",
         fontFamily: TITLE_FONT,
         fontSize: size,
         lineHeight: 1,
-      })}
+      }}
     >
       {children}
     </div>
@@ -125,7 +125,7 @@ export function OgLine({
 }) {
   return (
     <div
-      {...sx(
+      style={
         kind === "kicker"
           ? {
               display: "flex",
@@ -140,8 +140,8 @@ export function OgLine({
               fontSize: 36,
               fontStyle: "italic",
               lineHeight: 1.3,
-            },
-      )}
+            }
+      }
     >
       {children}
     </div>
@@ -152,7 +152,7 @@ export function OgLine({
 export function OgCode({ children }: { children: string }) {
   return (
     <div
-      {...sx({
+      style={{
         display: "flex",
         alignSelf: "flex-start",
         padding: "8px 28px",
@@ -162,7 +162,7 @@ export function OgCode({ children }: { children: string }) {
         fontSize: 112,
         letterSpacing: 18,
         lineHeight: 1.1,
-      })}
+      }}
     >
       {children}
     </div>
@@ -173,14 +173,14 @@ export function OgCode({ children }: { children: string }) {
 export function iconImage(size: number) {
   return new ImageResponse(
     <div
-      {...sx({
+      style={{
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
         width: "100%",
         height: "100%",
         background: paper,
-      })}
+      }}
     >
       <MegaPetardMark
         width={size}

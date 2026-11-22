@@ -6,6 +6,10 @@ import { EDITOR, EDITOR_LINKS, SITE_NAME, SITE_URL } from "./site"
 
 export type Locale = (typeof routing.locales)[number]
 
+/** A locale from an address, or the default one when it is not a locale. */
+export const toLocale = (value: string): Locale =>
+  routing.locales.find((locale) => locale === value) ?? routing.defaultLocale
+
 /** Size of the link previews drawn by the `opengraph-image` routes. */
 export const OG_SIZE = { width: 1200, height: 630 }
 

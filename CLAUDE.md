@@ -19,7 +19,7 @@ Ajouter ou retirer une dépendance : toujours `pnpm add` / `pnpm remove`, jamais
 
 - Ne jamais écrire dans le projet de référence situé à `/Users/diegogomez/Documents/Dev/Skyoo` (lecture et copie seulement). Son nom ne doit apparaître nulle part dans le code de Boom.
 - Conventions : pnpm + Turborepo + Biome + Vitest + lefthook.
-- Web : aucun `style=` (ni `style={`), pas de Tailwind, pas de CSS-in-JS. CSS Modules + `app/styles/*.css`. Les états dynamiques passent par des classes ou des `data-*`.
+- Web : aucun `style=` (ni `style={`), pas de Tailwind, pas de CSS-in-JS. CSS Modules + `app/styles/*.css`. Les états dynamiques passent par des classes ou des `data-*`. Seule exception, `style=` permis dans `components/og/*` et les routes `opengraph-image.tsx` / `icon.tsx` / `apple-icon.tsx` : ces fichiers produisent des PNG avec Satori (`ImageResponse`), qui ne lit que les styles en ligne, jamais le DOM du navigateur (exemption dans `scripts/check-styles.mjs`).
 - Web : pas de `next/image` (utiliser `<img>`), pas de Radix (utiliser `<dialog>`), pas de `motion` (transitions et keyframes CSS).
 - Icônes : `@getpapillon/papicons` uniquement.
 - Langues : `fr` (par défaut), `en`, `es` et `it`, mêmes clés partout. Aucun texte visible en dur dans les composants.

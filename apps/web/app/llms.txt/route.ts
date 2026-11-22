@@ -28,8 +28,9 @@ Search phrases it answers: "free online card game", "exploding card game online"
 - On your turn, play cards from your hand (or none), each one's effect resolving before the next, then draw the top card of the Réserve.
 - Draw a Méga-Pétard: a Coupe-Mèche saves you and you put the Méga-Pétard back anywhere in the Réserve, in secret; without one, you are eliminated.
 - The other cards let you look at the top of the Réserve, shuffle it, skip drawing, make another player take two turns, take a card from someone, or cancel an action (Contrordre, even outside your turn).
-- Two or three cards with the same name form a Pair (steal a random card) or a Three of a kind (ask for a named card).
-- Online, a 3-second window opens after every card for anyone to answer with a Contrordre; the host picks the number of seats (2 to 10) and an optional turn timer (15, 30 or 60 seconds).
+- Two or three cards with the same name, never the Coupe-Mèche, form a Pair (steal a random card) or a Three of a kind (ask for a named card).
+- Online, after each effect card or combination, a 3-second window opens for the other players still in the game to answer with a Contrordre (a Méga-Pétard or a Coupe-Mèche can never be cancelled).
+- The host picks the number of seats (2 to 10) and a turn timer (none, 15, 30 or 60 seconds); public games always have a timer.
 
 ## How to start a game
 

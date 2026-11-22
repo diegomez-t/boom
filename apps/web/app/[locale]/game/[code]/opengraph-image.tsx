@@ -1,7 +1,7 @@
 import { CODE_ALPHABET, CODE_LENGTH } from "@boom/protocol"
 import { getTranslations } from "next-intl/server"
 import { OgCode, OgLine, OgTitle, shareImage } from "@/components/og/images"
-import { type Locale, OG_SIZE } from "@/lib/seo"
+import { OG_SIZE, toLocale } from "@/lib/seo"
 import { SITE_NAME } from "@/lib/site"
 
 /** The preview of a game link: an invitation with the game's code. */
@@ -17,7 +17,7 @@ export default async function Image({ params }: Props) {
     .filter((char) => CODE_ALPHABET.includes(char))
     .slice(0, CODE_LENGTH)
     .join("")
-  const t = await getTranslations({ locale: locale as Locale })
+  const t = await getTranslations({ locale: toLocale(locale) })
   return shareImage(
     <OgTitle size={72}>{t("seo.game.invite", { site: SITE_NAME })}</OgTitle>,
     <OgLine kind="text">{t("home.code")}</OgLine>,
