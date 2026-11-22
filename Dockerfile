@@ -9,6 +9,7 @@ ENV PNPM_HOME=/pnpm \
     CI=true \
     LEFTHOOK=0 \
     NEXT_TELEMETRY_DISABLED=1
+# Keep in sync with "packageManager" in the root package.json.
 RUN npm install -g pnpm@11.11.0
 WORKDIR /app
 
