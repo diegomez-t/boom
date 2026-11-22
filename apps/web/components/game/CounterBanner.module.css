@@ -1,0 +1,94 @@
+/* A dashed band above the hand while a play can still be countered. */
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 2px dashed var(--line);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  animation: arrive var(--dur-base) var(--ease-out);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.ring {
+  display: inline-flex;
+  color: var(--family-annulation-text);
+}
+
+.text {
+  flex: 1 1 200px;
+  margin: 0;
+}
+
+.status {
+  font-style: italic;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Paper on the darker ochre: AA in both themes (5.5:1 light, 7.7:1 dark). */
+.banner .ocre[data-variant] {
+  border-color: var(--line);
+  background: var(--family-annulation-text);
+  color: var(--paper);
+}
+
+.card[data-family="danger"] {
+  color: var(--family-danger-text);
+}
+
+.card[data-family="salut"] {
+  color: var(--family-salut-text);
+}
+
+.card[data-family="esquive"] {
+  color: var(--family-esquive-text);
+}
+
+.card[data-family="reserve"] {
+  color: var(--family-reserve-text);
+}
+
+.card[data-family="vol"] {
+  color: var(--family-vol-text);
+}
+
+.card[data-family="annulation"] {
+  color: var(--family-annulation-text);
+}
+
+@media (max-width: 640px) {
+  .banner {
+    gap: var(--space-2);
+    padding: 6px var(--space-2);
+    font-size: 13.5px;
+  }
+
+  .actions {
+    flex: 1 0 100%;
+  }
+
+  .actions > * {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner {
+    animation: none;
+  }
+}

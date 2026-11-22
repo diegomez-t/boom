@@ -185,8 +185,8 @@
       "wait": "{name} joue…",
       "choose": "Choisis des cartes à jouer, ou pioche pour finir ton tour.",
       "pending": "Une action est en cours.",
-      "needsTarget": "Choisis d'abord une cible.",
-      "needsTargetAndName": "Choisis d'abord une cible et la carte à demander."
+      "needsTarget": "Paire : tu prendras une carte au hasard au joueur de ton choix.",
+      "needsTargetAndName": "Brelan : tu demanderas la carte de ton choix au joueur de ton choix."
     },
     "invalid": {
       "coupe-meche": "Le Coupe-Mèche se joue seul, quand tu pioches un Méga-Pétard.",
@@ -278,6 +278,98 @@
         "other": "{name} gagne la partie !",
         "me": "Tu gagnes la partie !"
       }
+    },
+    "counter": {
+      "label": "Contrordre possible",
+      "play": {
+        "other": "{name} joue {card}",
+        "me": "Tu joues {card}"
+      },
+      "playOn": {
+        "other": "{name} joue {card} sur {target}",
+        "me": "Tu joues {card} sur {target}"
+      },
+      "pair": {
+        "other": "{name} joue une {card} sur {target}",
+        "me": "Tu joues une {card} sur {target}"
+      },
+      "brelan": {
+        "other": "{name} joue un {card} sur {target} et demande {named}",
+        "me": "Tu joues un {card} sur {target} et demandes {named}"
+      },
+      "sentence": "{play}.",
+      "withConsequence": "{play} : {consequence}.",
+      "consequence": {
+        "turns": "tu devras jouer {owed} tours",
+        "tribut": "tu devras lui donner une carte de ton choix",
+        "pair": "une carte de ta main, prise au hasard, lui ira",
+        "brelan": "tu devras lui donner {named} si tu en as"
+      },
+      "cancelled": {
+        "other": "Contrordre de {name} : l'action sera annulée.",
+        "me": "Ton Contrordre annulera l'action."
+      },
+      "restored": {
+        "other": "Contrordre de {name} : l'action aura lieu.",
+        "me": "Ton Contrordre rétablit l'action."
+      },
+      "counter": "Contrordre",
+      "pass": "Laisser passer"
+    },
+    "pick": {
+      "target": "Sur quel joueur ?",
+      "name": "Quelle carte demandes-tu ?",
+      "cards": "{count, plural, =0 {aucune carte} one {# carte} other {# cartes}}",
+      "cancel": "Annuler"
+    },
+    "tribute": {
+      "title": "Tribut",
+      "prompt": "Choisis la carte à donner à {name}.",
+      "give": "Donner",
+      "waiting": "{from} choisit la carte à donner à {to}…",
+      "waitingMe": "{from} choisit la carte à te donner…"
+    },
+    "defuse": {
+      "title": "Où remets-tu le Méga-Pétard ?",
+      "position": "Place dans la Réserve",
+      "top": "dessus",
+      "middle": "milieu",
+      "bottom": "dessous",
+      "atTop": "Sur le dessus : ce sera la prochaine carte piochée",
+      "atBottom": "Tout en dessous",
+      "under": "Sous {count, plural, one {# carte} other {# cartes}}",
+      "place": "Replacer ici",
+      "waiting": "{name} choisit où replacer le Méga-Pétard…"
+    },
+    "reorder": {
+      "title": "Remets le dessus de la Réserve dans l'ordre",
+      "hint": "La carte du haut sera piochée la première.",
+      "top": "dessus",
+      "up": "Monter {card}",
+      "down": "Descendre {card}",
+      "confirm": "Valider l'ordre",
+      "waiting": "{name} remet le dessus de la Réserve dans l'ordre…"
+    },
+    "peek": {
+      "title": "Le dessus de la Réserve",
+      "hint": "Toi seul les vois · la première sera piochée en premier"
+    },
+    "timer": {
+      "left": "Encore {seconds, plural, one {# seconde} other {# secondes}}",
+      "turn": "Fin du tour dans {seconds, plural, one {# seconde} other {# secondes}}"
+    },
+    "over": {
+      "title": "Partie terminée",
+      "winner": {
+        "other": "{name} gagne la partie !",
+        "me": "Tu gagnes la partie !"
+      },
+      "noWinner": "Personne ne gagne cette partie.",
+      "ranking": "Classement",
+      "you": "{name} (toi)",
+      "replay": "Rejouer",
+      "waitingHost": "En attente de l'hôte…",
+      "home": "Retour à l'accueil"
     }
   }
 }

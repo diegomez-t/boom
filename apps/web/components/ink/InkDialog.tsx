@@ -12,6 +12,11 @@ type Props = {
   title: string
   /** Defaults to the generic `ink.close` message. */
   closeLabel?: string
+  /**
+   * False for a choice that must be made: no close button, and Escape or a
+   * click on the backdrop leave it open. Defaults to true.
+   */
+  dismissible?: boolean
   children: ReactNode
 }
 
@@ -20,6 +25,7 @@ export function InkDialog({
   onClose,
   title,
   closeLabel,
+  dismissible = true,
   children,
 }: Props) {
   const t = useTranslations("ink")
@@ -36,7 +42,10 @@ export function InkDialog({
   // The native "close" event is the single source of onClose. When the parent
   // closes via `open`, dialog.close() fires it too, so ignore that echo.
   const handleClose = () => {
-    if (open) onClose()
+    if (!open) return
+    // A browser may still close it (e.g. Escape twice): show it again.
+    if (!dismissible) ref.current?.showModal()
+    else onClose()
   }
 
   return (
@@ -45,8 +54,13 @@ export function InkDialog({
       aria-labelledby={titleId}
       className={styles.dialog}
       onClose={handleClose}
+      onCancel={(event) => {
+        if (!dismissible) event.preventDefault()
+      }}
       onClick={(event) => {
-        if (event.target === event.currentTarget) ref.current?.close()
+        if (dismissible && event.target === event.currentTarget) {
+          ref.current?.close()
+        }
       }}
     >
       <div className={styles.body}>
@@ -54,14 +68,16 @@ export function InkDialog({
           <h2 id={titleId} className={styles.title}>
             {title}
           </h2>
-          <button
-            type="button"
-            className={styles.close}
-            aria-label={closeLabel ?? t("close")}
-            onClick={() => ref.current?.close()}
-          >
-            <Cross size={20} color="currentColor" />
-          </button>
+          {dismissible && (
+            <button
+              type="button"
+              className={styles.close}
+              aria-label={closeLabel ?? t("close")}
+              onClick={() => ref.current?.close()}
+            >
+              <Cross size={20} color="currentColor" />
+            </button>
+          )}
         </header>
         {children}
       </div>

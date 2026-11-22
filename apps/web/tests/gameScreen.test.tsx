@@ -66,6 +66,7 @@ const game = {
   code: "SOLO00",
   status: "playing",
   hostId: "me",
+  settings: { visibility: "private", turnDuration: 30, maxPlayers: 6 },
   players: [
     player("me", "Ana", {
       handCount: 3,
@@ -96,23 +97,48 @@ const game = {
 
 const room: RoomState = { game, turnEndsAt: null, serverNow: Date.now() }
 
-function fakeConnection(act: (action: GameAction) => Promise<void>) {
+function fakeConnection(
+  act: (action: GameAction) => Promise<void>,
+  initial: RoomState = room,
+) {
+  let current = initial
+  const listeners = new Set<(state: RoomState) => void>()
   return {
     playerId: "me",
     subscribe(listener: (state: RoomState) => void) {
-      listener(room)
-      return () => {}
+      listeners.add(listener)
+      listener(current)
+      return () => listeners.delete(listener)
+    },
+    /** Sends a new state, as the server would after an action. */
+    emit(state: RoomState) {
+      current = state
+      for (const listener of listeners) listener(state)
     },
     act: vi.fn(act),
     updateSettings: async () => {},
     addBot: async () => {},
     removeBot: async () => {},
     start: async () => {},
-    replay: async () => {},
+    replay: vi.fn(async () => {}),
     leave: async () => {},
     dispose: () => {},
-  } satisfies GameConnection
+  } satisfies GameConnection & { emit: (state: RoomState) => void }
 }
+
+/** The test room with other game fields. */
+const roomWith = (extra: Partial<GameView>): RoomState => ({
+  ...room,
+  game: { ...game, ...extra },
+})
+
+/** The test room with my hand replaced. */
+const roomWithHand = (hand: GameView["players"][number]["hand"]) =>
+  roomWith({
+    players: game.players.map((p) =>
+      p.id === "me" ? { ...p, hand, handCount: hand?.length ?? 0 } : p,
+    ),
+  })
 
 let root: Root | null = null
 let container: HTMLElement | undefined
@@ -133,13 +159,19 @@ async function mount(connection: GameConnection) {
 
 const screen = () => container as HTMLElement
 
+const targetButton = (name: string) =>
+  [...screen().querySelectorAll("[data-choices] button")].find(
+    (b) => b.querySelector("[data-name]")?.textContent === name,
+  )
+
 const button = (name: string) =>
   [...screen().querySelectorAll("button")].find(
     (b) => b.getAttribute("aria-label") === name || b.textContent === name,
   ) as HTMLButtonElement
 
-const click = (element: Element) =>
+const click = (element: Element | null | undefined) =>
   act(async () => {
+    if (!element) throw new Error("nothing to click")
     element.dispatchEvent(new MouseEvent("click", { bubbles: true }))
   })
 
@@ -191,13 +223,18 @@ describe("GameScreen", () => {
       type: "play",
       cardIds: ["c1"],
     })
-    // Focus moves back to the hand, off the now-disabled button.
-    expect(document.activeElement).toBe(
-      screen().querySelector("[data-hand] button"),
+    // Focus moves to the hand once it shows the cards left.
+    await act(async () =>
+      connection.emit(
+        roomWithHand(game.players[0]?.hand?.filter((c) => c.id !== "c1")),
+      ),
     )
+    const first = screen().querySelector("[data-hand] button")
+    expect(first?.getAttribute("aria-label")).toBe("Colis Piégé")
+    expect(document.activeElement).toBe(first)
   })
 
-  it("keeps Jouer disabled with a hint when a target is needed", async () => {
+  it("asks for a target before playing on it", async () => {
     const connection = fakeConnection(async () => {})
     await mount(connection)
     await click(
@@ -205,8 +242,173 @@ describe("GameScreen", () => {
         '[data-hand] [aria-label="Colis Piégé"]',
       ) as Element,
     )
-    expect(button("Jouer Colis Piégé").disabled).toBe(true)
-    expect(screen().textContent).toContain(fr.game.hint.needsTarget)
+    await click(button("Jouer Colis Piégé"))
+    const targets = [...screen().querySelectorAll("[data-choices] button")]
+    // The others still in play (Max is away, a bot plays for him), not Zoé.
+    expect(
+      targets.map((b) => b.querySelector("[data-name]")?.textContent),
+    ).toEqual(["Lina", "Hugo", "Max"])
+    await click(targets[0])
+    expect(connection.act).toHaveBeenCalledWith({
+      type: "play",
+      cardIds: ["c2"],
+      targetId: "lina",
+    })
+  })
+
+  it("asks for a target, then the card, for a Brelan", async () => {
+    const connection = fakeConnection(
+      async () => {},
+      roomWithHand([
+        { id: "b1", kind: "bobine-de-fil", spark: false },
+        { id: "b2", kind: "bobine-de-fil", spark: false },
+        { id: "b3", kind: "bobine-de-fil", spark: false },
+      ]),
+    )
+    await mount(connection)
+    for (const card of screen().querySelectorAll("[data-hand] button")) {
+      await click(card)
+    }
+    await click(button("Jouer le Brelan"))
+    await click(targetButton("Hugo"))
+    await click(button("Coupe-Mèche"))
+    expect(connection.act).toHaveBeenCalledWith({
+      type: "play",
+      cardIds: ["b1", "b2", "b3"],
+      targetId: "hugo",
+      named: "coupe-meche",
+    })
+  })
+
+  it("cancelling a picker keeps the selection", async () => {
+    const connection = fakeConnection(async () => {})
+    await mount(connection)
+    const colis = () =>
+      screen().querySelector('[data-hand] [aria-label="Colis Piégé"]')
+    await click(colis() as Element)
+    await click(button("Jouer Colis Piégé"))
+    await click(button("Annuler"))
+    expect(connection.act).not.toHaveBeenCalled()
+    expect(screen().querySelector("[data-choices]")).toBeNull()
+    expect(colis()?.getAttribute("aria-pressed")).toBe("true")
+    expect(button("Jouer Colis Piégé").disabled).toBe(false)
+  })
+
+  it("drops a picker once the play is no longer possible", async () => {
+    const connection = fakeConnection(async () => {})
+    await mount(connection)
+    await click(
+      screen().querySelector(
+        '[data-hand] [aria-label="Colis Piégé"]',
+      ) as Element,
+    )
+    await click(button("Jouer Colis Piégé"))
+    expect(screen().querySelector("[data-choices]")).not.toBeNull()
+    // The turn runs out, then comes back: the picker stays closed.
+    await act(async () =>
+      connection.emit(roomWith({ currentPlayerId: "lina" })),
+    )
+    expect(screen().querySelector("[data-choices]")).toBeNull()
+    await act(async () => connection.emit(room))
+    expect(screen().querySelector("[data-choices]")).toBeNull()
+  })
+
+  it("asks me for a card when I owe a Tribut", async () => {
+    const connection = fakeConnection(
+      async () => {},
+      roomWith({
+        pending: {
+          type: "tribute",
+          from: "me",
+          to: "lina",
+          endsAt: Date.now() + 15_000,
+        },
+      }),
+    )
+    await mount(connection)
+    expect(screen().textContent).toContain("Choisis la carte à donner à Lina.")
+    await click(
+      screen().querySelector('[data-choices] [aria-label="Colis Piégé"]'),
+    )
+    await click(button("Donner"))
+    expect(connection.act).toHaveBeenCalledWith({ type: "give", cardId: "c2" })
+  })
+
+  it("asks me where the Méga-Pétard goes, and only me", async () => {
+    const mine = fakeConnection(
+      async () => {},
+      roomWith({
+        reserveCount: 10,
+        pending: {
+          type: "defuse",
+          playerId: "me",
+          endsAt: Date.now() + 30_000,
+        },
+      }),
+    )
+    await mount(mine)
+    await click(button("dessous"))
+    await click(button("Replacer ici"))
+    expect(mine.act).toHaveBeenCalledWith({ type: "place", position: 10 })
+  })
+
+  it("tells the others who is choosing, nothing more", async () => {
+    const theirs = fakeConnection(
+      async () => {},
+      roomWith({
+        currentPlayerId: "lina",
+        pending: {
+          type: "defuse",
+          playerId: "lina",
+          endsAt: Date.now() + 30_000,
+        },
+      }),
+    )
+    await mount(theirs)
+    expect(screen().querySelector('input[type="range"]')).toBeNull()
+    expect(screen().textContent).toContain(
+      "Lina choisit où replacer le Méga-Pétard…",
+    )
+  })
+
+  it("shows the counter window to everyone", async () => {
+    const connection = fakeConnection(
+      async () => {},
+      roomWith({
+        currentPlayerId: "lina",
+        pending: {
+          type: "counter-window",
+          play: {
+            by: "lina",
+            kinds: ["colis-piege"],
+            effect: "colis-piege",
+            targetId: "hugo",
+          },
+          counters: [],
+          eligible: ["me", "hugo", "max"],
+          passed: [],
+          endsAt: Date.now() + 3000,
+        },
+      }),
+    )
+    await mount(connection)
+    expect(screen().textContent).toContain("Lina joue Colis Piégé sur Hugo.")
+  })
+
+  it("offers the host a new game when it is over", async () => {
+    const connection = fakeConnection(
+      async () => {},
+      roomWith({
+        status: "finished",
+        currentPlayerId: null,
+        winnerId: "lina",
+        eliminationOrder: ["zoe", "max", "hugo", "me"],
+      }),
+    )
+    await mount(connection)
+    expect(screen().textContent).toContain("Lina gagne la partie !")
+    await click(button("Rejouer"))
+    expect(connection.replay).toHaveBeenCalled()
   })
 
   it("a refused action shows the translated error", async () => {
