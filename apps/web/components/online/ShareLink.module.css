@@ -1,0 +1,52 @@
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.label {
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.code {
+  flex: 1;
+  font-family: var(--font-title);
+  font-size: 1.75rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.2em;
+}
+
+.copy[data-copied] {
+  border-color: var(--family-salut);
+  color: var(--family-salut-text);
+}
+
+/* Phones: the code and an icon-only button share one line. The check icon
+   still says the link was copied; the text stays for readers. */
+@media (max-width: 480px) {
+  .share {
+    flex-wrap: nowrap;
+  }
+
+  .code {
+    min-width: 0;
+    font-size: 1.5rem;
+  }
+
+  .copy {
+    flex: none;
+    width: 44px;
+    padding: 0;
+  }
+
+  .copyText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

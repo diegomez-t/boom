@@ -61,6 +61,9 @@
   --space-7: 48px;
   --space-8: 64px;
   --page-width: 960px;
+  /* Pages outside the table: one card, and controls narrower than it. */
+  --card-width: 560px;
+  --control-width: 320px;
   --dur-fast: 120ms;
   --dur-base: 240ms;
   --dur-slow: 480ms;
