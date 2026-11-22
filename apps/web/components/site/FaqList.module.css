@@ -1,0 +1,56 @@
+.faq {
+  display: flex;
+  flex-direction: column;
+}
+
+.item {
+  border-top: 1px solid var(--line);
+}
+
+.item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 48px;
+  padding: var(--space-2) 0;
+  font-family: var(--font-title);
+  font-size: 1.0625rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.question::-webkit-details-marker {
+  display: none;
+}
+
+/* A plus that turns into a cross when the answer is open. */
+.question::after {
+  content: "+";
+  flex: none;
+  color: var(--ink-muted);
+  font-size: 1.5rem;
+  line-height: 1;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.item[open] .question::after {
+  transform: rotate(45deg);
+}
+
+.question:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.answer {
+  margin: 0;
+  padding-bottom: var(--space-3);
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
