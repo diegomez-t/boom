@@ -1,0 +1,56 @@
+.stepper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.label {
+  padding: 0;
+  margin-bottom: var(--space-2);
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.control {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+}
+
+.button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+.value {
+  min-width: 3ch;
+  text-align: center;
+  font-family: var(--font-title);
+  font-size: 1.125rem;
+}

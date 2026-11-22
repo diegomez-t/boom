@@ -1,0 +1,40 @@
+/* Same height as the segmented theme switch next to it. */
+.control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 46px;
+  flex: none;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+}
+
+.select {
+  height: 100%;
+  padding: 0 calc(var(--space-3) + 20px) 0 var(--space-3);
+  border: 0;
+  border-radius: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.select:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.select option {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.chevron {
+  position: absolute;
+  right: var(--space-3);
+  color: var(--ink-muted);
+  pointer-events: none;
+}

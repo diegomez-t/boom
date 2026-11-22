@@ -1,0 +1,474 @@
+{
+  "app": {
+    "name": "Boom",
+    "description": "Le jeu de cartes où l'on s'élimine à coups de bombes."
+  },
+  "profile": {
+    "title": "Mon profil",
+    "name": "Pseudo",
+    "avatar": "Avatar",
+    "save": "Enregistrer",
+    "close": "Fermer",
+    "setup": "Créer mon profil"
+  },
+  "ink": {
+    "close": "Fermer",
+    "plus": "Plus",
+    "minus": "Moins"
+  },
+  "site": {
+    "footer": {
+      "play": "Jouer",
+      "home": "Accueil",
+      "solo": "Jouer seul",
+      "lobby": "Parties publiques",
+      "copyright": "© {year} {site}"
+    }
+  },
+  "settings": {
+    "theme": {
+      "label": "Thème",
+      "system": "Système",
+      "light": "Clair",
+      "dark": "Sombre"
+    },
+    "locale": {
+      "label": "Langue"
+    }
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "text": "Cette page n'existe pas ou n'existe plus.",
+    "home": "Retour à l'accueil"
+  },
+  "errors": {
+    "game-full": "La partie est complète.",
+    "game-started": "La partie a déjà commencé.",
+    "not-playing": "Tu ne participes plus à cette partie.",
+    "not-your-turn": "Ce n'est pas ton tour.",
+    "invalid-turn-state": "Cette action n'est pas possible maintenant.",
+    "too-few-players": "Il faut au moins 2 joueurs pour commencer.",
+    "too-many-players": "Il y a trop de joueurs dans cette partie.",
+    "player-not-found": "Joueur introuvable.",
+    "card-not-in-hand": "Cette carte n'est pas dans ta main.",
+    "invalid-combination": "Cette combinaison de cartes n'est pas valide.",
+    "invalid-target": "Cette cible n'est pas valide.",
+    "nothing-to-counter": "Il n'y a rien à contrer.",
+    "not-eligible": "Tu ne peux pas faire cela.",
+    "invalid-position": "Cette position n'est pas valide.",
+    "invalid-order": "Cet ordre n'est pas valide.",
+    "deadline-not-reached": "Le délai n'est pas encore écoulé.",
+    "invalid-payload": "Demande invalide.",
+    "rate-limited": "Trop de demandes, patiente un instant.",
+    "game-not-found": "Partie introuvable.",
+    "not-host": "Seul l'hôte peut faire cela.",
+    "not-in-game": "Tu n'es pas dans cette partie.",
+    "session-required": "Crée d'abord ton profil.",
+    "server-full": "Le serveur est complet, réessaie plus tard.",
+    "unknown": "Une erreur est survenue."
+  },
+  "cards": {
+    "back": "Dos de carte",
+    "mega-petard": {
+      "name": "Méga-Pétard",
+      "effect": "Celui qui le pioche est éliminé, sauf s'il joue un Coupe-Mèche."
+    },
+    "coupe-meche": {
+      "name": "Coupe-Mèche",
+      "effect": "Te sauve d'un Méga-Pétard, que tu replaces en secret dans la Réserve."
+    },
+    "patate-chaude": {
+      "name": "Patate Chaude",
+      "effect": "Ton tour finit sans piocher et le joueur suivant joue 2 tours."
+    },
+    "colis-piege": {
+      "name": "Colis Piégé",
+      "effect": "Ton tour finit sans piocher et le joueur de ton choix joue 2 tours."
+    },
+    "planque": {
+      "name": "Planque",
+      "effect": "Ton tour finit sans piocher."
+    },
+    "longue-vue": {
+      "name": "Longue-Vue",
+      "effect": "Regarde en secret les 3 premières cartes de la Réserve."
+    },
+    "main-habile": {
+      "name": "Main Habile",
+      "effect": "Regarde les 3 premières cartes de la Réserve et remets-les dans l'ordre de ton choix."
+    },
+    "grand-chambard": {
+      "name": "Grand Chambard",
+      "effect": "Mélange toute la Réserve."
+    },
+    "fond-de-caisse": {
+      "name": "Fond de Caisse",
+      "effect": "Finis ton tour en piochant la carte du dessous de la Réserve."
+    },
+    "tribut": {
+      "name": "Tribut",
+      "effect": "Un joueur de ton choix te donne une carte, qu'il choisit."
+    },
+    "contrordre": {
+      "name": "Contrordre",
+      "effect": "Annule l'action d'une carte ou d'une combinaison, même hors de ton tour."
+    },
+    "boulon-rouille": {
+      "name": "Boulon Rouillé",
+      "effect": "Aucun effet seul ; deux identiques forment une Paire qui vole une carte au hasard."
+    },
+    "bobine-de-fil": {
+      "name": "Bobine de Fil",
+      "effect": "Aucun effet seule ; deux identiques forment une Paire qui vole une carte au hasard."
+    },
+    "allumette-mouillee": {
+      "name": "Allumette Mouillée",
+      "effect": "Aucun effet seule ; deux identiques forment une Paire qui vole une carte au hasard."
+    },
+    "bout-de-ficelle": {
+      "name": "Bout de Ficelle",
+      "effect": "Aucun effet seul ; deux identiques forment une Paire qui vole une carte au hasard."
+    },
+    "vieux-ressort": {
+      "name": "Vieux Ressort",
+      "effect": "Aucun effet seul ; deux identiques forment une Paire qui vole une carte au hasard."
+    },
+    "fourre-tout": {
+      "name": "Fourre-Tout",
+      "effect": "Joker de Camelote : remplace n'importe quel modèle dans une Paire ou un Brelan."
+    }
+  },
+  "game": {
+    "header": {
+      "logo": "Boom",
+      "reserve": "Réserve : {count, plural, =0 {aucune carte} one {# carte} other {# cartes}}",
+      "mega": "{count, plural, =0 {aucun Méga-Pétard} one {# Méga-Pétard} other {# Méga-Pétards}}",
+      "certain": "Méga-Pétard assuré",
+      "oneIn": "environ 1 chance sur {n}",
+      "percent": "risque : {p} %",
+      "short": "{count, plural, =0 {aucune carte} one {# carte} other {# cartes}}",
+      "menu": "Menu de la partie",
+      "leave": "Quitter la partie"
+    },
+    "opponents": {
+      "label": "Adversaires",
+      "cards": "{count, plural, =0 {aucune carte} one {# carte} other {# cartes}}",
+      "playing": "joue…",
+      "away": "absent · un bot joue",
+      "eliminated": "éliminé",
+      "bot": "bot",
+      "host": "hôte",
+      "turns": "{count} tours"
+    },
+    "table": {
+      "label": "Table",
+      "reserve": "Réserve",
+      "ashes": "Tas de cendres",
+      "ashesShort": "Cendres",
+      "ashesEmpty": "Tas de cendres vide"
+    },
+    "journal": {
+      "title": "Journal",
+      "empty": "La partie commence."
+    },
+    "hand": {
+      "label": "Ta main",
+      "count": "Ta main · {count, plural, =0 {aucune carte} one {# carte} other {# cartes}}"
+    },
+    "out": {
+      "label": "Hors jeu",
+      "title": "Tu as sauté !",
+      "line": "Tu regardes la fin de la partie.",
+      "replay": "Rejouer",
+      "home": "Accueil"
+    },
+    "turn": {
+      "mine": "Ton tour",
+      "mineTimed": "Ton tour · {time}",
+      "other": "Tour de {name}",
+      "over": "Partie terminée",
+      "mineOwed": "Ton tour · {owed} tours",
+      "mineOwedTimed": "Ton tour · {owed} tours · {time}"
+    },
+    "hint": {
+      "wait": "{name} joue…",
+      "choose": "Choisis des cartes à jouer, ou pioche pour finir ton tour.",
+      "pending": "Une action est en cours.",
+      "needsTarget": "Paire : tu prendras une carte au hasard au joueur de ton choix.",
+      "needsTargetAndName": "Brelan : tu demanderas la carte de ton choix au joueur de ton choix."
+    },
+    "invalid": {
+      "coupe-meche": "Le Coupe-Mèche se joue seul, quand tu pioches un Méga-Pétard.",
+      "no-effect": "Seule, cette carte n'a aucun effet : il en faut deux identiques.",
+      "mixed": "Ces cartes ne forment pas une combinaison.",
+      "lone-contrordre": "Le Contrordre se joue pour annuler l'action d'un autre joueur.",
+      "too-many": "Une combinaison compte trois cartes au plus."
+    },
+    "actions": {
+      "label": "Actions",
+      "play": "Jouer",
+      "playCard": "Jouer {card}",
+      "playPair": "Jouer la Paire",
+      "playBrelan": "Jouer le Brelan",
+      "draw": "Piocher"
+    },
+    "log": {
+      "you": "toi",
+      "someone": "quelqu'un",
+      "combo": {
+        "pair": "Paire",
+        "brelan": "Brelan"
+      },
+      "played": {
+        "other": "{name} joue {card}.",
+        "me": "Tu joues {card}."
+      },
+      "playedOn": {
+        "other": "{name} joue {card} sur {target}.",
+        "me": "Tu joues {card} sur {target}."
+      },
+      "pair": {
+        "other": "{name} joue une {card} sur {target}.",
+        "me": "Tu joues une {card} sur {target}."
+      },
+      "brelan": {
+        "other": "{name} joue un {card} sur {target} et demande {named}.",
+        "me": "Tu joues un {card} sur {target} et demandes {named}."
+      },
+      "brelanUnnamed": {
+        "other": "{name} joue un {card} sur {target}.",
+        "me": "Tu joues un {card} sur {target}."
+      },
+      "countered": {
+        "other": "{card} de {name}.",
+        "me": "Tu joues {card}."
+      },
+      "cancelled": "L'action est annulée.",
+      "drew": {
+        "other": "{name} pioche une carte.",
+        "me": "Tu pioches une carte."
+      },
+      "drewBottom": {
+        "other": "{name} pioche la carte du dessous de la Réserve.",
+        "me": "Tu pioches la carte du dessous de la Réserve."
+      },
+      "defused": {
+        "other": "{name} a replacé un {card}.",
+        "me": "Tu as replacé un {card}."
+      },
+      "exploded": {
+        "other": "{name} a sauté sur un {card}.",
+        "me": "Tu as sauté sur un {card}."
+      },
+      "left": {
+        "other": "{name} a quitté la partie.",
+        "me": "Tu as quitté la partie."
+      },
+      "shuffled": {
+        "other": "{name} mélange la Réserve.",
+        "me": "Tu mélanges la Réserve."
+      },
+      "turns": {
+        "other": "{name} doit jouer {owed} tours.",
+        "me": "Tu dois jouer {owed} tours."
+      },
+      "taken": {
+        "other": "{to} prend une carte à {from}.",
+        "toMe": "Tu prends une carte à {from}.",
+        "fromMe": "{to} te prend une carte."
+      },
+      "takenCard": {
+        "other": "{to} prend {card} à {from}.",
+        "toMe": "Tu prends {card} à {from}.",
+        "fromMe": "{to} te prend {card}."
+      },
+      "nothing": "Rien à prendre chez {from}.",
+      "won": {
+        "other": "{name} gagne la partie !",
+        "me": "Tu gagnes la partie !"
+      }
+    },
+    "counter": {
+      "label": "Contrordre possible",
+      "play": {
+        "other": "{name} joue {card}",
+        "me": "Tu joues {card}"
+      },
+      "playOn": {
+        "other": "{name} joue {card} sur {target}",
+        "me": "Tu joues {card} sur {target}"
+      },
+      "pair": {
+        "other": "{name} joue une {card} sur {target}",
+        "me": "Tu joues une {card} sur {target}"
+      },
+      "brelan": {
+        "other": "{name} joue un {card} sur {target} et demande {named}",
+        "me": "Tu joues un {card} sur {target} et demandes {named}"
+      },
+      "sentence": "{play}.",
+      "withConsequence": "{play} : {consequence}.",
+      "consequence": {
+        "turns": "tu devras jouer {owed} tours",
+        "tribut": "tu devras lui donner une carte de ton choix",
+        "pair": "une carte de ta main, prise au hasard, lui ira",
+        "brelan": "tu devras lui donner {named} si tu en as"
+      },
+      "cancelled": {
+        "other": "Contrordre de {name} : l'action sera annulée.",
+        "me": "Ton Contrordre annulera l'action."
+      },
+      "restored": {
+        "other": "Contrordre de {name} : l'action aura lieu.",
+        "me": "Ton Contrordre rétablit l'action."
+      },
+      "counter": "Contrordre",
+      "pass": "Laisser passer"
+    },
+    "pick": {
+      "target": "Sur quel joueur ?",
+      "name": "Quelle carte demandes-tu ?",
+      "cards": "{count, plural, =0 {aucune carte} one {# carte} other {# cartes}}",
+      "cancel": "Annuler"
+    },
+    "tribute": {
+      "title": "Tribut",
+      "prompt": "Choisis la carte à donner à {name}.",
+      "give": "Donner",
+      "waiting": "{from} choisit la carte à donner à {to}…",
+      "waitingMe": "{from} choisit la carte à te donner…"
+    },
+    "defuse": {
+      "title": "Où remets-tu le Méga-Pétard ?",
+      "position": "Place dans la Réserve",
+      "top": "dessus",
+      "middle": "milieu",
+      "bottom": "dessous",
+      "atTop": "Sur le dessus : ce sera la prochaine carte piochée",
+      "atBottom": "Tout en dessous",
+      "under": "Sous {count, plural, one {# carte} other {# cartes}}",
+      "place": "Replacer ici",
+      "waiting": "{name} choisit où replacer le Méga-Pétard…"
+    },
+    "reorder": {
+      "title": "Remets le dessus de la Réserve dans l'ordre",
+      "hint": "La carte du haut sera piochée la première.",
+      "top": "dessus",
+      "up": "Monter {card}",
+      "down": "Descendre {card}",
+      "confirm": "Valider l'ordre",
+      "waiting": "{name} remet le dessus de la Réserve dans l'ordre…"
+    },
+    "peek": {
+      "title": "Le dessus de la Réserve",
+      "hint": "Toi seul les vois · la première sera piochée en premier"
+    },
+    "timer": {
+      "left": "Encore {seconds, plural, one {# seconde} other {# secondes}}",
+      "turn": "Fin du tour dans {seconds, plural, one {# seconde} other {# secondes}}"
+    },
+    "over": {
+      "title": "Partie terminée",
+      "winner": {
+        "other": "{name} gagne la partie !",
+        "me": "Tu gagnes la partie !"
+      },
+      "noWinner": "Personne ne gagne cette partie.",
+      "ranking": "Classement",
+      "you": "{name} (toi)",
+      "replay": "Rejouer",
+      "waitingHost": "En attente de l'hôte…",
+      "home": "Retour à l'accueil"
+    },
+    "heading": "Boom — partie en cours"
+  },
+  "home": {
+    "title": "Boom",
+    "tagline": "Pioche, joue tes cartes et évite le Méga-Pétard : le dernier debout l'emporte.",
+    "solo": "Jouer seul",
+    "create": "Créer une partie privée",
+    "lobby": "Parties publiques",
+    "code": "Code de partie",
+    "codePlaceholder": "Ex. : K7MQ2P",
+    "join": "Rejoindre",
+    "codeInvalid": "Code invalide : 6 caractères.",
+    "resume": "Reprendre la partie en cours",
+    "resumeOnline": "En ligne · {code}",
+    "resumeSolo": "Partie solo"
+  },
+  "solo": {
+    "title": "Partie solo",
+    "back": "Retour à l'accueil",
+    "bots": "Nombre de bots",
+    "fewerBots": "Retirer un bot",
+    "moreBots": "Ajouter un bot",
+    "settings": "Réglages",
+    "start": "Commencer",
+    "newGame": "Nouvelle partie",
+    "resume": "Reprendre la partie",
+    "resumeHint": "Une partie solo est en cours."
+  },
+  "lobby": {
+    "title": "Parties publiques",
+    "back": "Retour à l'accueil",
+    "empty": "Aucune partie publique en attente.",
+    "emptyHint": "Crée la tienne : elle apparaîtra ici pour tout le monde.",
+    "create": "Créer une partie publique",
+    "join": "Rejoindre",
+    "list": "Parties publiques en attente",
+    "players": "{count}/{max} joueurs",
+    "turn": "{seconds} s par tour",
+    "noLimit": "Sans minuteur",
+    "loading": "Recherche des parties…"
+  },
+  "online": {
+    "reconnecting": "Reconnexion…",
+    "notFound": {
+      "title": "Partie introuvable",
+      "description": "La partie {code} n'existe pas ou a expiré.",
+      "lost": "La connexion à la partie {code} a été perdue.",
+      "home": "Retour à l'accueil"
+    },
+    "share": {
+      "code": "Code",
+      "copy": "Copier le lien",
+      "copied": "Lien copié",
+      "failed": "Copie impossible"
+    },
+    "waiting": {
+      "title": "Salon",
+      "leave": "Quitter le salon",
+      "players": "Joueurs ({count}/{max})",
+      "host": "Hôte",
+      "bot": "bot",
+      "addBot": "Ajouter un bot",
+      "removeBot": "Retirer {name}",
+      "settings": "Réglages",
+      "start": "Lancer la partie",
+      "needsTwo": "Il faut au moins 2 joueurs pour lancer la partie.",
+      "waitHost": "En attente de l'hôte…"
+    }
+  },
+  "gameSettings": {
+    "visibility": {
+      "label": "Visibilité",
+      "private": "Privée",
+      "public": "Publique"
+    },
+    "maxPlayers": "Places",
+    "fewerPlayers": "Une place de moins",
+    "morePlayers": "Une place de plus",
+    "turnDuration": {
+      "label": "Minuteur",
+      "none": "Aucun",
+      "seconds": "{seconds} s",
+      "publicHint": "Une partie publique a toujours un minuteur."
+    }
+  },
+  "crash": {
+    "title": "Quelque chose a sauté",
+    "text": "La page a rencontré un problème. Tu peux réessayer ou revenir à l'accueil.",
+    "retry": "Réessayer",
+    "home": "Accueil"
+  }
+}

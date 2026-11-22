@@ -1,0 +1,9 @@
+.timer {
+  display: inline-flex;
+  color: var(--ink);
+}
+
+/* The last three seconds in the danger colour. */
+.timer [data-low] {
+  color: var(--family-danger-text);
+}

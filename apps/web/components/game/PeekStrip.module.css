@@ -1,0 +1,43 @@
+/* A small private strip: what only I know about the Réserve. */
+.peek {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  border: 1.5px dotted var(--family-reserve);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+}
+
+.text {
+  flex: 0 1 auto;
+}
+
+.title {
+  margin: 0;
+  color: var(--family-reserve-text);
+  font-size: 1rem;
+}
+
+.hint {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-style: italic;
+}
+
+.cards {
+  --card-width: 56px;
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 640px) {
+  .cards {
+    --card-width: 48px;
+  }
+}
