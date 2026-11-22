@@ -45,18 +45,30 @@ export function InkDialog({
     if (!open && dialog.open) dialog.close()
   }, [open])
 
+  // Set when the cleanup below closes the dialog: the "close" event that
+  // follows is not the player's doing.
+  const closedByCleanup = useRef(false)
+
   // Unmounted while open (a choice made or timed out): close it while it is
   // still in the document, so the browser gives focus back where it was.
+  // React's development StrictMode also runs this cleanup once right after
+  // mounting, then shows the dialog again: its late event must not cancel.
   useLayoutEffect(() => {
     const dialog = ref.current
     return () => {
-      if (dialog?.open) dialog.close()
+      if (!dialog?.open) return
+      closedByCleanup.current = true
+      dialog.close()
     }
   }, [])
 
   // The native "close" event is the single source of onClose. When the parent
   // closes via `open`, dialog.close() fires it too, so ignore that echo.
   const handleClose = () => {
+    if (closedByCleanup.current) {
+      closedByCleanup.current = false
+      return
+    }
     if (!open) return
     // A browser may still close it (e.g. Escape twice): show it again.
     if (!dismissible) ref.current?.showModal()

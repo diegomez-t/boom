@@ -376,5 +376,88 @@
       "waitingHost": "En attente de l'hôte…",
       "home": "Retour à l'accueil"
     }
+  },
+  "home": {
+    "title": "Boom",
+    "tagline": "Pioche, joue tes cartes et évite le Méga-Pétard : le dernier debout l'emporte.",
+    "solo": "Jouer seul",
+    "create": "Créer une partie privée",
+    "lobby": "Parties publiques",
+    "code": "Code de partie",
+    "codePlaceholder": "Ex. : K7MQ2P",
+    "join": "Rejoindre",
+    "codeInvalid": "Code invalide : 6 caractères.",
+    "resume": "Reprendre la partie en cours",
+    "resumeOnline": "En ligne · {code}",
+    "resumeSolo": "Partie solo"
+  },
+  "solo": {
+    "title": "Partie solo",
+    "back": "Retour à l'accueil",
+    "bots": "Nombre de bots",
+    "fewerBots": "Retirer un bot",
+    "moreBots": "Ajouter un bot",
+    "settings": "Réglages",
+    "start": "Commencer",
+    "newGame": "Nouvelle partie",
+    "resume": "Reprendre la partie",
+    "resumeHint": "Une partie solo est en cours."
+  },
+  "lobby": {
+    "title": "Parties publiques",
+    "back": "Retour à l'accueil",
+    "empty": "Aucune partie publique en attente.",
+    "emptyHint": "Crée la tienne : elle apparaîtra ici pour tout le monde.",
+    "create": "Créer une partie publique",
+    "join": "Rejoindre",
+    "list": "Parties publiques en attente",
+    "players": "{count}/{max} joueurs",
+    "turn": "{seconds} s par tour",
+    "noLimit": "Sans minuteur",
+    "loading": "Recherche des parties…"
+  },
+  "online": {
+    "reconnecting": "Reconnexion…",
+    "notFound": {
+      "title": "Partie introuvable",
+      "description": "La partie {code} n'existe pas ou a expiré.",
+      "lost": "La connexion à la partie {code} a été perdue.",
+      "home": "Retour à l'accueil"
+    },
+    "share": {
+      "code": "Code",
+      "copy": "Copier le lien",
+      "copied": "Lien copié",
+      "failed": "Copie impossible"
+    },
+    "waiting": {
+      "title": "Salon",
+      "leave": "Quitter le salon",
+      "players": "Joueurs ({count}/{max})",
+      "host": "Hôte",
+      "bot": "bot",
+      "addBot": "Ajouter un bot",
+      "removeBot": "Retirer {name}",
+      "settings": "Réglages",
+      "start": "Lancer la partie",
+      "needsTwo": "Il faut au moins 2 joueurs pour lancer la partie.",
+      "waitHost": "En attente de l'hôte…"
+    }
+  },
+  "gameSettings": {
+    "visibility": {
+      "label": "Visibilité",
+      "private": "Privée",
+      "public": "Publique"
+    },
+    "maxPlayers": "Places",
+    "fewerPlayers": "Une place de moins",
+    "morePlayers": "Une place de plus",
+    "turnDuration": {
+      "label": "Minuteur",
+      "none": "Aucun",
+      "seconds": "{seconds} s",
+      "publicHint": "Une partie publique a toujours un minuteur."
+    }
   }
 }
