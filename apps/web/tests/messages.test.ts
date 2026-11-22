@@ -222,3 +222,31 @@ describe("error messages", () => {
     )
   })
 })
+
+describe("wording reviewed by a native reader", () => {
+  const text = (messages: unknown) => leaves(messages).map(([, value]) => value)
+
+  it("es: a problem is « avisado », not « denunciado »", () => {
+    expect(es.site.prose.mail.report).toBe("Aviso")
+    expect(
+      text(es).filter((value) => /denunci\w* (un|el) problema/i.test(value)),
+    ).toEqual([])
+    expect(es.faq.categories.app.items[2]?.q).toBe(
+      "¿Cómo aviso de un problema o de un apodo?",
+    )
+  })
+
+  it("es: a page « ha dejado de existir », the Reserve has many cards", () => {
+    expect(es.notFound.text).toBe(
+      "Esta página no existe o ha dejado de existir.",
+    )
+    expect(text(es).filter((value) => /gruesa|adelgace/.test(value))).toEqual(
+      [],
+    )
+  })
+
+  it("it: no gendered « lui » for the player, about page « Informazioni su »", () => {
+    expect(itMessages.game.counter.consequence.pair).not.toMatch(/\blui\b/)
+    expect(itMessages.about.title).toBe("Informazioni su {site}")
+  })
+})
