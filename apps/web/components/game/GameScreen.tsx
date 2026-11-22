@@ -40,7 +40,13 @@ type Props = {
   onLeave?: () => void
   /** Solo only: once I am out, a new game with the same table. */
   onPlayAgain?: (game: GameView) => void
+  /** Online: a refusal says the game or my seat in it is gone. */
+  onGone?: (code: GoneCode) => void
 }
+
+type GoneCode = "not-in-game" | "game-not-found"
+const isGone = (code: string): code is GoneCode =>
+  code === "not-in-game" || code === "game-not-found"
 
 /** After Jouer: the target to choose, then (Brelan) the card to ask for. */
 type Picking = { step: "target" } | { step: "name"; targetId: string } | null
@@ -52,7 +58,12 @@ function opponents(players: PlayerView[], viewerId: string): PlayerView[] {
 }
 
 /** The game table: opponents on top, piles and journal, the hand, actions. */
-export function GameScreen({ connection, onLeave, onPlayAgain }: Props) {
+export function GameScreen({
+  connection,
+  onLeave,
+  onPlayAgain,
+  onGone,
+}: Props) {
   const t = useTranslations()
   const { room, offset } = useConnection(connection)
   const [selected, setSelected] = useState<string[]>([])
@@ -113,13 +124,17 @@ export function GameScreen({ connection, onLeave, onPlayAgain }: Props) {
             : null
   const shownError = error?.dialog === dialog ? error.text : null
 
-  const fail = (reason: unknown) =>
+  const fail = (reason: unknown) => {
+    if (onGone && reason instanceof ConnectionError && isGone(reason.code)) {
+      return onGone(reason.code)
+    }
     setError({
       text: t(
         `errors.${reason instanceof ConnectionError ? reason.code : "unknown"}`,
       ),
       dialog,
     })
+  }
   /** Sends an action, unless one is still in flight. */
   const act = (action: GameAction, done?: () => void) => {
     const task = start(() => connection.act(action))

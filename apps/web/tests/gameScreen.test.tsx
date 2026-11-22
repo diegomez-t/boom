@@ -541,6 +541,21 @@ describe("GameScreen", () => {
     expect(button("Piocher").disabled).toBe(false)
   })
 
+  it("a refusal saying the game or my seat is gone hands over to the page", async () => {
+    for (const code of ["not-in-game", "game-not-found"] as const) {
+      const onGone = vi.fn()
+      const connection = fakeConnection(() =>
+        Promise.reject(new ConnectionError(code)),
+      )
+      await mount(connection, { onGone })
+      await click(button("Piocher"))
+      expect(onGone).toHaveBeenCalledWith(code)
+      expect(screen().querySelector("[role='status']")?.textContent).toBe("")
+      act(() => root?.unmount())
+      container?.remove()
+    }
+  })
+
   it("a refusal while a dialog is open shows in the dialog", async () => {
     const connection = fakeConnection(
       () => Promise.reject(new ConnectionError("not-eligible")),
