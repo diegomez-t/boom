@@ -27,7 +27,7 @@ Le Contrordre se traduit partout par le mot « annulation » de la langue (choix
 | Français | English | Español | Italiano |
 | --- | --- | --- | --- |
 | Boom | Boom | Boom | Boom |
-| Méga-Pétard | Mega Banger | Megabomba | Megapetardo |
+| Méga-Pétard | Mega Banger | Megabomba | Megabomba |
 | Coupe-Mèche | Fuse Cutter | Cortamechas | Tagliamiccia |
 | Patate Chaude | Hot Potato | Papa Caliente | Patata Bollente |
 | Colis Piégé | Parcel Bomb | Paquete Bomba | Pacco Bomba |
