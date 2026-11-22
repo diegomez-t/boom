@@ -334,7 +334,7 @@
       "consequence": {
         "turns": "dovrai giocare {owed} turni",
         "tribut": "dovrai dargli una carta a tua scelta",
-        "pair": "una carta della tua mano, presa a caso, andrà a lui",
+        "pair": "una carta della tua mano, presa a caso, passerà nella sua mano",
         "brelan": "dovrai dargli {named} se ce l'hai"
       },
       "cancelled": {
@@ -989,7 +989,7 @@
     }
   },
   "about": {
-    "title": "Chi c'è dietro {site}",
+    "title": "Informazioni su {site}",
     "sections": {
       "game": {
         "heading": "Il gioco",

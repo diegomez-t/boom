@@ -34,7 +34,7 @@
       "mail": {
         "contact": "Contacto",
         "feedback": "Comentario",
-        "report": "Denuncia",
+        "report": "Aviso",
         "privacy": "Datos personales"
       }
     },
@@ -57,7 +57,7 @@
   },
   "notFound": {
     "title": "Página no encontrada",
-    "text": "Esta página no existe o ya no existe.",
+    "text": "Esta página no existe o ha dejado de existir.",
     "home": "Volver al inicio"
   },
   "errors": {
@@ -809,7 +809,7 @@
       "tips": {
         "heading": "Consejos de juego",
         "items": [
-          "<b>Ahorra cartas al principio.</b> Cuando la Reserva es gruesa, el riesgo de robar una Megabomba es bajo: guarda tus Escondites y tus Papas Calientes para el final.",
+          "<b>Ahorra cartas al principio.</b> Cuando quedan muchas cartas en la Reserva, el riesgo de robar una Megabomba es bajo: guarda tus Escondites y tus Papas Calientes para el final.",
           "<b>Cuenta la Reserva.</b> Con 3 Megabombas en 12 cartas, tienes 1 posibilidad entre 4 en cada robo. Con 1 en 40, más o menos 1 entre 40.",
           "<b>Fíjate en los Cortamechas.</b> Cuando alguien vuelve a colocar una Megabomba, pregúntate dónde ha podido meterla: arriba, quizá, para el siguiente jugador.",
           "<b>Guarda una Anulación.</b> Es tu única defensa fuera de tu turno."
@@ -957,7 +957,7 @@
         "items": [
           {
             "q": "¿Cuándo jugar los Escondites y las Papas Calientes?",
-            "a": "Mejor tarde. Al principio, la Reserva es gruesa y el riesgo de robar una Megabomba es bajo. Guarda tus cartas para esquivar para cuando la Reserva adelgace: el riesgo que se muestra arriba de la pantalla te ayuda a decidir."
+            "a": "Mejor tarde. Al principio, quedan muchas cartas en la Reserva y el riesgo de robar una Megabomba es bajo. Guarda tus cartas para esquivar hasta que queden pocas en la Reserva: el riesgo que se muestra arriba de la pantalla te ayuda a decidir."
           },
           {
             "q": "¿Cómo saber si viene una Megabomba?",
@@ -981,7 +981,7 @@
             "a": "No, nada obligatorio. Boom se juega en el navegador, tanto en el ordenador como en el móvil, en francés, inglés, español e italiano. Si quieres, puedes instalarlo como una aplicación: en Android o en el ordenador, usa el botón «Instalar la aplicación» de la página de inicio (o el menú de tu navegador); en iPhone y iPad, toca Compartir y luego «Añadir a pantalla de inicio». Tu apodo y tu avatar se quedan en tu navegador."
           },
           {
-            "q": "¿Cómo denuncio un problema o un apodo?",
+            "q": "¿Cómo aviso de un problema o de un apodo?",
             "a": "Escribe a la dirección de contacto que aparece en el aviso legal, indicando el código de la partida si hace falta."
           }
         ]
@@ -1224,7 +1224,7 @@
         ]
       },
       "report": {
-        "heading": "5. Denunciar un problema",
+        "heading": "5. Avisar de un problema",
         "body": [
           "Un apodo o un comportamiento que denunciar, un fallo que comunicar: escribe a <contactReport></contactReport> indicando el código de la partida."
         ]
