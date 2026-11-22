@@ -24,9 +24,13 @@ type Step = { key: string; handle: TimerHandle }
 type Deadline = { key: string; handle: TimerHandle; fired: boolean }
 
 // A decision point: a step armed for one never fires in another, or its speed
-// would give a hand away.
+// would give a hand away. The counter count tells apart two windows opened in
+// the same millisecond.
 function decisionKey(game: Game): string {
   const pending = game.pending
+  if (pending?.type === "counter-window") {
+    return `${game.turnNumber}:counter-window:${pending.endsAt}:${pending.counters.length}`
+  }
   const endsAt = pending && "endsAt" in pending ? pending.endsAt : ""
   return `${game.turnNumber}:${pending?.type ?? "turn"}:${endsAt}`
 }
@@ -109,7 +113,12 @@ export class GameDriver {
     try {
       // The action comes from the current view, never from the game.
       const action = this.bot.decide(game.toView(playerId))
-      if (action) this.host.act(playerId, action)
+      if (!action) {
+        // A player who must act always has a move: the game could stall.
+        console.error(`driver: no move for ${playerId} who must act at ${key}`)
+        return
+      }
+      this.host.act(playerId, action)
     } catch (error) {
       console.error(`driver: step for ${playerId} failed`, error)
       this.schedule()
@@ -147,7 +156,8 @@ export class GameDriver {
       this.host.expire()
     } catch (error) {
       if (error instanceof GameError && error.code === "deadline-not-reached") {
-        // Fired early: try again, at least 1 ms later so it cannot spin.
+        // Fired early: try again. The 1 ms minimum is intended, so an early
+        // timer can never spin at 0 ms.
         this.armDeadline(key, endsAt, 1)
         return
       }

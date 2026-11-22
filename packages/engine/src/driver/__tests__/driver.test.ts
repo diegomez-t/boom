@@ -264,6 +264,30 @@ describe("GameDriver", () => {
     expect(t.by("p2")[0]?.at).toBe(1640)
   })
 
+  it("a counter in the same millisecond still re-draws the steps", () => {
+    let draws = 0
+    const t = setup(
+      {
+        players: 3,
+        hands: {
+          p1: ["grand-chambard", "boulon-rouille"],
+          p2: ["boulon-rouille"],
+          p3: ["contrordre"],
+        },
+        reserve: [...quietReserve],
+        bots: ["p2"],
+      },
+      // 0.9 for p2's first step, then 0 for any later draw.
+      { rng: () => (draws++ === 0 ? 0.9 : 0) },
+    )
+    playChambard(t.host)
+    // Same endsAt: only the counter count tells the windows apart.
+    t.host.act("p3", { type: "counter", cardId: "contrordre-1" })
+    expect(t.fake.pending()).toBe(2)
+    t.fake.advance(1200)
+    expect(t.by("p2").map((a) => a.at)).toEqual([600])
+  })
+
   it("expires the window at its deadline when a human stays silent", () => {
     const t = chambard([])
     playChambard(t.host)
@@ -365,11 +389,15 @@ describe("GameDriver", () => {
     expect(t.driver.turnEndsAt).toBeNull()
   })
 
-  it("drops the step when the bot has no move", () => {
+  it("logs and drops the step when the bot has no move", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {})
     vi.spyOn(Bot.prototype, "decide").mockReturnValue(null)
     const t = botTurn()
     t.fake.advance(1200)
     expect(t.acts).toEqual([])
     expect(t.fake.pending()).toBe(0)
+    expect(error).toHaveBeenCalledTimes(1)
+    expect(String(error.mock.calls[0]?.[0])).toContain("p2")
+    expect(String(error.mock.calls[0]?.[0])).toContain("1:turn:")
   })
 })
