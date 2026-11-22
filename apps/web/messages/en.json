@@ -40,6 +40,7 @@
     },
     "host": {
       "location": "8 rue de la Ville l'Évêque, 75008 Paris, France",
+      "phone": "+33 1 84 13 00 00",
       "region": "Europe (European Union)"
     }
   },
@@ -1038,7 +1039,7 @@
       "hosting": {
         "heading": "Hosting",
         "body": [
-          "<b>{host}</b>, {location} — <hostLink>scaleway.com</hostLink>. The server is located in {region}."
+          "<b>{host}</b>, {location}, phone {phone} — <hostLink>scaleway.com</hostLink>. The server is located in {region}."
         ]
       },
       "ip": {
@@ -1069,7 +1070,7 @@
       "summary": {
         "heading": "The short version",
         "items": [
-          "No account, no email, no database, no tracking cookie, no analytics, no advertising.",
+          "No account, no database, no tracking cookie, no analytics, no advertising. The site never asks for your email: writing to the contact address is optional.",
           "Your nickname and avatar are kept <b>in your browser</b>. The server only holds them in memory, for the length of your visit and your online games, without writing them anywhere.",
           "Nothing is sold or shared for commercial purposes."
         ]
@@ -1129,6 +1130,11 @@
               "IP address",
               "To route connections",
               "The game doesn't record it. The web server may keep it in its technical logs for a limited time."
+            ],
+            [
+              "Your email address and the content of your message, if you write to the contact address",
+              "To answer you",
+              "With the publisher's email provider, until your request is handled, then for one year at most for follow-up"
             ]
           ]
         },
@@ -1141,7 +1147,7 @@
         "heading": "Legal basis",
         "items": [
           "<b>Performance of the service</b> you request: playing a game.",
-          "<b>Legitimate interest</b> in running and protecting the site (the server's technical logs)."
+          "<b>Legitimate interest</b> in running and protecting the site (the server's technical logs) and in answering messages sent to the contact address."
         ],
         "after": [
           "Local storage and the language cookie are used only to make the site work: so they don't require consent."

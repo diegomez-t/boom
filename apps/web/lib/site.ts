@@ -33,7 +33,7 @@ export const EDITOR_LINKS = {
  */
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() ?? ""
 
-/** Its location and server region are translated (`site.host`). */
+/** Its address, phone and server region are in the messages (`site.host`). */
 export const HOST = {
   name: "Scaleway SAS",
   url: "https://www.scaleway.com",
@@ -41,7 +41,7 @@ export const HOST = {
 } as const
 
 /** Shown at the top of the legal pages: update it when they change. */
-export const LEGAL_UPDATED_AT = "2026-11-22"
+export const LEGAL_UPDATED_AT = "2026-11-23"
 
 /** Minimum age to play without a parent's permission. */
 export const MINIMUM_AGE = 15

@@ -40,6 +40,7 @@
     },
     "host": {
       "location": "8 rue de la Ville l'Évêque, 75008 París, Francia",
+      "phone": "+33 1 84 13 00 00",
       "region": "Europa (Unión Europea)"
     }
   },
@@ -1045,7 +1046,7 @@
       "hosting": {
         "heading": "Alojamiento",
         "body": [
-          "<b>{host}</b>, {location} — <hostLink>scaleway.com</hostLink>. El servidor está situado en {region}."
+          "<b>{host}</b>, {location}, tel. {phone} — <hostLink>scaleway.com</hostLink>. El servidor está situado en {region}."
         ]
       },
       "ip": {
@@ -1076,7 +1077,7 @@
       "summary": {
         "heading": "Lo esencial",
         "items": [
-          "Sin cuenta, sin correo electrónico, sin base de datos, sin cookies de seguimiento, sin estadísticas, sin publicidad.",
+          "Sin cuenta, sin base de datos, sin cookies de seguimiento, sin estadísticas, sin publicidad. El sitio no te pide ningún correo electrónico: escribir a la dirección de contacto es opcional.",
           "Tu apodo y tu avatar se guardan <b>en tu navegador</b>. El servidor solo los mantiene en memoria, durante tu visita y tus partidas en línea, sin escribirlos en ninguna parte.",
           "No se vende ni se comparte nada con fines comerciales."
         ]
@@ -1136,6 +1137,11 @@
               "Dirección IP",
               "Encaminar las conexiones",
               "El juego no la registra. El servidor web puede guardarla en sus registros técnicos durante un tiempo limitado."
+            ],
+            [
+              "Tu dirección de correo electrónico y el contenido de tu mensaje, si escribes a la dirección de contacto",
+              "Responderte",
+              "En el proveedor de correo del editor, hasta que se atienda tu solicitud, y después un año como máximo para su seguimiento"
             ]
           ]
         },
@@ -1148,7 +1154,7 @@
         "heading": "Base jurídica",
         "items": [
           "<b>Prestación del servicio</b> que pides: jugar una partida.",
-          "<b>Interés legítimo</b> en hacer funcionar y proteger el sitio (registros técnicos del servidor)."
+          "<b>Interés legítimo</b> en hacer funcionar y proteger el sitio (registros técnicos del servidor) y en responder a los mensajes enviados a la dirección de contacto."
         ],
         "after": [
           "El almacenamiento local y la cookie de idioma solo sirven para el funcionamiento del sitio: por eso no requieren consentimiento."
