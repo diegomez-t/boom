@@ -26,6 +26,7 @@ import styles from "./GameScreen.module.css"
 import { Hand } from "./Hand"
 import { NamePicker } from "./NamePicker"
 import { OpponentBand } from "./OpponentBand"
+import { OutPanel } from "./OutPanel"
 import { PeekStrip } from "./PeekStrip"
 import { ReorderDialog } from "./ReorderDialog"
 import { TableCenter } from "./TableCenter"
@@ -165,7 +166,9 @@ export function GameScreen({ connection, onLeave }: Props) {
             stamp={bursts.stamp}
           />
         )}
-        {!me.eliminated && (
+        {me.eliminated ? (
+          <OutPanel playerId={me.id} burst={bursts.explosions[me.id]} />
+        ) : (
           <Hand
             ref={handRef}
             playerId={me.id}
@@ -177,6 +180,7 @@ export function GameScreen({ connection, onLeave }: Props) {
         <ActionBar
           turn={turn}
           currentName={current?.name ?? ""}
+          out={me.eliminated}
           held={pending !== null}
           busy={busy}
           heldHint={pendingHint(game, t)}

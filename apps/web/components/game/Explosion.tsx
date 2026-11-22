@@ -1,3 +1,6 @@
+"use client"
+
+import { useState } from "react"
 import styles from "./Explosion.module.css"
 
 /** A star of `points` spikes between two radii, around the centre. */
@@ -18,13 +21,23 @@ const RAYS =
   "M0 -49 V-58 M35 -35 l6 -6 M49 0 h9 M35 35 l6 6 M0 49 v9 M-35 35 l-6 6 M-49 0 h-9 M-35 -35 l-6 -6"
 
 /**
- * The burst over an exploded player's chip: a danger-red flash outlined in
- * ink that blows up and fades (CSS keyframes, skipped under reduced motion).
- * It ends invisible and never takes clicks or space.
+ * The burst over an exploded player's chip or my out panel: a danger-red
+ * flash outlined in ink that blows up and fades (CSS keyframes, hidden under
+ * reduced motion). It never takes clicks or space, and leaves once played:
+ * nothing stays behind to stretch the band it sits in.
  */
 export function Explosion() {
+  const [done, setDone] = useState(false)
+  if (done) return null
   return (
-    <span className={styles.burst} aria-hidden="true" data-explosion>
+    <span
+      className={styles.burst}
+      aria-hidden="true"
+      data-explosion
+      onAnimationEnd={(event) => {
+        if (event.target === event.currentTarget) setDone(true)
+      }}
+    >
       <svg className={styles.svg} viewBox="-60 -60 120 120">
         <path className={styles.flash} d={FLASH} />
         <path className={styles.core} d={CORE} />

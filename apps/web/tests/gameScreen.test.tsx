@@ -634,4 +634,106 @@ describe("GameScreen", () => {
     await act(async () => connection.emit(state))
     expect(screen().querySelector("[data-stamp]")).not.toBeNull()
   })
+
+  it("an explosion already in the journal sets nothing off", async () => {
+    const exploded: LogEntry = {
+      seq: 7,
+      event: { type: "exploded", by: "hugo" },
+      visibleTo: null,
+    }
+    await mount(
+      fakeConnection(
+        async () => {},
+        roomWith({
+          log: [...log, exploded],
+          players: game.players.map((p) =>
+            p.id === "hugo" ? { ...p, eliminated: true, handCount: 0 } : p,
+          ),
+        }),
+      ),
+    )
+    expect(screen().querySelector("[data-explosion]")).toBeNull()
+  })
+
+  it("a new game clears the bursts of the last one", async () => {
+    const connection = fakeConnection(async () => {})
+    await mount(connection)
+    const exploded: LogEntry = {
+      seq: 7,
+      event: { type: "exploded", by: "hugo" },
+      visibleTo: null,
+    }
+    await act(async () =>
+      connection.emit(roomWith({ log: [...log, exploded] })),
+    )
+    expect(screen().querySelector("[data-explosion]")).not.toBeNull()
+    await act(async () =>
+      connection.emit(roomWith({ code: "NEW000", log: [] })),
+    )
+    expect(screen().querySelector("[data-explosion]")).toBeNull()
+  })
+
+  it("tells me I blew up, where my hand was, with no actions left", async () => {
+    const connection = fakeConnection(async () => {})
+    await mount(connection)
+    const exploded: LogEntry = {
+      seq: 7,
+      event: { type: "exploded", by: "me" },
+      visibleTo: null,
+    }
+    const state = roomWith({
+      currentPlayerId: "lina",
+      log: [...log, exploded],
+      players: game.players.map((p) =>
+        p.id === "me" ? { ...p, eliminated: true, hand: [], handCount: 0 } : p,
+      ),
+    })
+    await act(async () => connection.emit(state))
+    const panel = screen().querySelector('[data-anchor="player:me"]')
+    expect(panel?.textContent).toContain("Tu as sauté !")
+    expect(panel?.textContent).toContain("Tu regardes la fin de la partie.")
+    expect(panel?.querySelector("[data-explosion]")).not.toBeNull()
+    expect(button("Piocher")).toBeUndefined()
+    expect(screen().querySelector("[data-hand]")).toBeNull()
+  })
+
+  describe("card flights", () => {
+    const drew: LogEntry = {
+      seq: 7,
+      event: { type: "drew", by: "hugo", from: "top" },
+      visibleTo: null,
+    }
+    const flights = () => screen().querySelectorAll("[data-flights] > *")
+
+    // happy-dom lays nothing out: give every element a box to fly between.
+    const withBoxes = () =>
+      vi
+        .spyOn(HTMLElement.prototype, "getBoundingClientRect")
+        .mockReturnValue(new DOMRect(10, 10, 84, 126))
+
+    afterEach(() => vi.restoreAllMocks())
+
+    it("flies a card for a new journal entry", async () => {
+      withBoxes()
+      const connection = fakeConnection(async () => {})
+      await mount(connection)
+      await act(async () => connection.emit(roomWith({ log: [...log, drew] })))
+      expect(flights()).toHaveLength(1)
+    })
+
+    it("flies nothing under reduced motion", async () => {
+      withBoxes()
+      vi.spyOn(window, "matchMedia").mockImplementation(
+        (query) =>
+          ({
+            matches: query.includes("reduce"),
+            media: query,
+          }) as MediaQueryList,
+      )
+      const connection = fakeConnection(async () => {})
+      await mount(connection)
+      await act(async () => connection.emit(roomWith({ log: [...log, drew] })))
+      expect(flights()).toHaveLength(0)
+    })
+  })
 })
