@@ -9,6 +9,8 @@ type Props = {
   currentPlayerId: string | null
   turnsOwed: number
   hostId: string
+  /** Who exploded before our eyes, with the journal entry that said so. */
+  explosions?: Record<string, number>
 }
 
 /** One chip per opponent in a band that scrolls sideways when too wide. */
@@ -17,6 +19,7 @@ export function OpponentBand({
   currentPlayerId,
   turnsOwed,
   hostId,
+  explosions = {},
 }: Props) {
   const t = useTranslations("game.opponents")
   return (
@@ -31,6 +34,7 @@ export function OpponentBand({
                 active={active}
                 owed={active ? turnsOwed : 0}
                 isHost={player.id === hostId}
+                burst={explosions[player.id]}
               />
             </li>
           )

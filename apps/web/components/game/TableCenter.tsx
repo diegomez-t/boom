@@ -11,19 +11,23 @@ export function TableCenter({ view }: { view: GameView }) {
   return (
     <section className={styles.table} aria-label={t("label")}>
       <figure className={styles.pile}>
-        <CardBack count={view.reserveCount} />
+        <div className={styles.spot} data-anchor="reserve">
+          <CardBack count={view.reserveCount} />
+        </div>
         <figcaption className={styles.caption}>{t("reserve")}</figcaption>
       </figure>
       <figure className={styles.pile}>
-        {view.ashesTop ? (
-          <PlayingCard card={view.ashesTop} />
-        ) : (
-          <span
-            className={styles.empty}
-            role="img"
-            aria-label={t("ashesEmpty")}
-          />
-        )}
+        <div className={styles.spot} data-anchor="ashes">
+          {view.ashesTop ? (
+            <PlayingCard card={view.ashesTop} />
+          ) : (
+            <span
+              className={styles.empty}
+              role="img"
+              aria-label={t("ashesEmpty")}
+            />
+          )}
+        </div>
         <figcaption className={styles.caption}>
           <span className={styles.long}>{t("ashes")}</span>
           <span className={styles.short}>{t("ashesShort")}</span>

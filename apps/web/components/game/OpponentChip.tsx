@@ -1,6 +1,7 @@
 import type { PlayerView } from "@boom/engine"
 import { useTranslations } from "next-intl"
 import { Avatar } from "@/components/avatar/Avatar"
+import { Explosion } from "./Explosion"
 import styles from "./OpponentChip.module.css"
 
 /** Backs drawn under the name at most; the text says the exact count. */
@@ -13,10 +14,12 @@ type Props = {
   /** Turns this player must play (an orange label from 2). */
   owed: number
   isHost: boolean
+  /** The journal entry of this player's explosion, seen happening. */
+  burst?: number
 }
 
 /** An opponent in the top band: name, state and face-down cards only. */
-export function OpponentChip({ player, active, owed, isHost }: Props) {
+export function OpponentChip({ player, active, owed, isHost, burst }: Props) {
   const t = useTranslations("game.opponents")
   const cards = t("cards", { count: player.handCount })
   const status = player.eliminated
@@ -31,11 +34,14 @@ export function OpponentChip({ player, active, owed, isHost }: Props) {
     <article
       className={styles.chip}
       data-chip
+      data-anchor={`player:${player.id}`}
+      data-burst={burst !== undefined || undefined}
       data-active={active || undefined}
       data-away={player.isAway || undefined}
       data-eliminated={player.eliminated || undefined}
       aria-current={active ? "true" : undefined}
     >
+      {burst !== undefined && <Explosion key={burst} />}
       <span className={styles.tags}>
         {isHost && <span className={styles.tag}>{t("host")}</span>}
         {player.isBot && <span className={styles.tag}>{t("bot")}</span>}
