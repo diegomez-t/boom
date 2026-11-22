@@ -25,9 +25,6 @@ const text = IM_Fell_English({
   variable: "--font-text",
 })
 
-/** The 4 languages are the only first segments: anything else is a 404. */
-export const dynamicParams = false
-
 type Props = {
   children: React.ReactNode
   params: Promise<{ locale: string }>

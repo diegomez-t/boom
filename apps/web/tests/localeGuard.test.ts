@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from "node:fs"
+import { join } from "node:path"
 import { describe, expect, it, vi } from "vitest"
 
 vi.mock("next-intl/server", () => ({
@@ -41,8 +43,18 @@ describe("first segment that is not a language (/favicon.ico, /foo.txt)", () => 
     })
   })
 
-  it("the language layout only serves the four languages", async () => {
-    const layout = await import("../app/[locale]/layout")
-    expect(layout.dynamicParams).toBe(false)
+  it("sets no dynamicParams under app/[locale] (game codes stay open)", () => {
+    const walk = (dir: string): string[] =>
+      readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
+        entry.isDirectory()
+          ? walk(join(dir, entry.name))
+          : /\.tsx?$/.test(entry.name)
+            ? [join(dir, entry.name)]
+            : [],
+      )
+    const root = join(__dirname, "../app/[locale]")
+    for (const file of walk(root)) {
+      expect(readFileSync(file, "utf8"), file).not.toMatch(/dynamicParams/)
+    }
   })
 })
