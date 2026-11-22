@@ -46,8 +46,9 @@ export class Bot {
       case "tribute":
         return pending.from === me ? giveTribute(hand) : null
       case "defuse":
-        // On top, for the next player.
-        return pending.playerId === me ? { type: "place", position: 0 } : null
+        return pending.playerId === me
+          ? { type: "place", position: this.bombPosition(view) }
+          : null
       case "reorder":
         return pending.playerId === me ? reorderPeek(view.peek ?? []) : null
     }
@@ -114,6 +115,13 @@ export class Bot {
     return cards
       ? { type: "play", cardIds: cards.map((c) => c.id), targetId: target.id }
       : null
+  }
+
+  // On top (for the next player) half the time, else anywhere, so that the
+  // policy does not tell the others where the Méga-Pétard went.
+  private bombPosition(view: GameView): number {
+    if (this.rng() < 0.5) return 0
+    return pickIndex(view.reserveCount + 1, this.rng)
   }
 
   // Another player still in game with the most (with cards) or fewest cards.
