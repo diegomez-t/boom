@@ -8,6 +8,12 @@ import { SITE_NAME } from "@/lib/site"
 export const size = OG_SIZE
 export const contentType = "image/png"
 
+/**
+ * Drawn on demand (a code is anyone's to type): browsers, link-preview bots
+ * and the proxy keep each image a day rather than having it drawn again.
+ */
+const CACHE_CONTROL = "public, max-age=86400, immutable"
+
 type Props = { params: Promise<{ locale: string; code: string }> }
 
 export default async function Image({ params }: Props) {
@@ -18,9 +24,11 @@ export default async function Image({ params }: Props) {
     .slice(0, CODE_LENGTH)
     .join("")
   const t = await getTranslations({ locale: toLocale(locale) })
-  return shareImage(
+  const image = await shareImage(
     <OgTitle size={72}>{t("seo.game.invite", { site: SITE_NAME })}</OgTitle>,
     <OgLine kind="text">{t("home.code")}</OgLine>,
     <OgCode>{code}</OgCode>,
   )
+  image.headers.set("Cache-Control", CACHE_CONTROL)
+  return image
 }
