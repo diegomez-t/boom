@@ -9,8 +9,16 @@ import { createServer, type ServerTiming } from "../app.js"
 
 export type TestSocket = Socket<ServerToClientEvents, ClientToServerEvents>
 
-export function startTestServer(timing?: Partial<ServerTiming>) {
-  return createServer({ port: 0, webOrigin: "http://localhost:3000", timing })
+export function startTestServer(
+  timing?: Partial<ServerTiming>,
+  heartbeat?: { pingInterval: number; pingTimeout: number },
+) {
+  return createServer({
+    port: 0,
+    webOrigin: "http://localhost:3000",
+    timing,
+    heartbeat,
+  })
 }
 
 export function connect(url: string): TestSocket {
@@ -57,24 +65,30 @@ export function drive(clients: { socket: TestSocket; playerId: string }[]) {
     const pump = async () => {
       if (busy) return
       busy = true
-      while (running && latest && latest !== answered) {
-        const wait = nextAt - Date.now()
-        if (wait > 0) {
-          await sleep(wait)
-          continue
+      try {
+        while (running && latest && latest !== answered) {
+          const wait = nextAt - Date.now()
+          if (wait > 0) {
+            await sleep(wait)
+            continue
+          }
+          const view = latest
+          answered = view
+          const action = bot.decide(view)
+          if (!action) continue
+          nextAt = Date.now() + DRIVE_GAP_MS
+          await emitAck(socket, "game:action", { action })
         }
-        const view = latest
-        answered = view
-        const action = bot.decide(view)
-        if (!action) continue
-        nextAt = Date.now() + DRIVE_GAP_MS
-        await emitAck(socket, "game:action", { action })
+      } finally {
+        // A failed pump never blocks the next state.
+        busy = false
       }
-      busy = false
     }
     const onState = ({ game }: RoomState) => {
       latest = game
-      void pump()
+      // A view the bot cannot decide on is skipped like a lost race: the
+      // next state retries.
+      pump().catch(() => {})
     }
     socket.on("game:state", onState)
     return () => socket.off("game:state", onState)

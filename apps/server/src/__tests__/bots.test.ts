@@ -46,8 +46,9 @@ async function client(name: string, token?: string): Promise<Client> {
 async function host(
   settings: SettingsUpdate = {},
   timing: Partial<ServerTiming> = {},
+  heartbeat?: { pingInterval: number; pingTimeout: number },
 ) {
-  server = await startTestServer({ ...TIMING, ...timing })
+  server = await startTestServer({ ...TIMING, ...timing }, heartbeat)
   const a = await client("Ana")
   const created = await emitAck(a.socket, "game:create", { settings })
   return { a, code: created.data.code as string }
@@ -265,7 +266,13 @@ describe("bots and absences", () => {
   })
 
   it("turnDuration 15 sets turnEndsAt and the bot plays on expiry", async () => {
-    const { a, code } = await host({ turnDuration: 15 })
+    // The fake time below runs past Socket.IO's heartbeat (25 s + 20 s): a
+    // ping timeout must not cut the sockets off.
+    const { a, code } = await host(
+      { turnDuration: 15 },
+      {},
+      { pingInterval: 300_000, pingTimeout: 300_000 },
+    )
     const b = await client("Bob")
     await emitAck(b.socket, "game:join", { code })
     await until(() => last(a)?.game.players.length === 2)
@@ -299,19 +306,20 @@ describe("bots and absences", () => {
   }, 20_000)
 
   it("the empty-room TTL deletes a room nobody is connected to", async () => {
-    const { a, code } = await host()
+    // A TTL long enough for the room to be seen alive first.
+    const { a, code } = await host({}, { emptyGameTtlMs: 1000 })
     await emitAck(a.socket, "game:bot:add")
     await emitAck(a.socket, "game:start")
     a.socket.disconnect()
     const c = await client("Cy")
     expect(await exists(c, code)).toBe(true)
-    await untilGone(c, code)
+    await untilGone(c, code, 3000)
     const back = await client("Ana", a.token)
     expect(back.gameCode).toBeNull()
   })
 
   it("the empty-room TTL is cancelled when a human comes back", async () => {
-    const { a, code } = await host({}, { emptyGameTtlMs: 300 })
+    const { a, code } = await host({}, { emptyGameTtlMs: 1000 })
     await emitAck(a.socket, "game:bot:add")
     await emitAck(a.socket, "game:start")
     a.socket.disconnect()
@@ -319,12 +327,12 @@ describe("bots and absences", () => {
     expect(back.gameCode).toBe(code)
     expect((await emitAck(back.socket, "game:join", { code })).ok).toBe(true)
     // Past the TTL the room is still there.
-    await sleep(450)
+    await sleep(1200)
     expect(await exists(await client("Cy"), code)).toBe(true)
   })
 
   it("stepping away keeps the seat", async () => {
-    const { a, code } = await host({}, { emptyGameTtlMs: 300 })
+    const { a, code } = await host({}, { emptyGameTtlMs: 1000 })
     await emitAck(a.socket, "game:bot:add")
     await emitAck(a.socket, "game:start")
     expect((await emitAck(a.socket, "game:away")).ok).toBe(true)
@@ -334,10 +342,12 @@ describe("bots and absences", () => {
     expect((await emitAck(a.socket, "game:join", { code })).ok).toBe(true)
     await until(() => a.states.length > seen)
     expect(player(a, a.playerId)?.isAway).toBe(false)
-    // The TTL armed by the step away is cancelled.
-    await sleep(250)
+    // The TTL armed by the step away is cancelled: well past it, the room
+    // is still there.
+    await sleep(1200)
     expect(await exists(await client("Dan"), code)).toBe(true)
   })
+
   it("stepping away with an open socket does not keep the room alive", async () => {
     const { a, code } = await host()
     await emitAck(a.socket, "game:bot:add")
