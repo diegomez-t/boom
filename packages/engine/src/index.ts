@@ -1,4 +1,5 @@
 export * from "./actions.js"
+export * from "./bot/index.js"
 export * from "./cards.js"
 export * from "./constants.js"
 export * from "./deck.js"
