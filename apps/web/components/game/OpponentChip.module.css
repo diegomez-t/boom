@@ -32,6 +32,21 @@
   text-decoration: line-through;
 }
 
+/* Blown up before our eyes: dimmed and struck once the burst is over. */
+.chip[data-burst] {
+  transition-delay: 0s, var(--dur-slow);
+}
+
+.chip[data-burst] .name {
+  animation: strike var(--dur-base) var(--ease-out) var(--dur-slow) both;
+}
+
+@keyframes strike {
+  from {
+    text-decoration-color: transparent;
+  }
+}
+
 .tags {
   position: absolute;
   top: -9px;
@@ -112,5 +127,9 @@
 @media (prefers-reduced-motion: reduce) {
   .chip {
     transition: none;
+  }
+
+  .chip[data-burst] .name {
+    animation: none;
   }
 }

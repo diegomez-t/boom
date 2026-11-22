@@ -15,7 +15,9 @@ import { drawOdds } from "@/lib/risk"
 import { describeSelection } from "@/lib/selection"
 import { useConnection } from "@/lib/useConnection"
 import { useInFlight } from "@/lib/useInFlight"
+import { useLogBursts } from "@/lib/useLogBursts"
 import { ActionBar } from "./ActionBar"
+import { CardFlights } from "./CardFlights"
 import { CounterBanner } from "./CounterBanner"
 import { DefuseDialog } from "./DefuseDialog"
 import { GameHeader } from "./GameHeader"
@@ -60,6 +62,7 @@ export function GameScreen({ connection, onLeave }: Props) {
   const focusAfter = useRef<string | null>(null)
 
   const game = room?.game
+  const bursts = useLogBursts(game)
   const me = game?.players.find((player) => player.id === connection.playerId)
   const hand = me?.hand ?? []
   const scene = `${hand.map((card) => card.id).join()}|${game?.pending?.type}`
@@ -143,6 +146,7 @@ export function GameScreen({ connection, onLeave }: Props) {
         }
         turnsOwed={game.turnsOwed}
         hostId={game.hostId}
+        explosions={bursts.explosions}
       />
       <TableCenter view={game} />
       {game.peek &&
@@ -158,11 +162,13 @@ export function GameScreen({ connection, onLeave }: Props) {
             busy={busy}
             onCounter={(cardId) => act({ type: "counter", cardId })}
             onPass={() => act({ type: "pass" })}
+            stamp={bursts.stamp}
           />
         )}
         {!me.eliminated && (
           <Hand
             ref={handRef}
+            playerId={me.id}
             cards={hand}
             selected={new Set(selected)}
             onToggle={toggle}
@@ -238,6 +244,7 @@ export function GameScreen({ connection, onLeave }: Props) {
           onHome={leave}
         />
       )}
+      <CardFlights game={game} />
       <Toast message={error} onDismiss={() => setError(null)} />
     </div>
   )

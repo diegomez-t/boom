@@ -14,6 +14,7 @@ import { cardNameKey } from "@/lib/cards"
 import type { Translate } from "@/lib/logText"
 import { Countdown } from "./Countdown"
 import styles from "./CounterBanner.module.css"
+import { Stamp } from "./Stamp"
 
 type Window = Extract<PendingView, { type: "counter-window" }>
 
@@ -26,6 +27,8 @@ type Props = {
   /** Plays this Contrordre from my hand. */
   onCounter: (cardId: string) => void
   onPass: () => void
+  /** The journal entry of the last Contrordre seen played. */
+  stamp?: number | null
 }
 
 /** Stands in for the card's name while translating, to cut the sentence. */
@@ -114,6 +117,7 @@ export function CounterBanner({
   busy = false,
   onCounter,
   onPass,
+  stamp = null,
 }: Props) {
   const t = useTranslations()
   const me = view.viewerId
@@ -144,6 +148,8 @@ export function CounterBanner({
         {line.after}
         {after && <span className={styles.status}> {after}</span>}
       </p>
+      {/* Only for a Contrordre of this window: a new one has none yet. */}
+      {stamp !== null && pending.counters.length > 0 && <Stamp key={stamp} />}
       {canAnswer && (
         <span className={styles.actions}>
           <InkButton

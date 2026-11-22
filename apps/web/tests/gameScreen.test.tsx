@@ -1,5 +1,11 @@
 // @vitest-environment happy-dom
-import type { GameAction, GameView, LogEntry, PlayerView } from "@boom/engine"
+import type {
+  GameAction,
+  GameView,
+  LogEntry,
+  PendingView,
+  PlayerView,
+} from "@boom/engine"
 import type { RoomState } from "@boom/protocol"
 import { NextIntlClientProvider } from "next-intl"
 import { act } from "react"
@@ -558,5 +564,74 @@ describe("GameScreen", () => {
       )
     })
     expect(menu.open).toBe(false)
+  })
+
+  it("marks the places cards fly between", async () => {
+    await mount(fakeConnection(async () => {}))
+    for (const anchor of ["reserve", "ashes", "player:me", "player:hugo"]) {
+      expect(screen().querySelector(`[data-anchor="${anchor}"]`)).not.toBeNull()
+    }
+  })
+
+  it("bursts the chip of whoever just exploded, not of those out before", async () => {
+    const connection = fakeConnection(async () => {})
+    await mount(connection)
+    expect(screen().querySelector("[data-explosion]")).toBeNull()
+
+    const exploded: LogEntry = {
+      seq: 7,
+      event: { type: "exploded", by: "hugo" },
+      visibleTo: null,
+    }
+    const state = roomWith({
+      log: [...log, exploded],
+      players: game.players.map((p) =>
+        p.id === "hugo" ? { ...p, eliminated: true, handCount: 0 } : p,
+      ),
+    })
+    await act(async () => connection.emit(state))
+    const chip = (id: string) =>
+      screen().querySelector(`[data-anchor="player:${id}"]`)
+    expect(chip("hugo")?.querySelector("[data-explosion]")).not.toBeNull()
+    expect(chip("zoe")?.querySelector("[data-explosion]")).toBeNull()
+  })
+
+  it("stamps the banner when a Contrordre lands", async () => {
+    const counterWindow: Extract<PendingView, { type: "counter-window" }> = {
+      type: "counter-window",
+      play: {
+        by: "lina",
+        kinds: ["colis-piege"],
+        effect: "colis-piege",
+        targetId: "hugo",
+      },
+      counters: [],
+      eligible: ["me", "hugo", "max"],
+      passed: [],
+      endsAt: Date.now() + 3000,
+    }
+    const connection = fakeConnection(
+      async () => {},
+      roomWith({ currentPlayerId: "lina", pending: counterWindow }),
+    )
+    await mount(connection)
+    expect(screen().querySelector("[data-stamp]")).toBeNull()
+
+    const countered: LogEntry = {
+      seq: 7,
+      event: { type: "countered", by: "hugo" },
+      visibleTo: null,
+    }
+    const state = roomWith({
+      currentPlayerId: "lina",
+      log: [...log, countered],
+      pending: {
+        ...counterWindow,
+        counters: ["hugo"],
+        eligible: ["me", "lina", "max"],
+      },
+    })
+    await act(async () => connection.emit(state))
+    expect(screen().querySelector("[data-stamp]")).not.toBeNull()
   })
 })

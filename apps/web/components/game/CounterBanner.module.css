@@ -1,5 +1,6 @@
 /* A dashed band above the hand while a play can still be countered. */
 .banner {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;

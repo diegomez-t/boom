@@ -20,6 +20,11 @@
   text-align: center;
 }
 
+/* The card itself, where flying cards leave and land. */
+.spot {
+  display: flex;
+}
+
 /* No card in the ashes yet: the outline of where they will fall. */
 .empty {
   display: block;
