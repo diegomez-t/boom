@@ -162,7 +162,10 @@ describe("about page", () => {
   it("credits avatars, icons and fonts with their licences", () => {
     expect(text(html)).toContain("Notionists")
     expect(html).toContain(
-      `href="https://www.dicebear.com" target="_blank" rel="noopener">${fr.about.credits.avatarsLicence}</a>`,
+      'href="https://www.dicebear.com" target="_blank" rel="noopener">DiceBear</a>',
+    )
+    expect(html).toContain(
+      `href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">${fr.about.credits.avatarsLicence}</a>`,
     )
     expect(html).toContain('href="https://github.com/PapillonApp/papicons"')
     expect(html).toContain(

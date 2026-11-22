@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl"
 import type { ReactNode } from "react"
 import { Link } from "@/i18n/navigation"
+import { AVATAR_CREDIT } from "@/lib/avatars"
 import {
   CONTACT_EMAIL,
   CREDITS,
@@ -75,7 +76,7 @@ export function useRichText(namespace: ProseNamespace) {
       cnil: external(CREDITS.cnil),
       dicebear: external(CREDITS.dicebear),
       avatarsLicence: () =>
-        external(CREDITS.dicebear)(tAbout("credits.avatarsLicence")),
+        external(AVATAR_CREDIT.licenceUrl)(tAbout("credits.avatarsLicence")),
       papicons: external(CREDITS.papicons),
       imFell: external(CREDITS.imFell),
       ofl: external(CREDITS.ofl),

@@ -6,18 +6,31 @@ export type Locale = (typeof routing.locales)[number]
 export type AvatarEntry = {
   id: AvatarId
   name: Record<Locale, string>
-  /** Public file name under /avatars, or null while no face is drawn (plan 4). */
+  /** Public file name under /avatars; null for the bot, which has no face. */
   file: string | null
 }
 
-const entry = (id: AvatarId, name: string): AvatarEntry => ({
+const entry = (
+  id: AvatarId,
+  name: string,
+  file: string | null = `${id}.svg`,
+) => ({
   id,
   name: { fr: name, en: name, es: name, it: name },
-  file: null,
+  file,
 })
 
+/** The faces are Notionists by Zoish, CC0 1.0, generated with DiceBear. */
+export const AVATAR_CREDIT = {
+  style: "Notionists",
+  creator: "Zoish",
+  licence: "CC0 1.0",
+  licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+  source: "https://heyzoish.gumroad.com/l/notionists",
+} as const
+
 export const AVATARS: AvatarEntry[] = [
-  entry("bot", "Bot"),
+  entry("bot", "Bot", null),
   entry("face-01", "Visage 1"),
   entry("face-02", "Visage 2"),
   entry("face-03", "Visage 3"),

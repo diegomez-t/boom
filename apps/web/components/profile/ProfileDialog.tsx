@@ -2,14 +2,21 @@
 
 import { HUMAN_AVATAR_IDS, helloSchema } from "@boom/protocol"
 import { useLocale, useTranslations } from "next-intl"
-import { useEffect, useState } from "react"
+import { type ReactNode, useEffect, useState } from "react"
 import { Avatar } from "@/components/avatar/Avatar"
 import { InkButton } from "@/components/ink/InkButton"
 import { InkDialog } from "@/components/ink/InkDialog"
 import { InkField } from "@/components/ink/InkField"
-import { AVATARS, type Locale } from "@/lib/avatars"
+import { AVATAR_CREDIT, AVATARS, type Locale } from "@/lib/avatars"
 import type { Profile } from "@/lib/profile"
+import { CREDITS } from "@/lib/site"
 import styles from "./ProfileDialog.module.css"
+
+const link = (href: string, chunks: ReactNode) => (
+  <a className={styles.creditLink} href={href} target="_blank" rel="noopener">
+    {chunks}
+  </a>
+)
 
 type Props = {
   open: boolean
@@ -59,7 +66,7 @@ export function ProfileDialog({ open, initial, onClose, onSave }: Props) {
         <fieldset className={styles.avatars}>
           <legend className={styles.legend}>{t("avatar")}</legend>
           <div className={styles.grid}>
-            {HUMAN_AVATAR_IDS.map((id, index) => {
+            {HUMAN_AVATAR_IDS.map((id) => {
               const label =
                 AVATARS.find((entry) => entry.id === id)?.name[locale] ?? id
               return (
@@ -73,17 +80,19 @@ export function ProfileDialog({ open, initial, onClose, onSave }: Props) {
                     onChange={() => setAvatar(id)}
                   />
                   <span className={styles.face}>
-                    <Avatar
-                      id={id}
-                      name={label}
-                      glyph={String(index + 1)}
-                      size="md"
-                    />
+                    <Avatar id={id} name={label} size="md" />
                   </span>
                 </label>
               )
             })}
           </div>
+          <p className={styles.credit}>
+            {t.rich("avatarCredit", {
+              dicebear: (chunks) => link(CREDITS.dicebear, chunks),
+              source: (chunks) => link(AVATAR_CREDIT.source, chunks),
+              licence: (chunks) => link(AVATAR_CREDIT.licenceUrl, chunks),
+            })}
+          </p>
         </fieldset>
         <InkButton type="submit" variant="primary" disabled={!parsed.success}>
           {t("save")}
