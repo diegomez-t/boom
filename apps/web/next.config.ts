@@ -20,6 +20,9 @@ const SECURITY_HEADERS = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Inlined in the server and browser bundles alike: the footer's copyright
+  // year can't differ between the prerendered HTML and hydration.
+  env: { BOOM_BUILD_YEAR: String(new Date().getFullYear()) },
   async redirects() {
     // Browsers ask for /favicon.ico by habit; the proxy skips dotted paths, so
     // send them to the generated icon (app/icon.tsx) instead of a language.

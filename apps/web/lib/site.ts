@@ -43,6 +43,14 @@ export const HOST = {
 /** Shown at the top of the legal pages: update it when they change. */
 export const LEGAL_UPDATED_AT = "2026-11-23"
 
+/**
+ * Year of the footer's copyright: the build's (next.config.ts sets
+ * BOOM_BUILD_YEAR), so the prerendered HTML and the browser agree, even
+ * across New Year. Outside a build (tests), the current year.
+ */
+export const COPYRIGHT_YEAR =
+  Number(process.env.BOOM_BUILD_YEAR) || new Date().getFullYear()
+
 /** Minimum age to play without a parent's permission. */
 export const MINIMUM_AGE = 15
 
