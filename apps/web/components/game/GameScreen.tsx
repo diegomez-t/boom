@@ -188,6 +188,7 @@ export function GameScreen({ connection, onLeave, onPlayAgain }: Props) {
         <ActionBar
           turn={turn}
           currentName={current?.name ?? ""}
+          turnsOwed={game.turnsOwed}
           out={me.eliminated}
           held={pending !== null}
           busy={busy}

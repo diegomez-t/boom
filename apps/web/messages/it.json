@@ -186,7 +186,9 @@
       "mine": "Ton tour",
       "mineTimed": "Ton tour · {time}",
       "other": "Tour de {name}",
-      "over": "Partie terminée"
+      "over": "Partie terminée",
+      "mineOwed": "Ton tour · {owed} tours",
+      "mineOwedTimed": "Ton tour · {owed} tours · {time}"
     },
     "hint": {
       "wait": "{name} joue…",

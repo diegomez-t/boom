@@ -700,6 +700,28 @@ describe("GameScreen", () => {
     expect(screen().querySelector("[data-hand]")).toBeNull()
   })
 
+  it("says how many turns I still owe on my turn", async () => {
+    await mount(fakeConnection(async () => {}, roomWith({ turnsOwed: 2 })))
+    const bar = () => screen().querySelector("section[aria-label='Actions']")
+    expect(bar()?.textContent).toContain("Ton tour · 2 tours")
+    act(() => root?.unmount())
+    container?.remove()
+
+    const timed = {
+      ...roomWith({ turnsOwed: 3 }),
+      turnEndsAt: Date.now() + 12_000,
+      serverNow: Date.now(),
+    }
+    await mount(fakeConnection(async () => {}, timed))
+    expect(bar()?.textContent).toContain("Ton tour · 3 tours · 0:12")
+  })
+
+  it("says nothing of owed turns when I owe one", async () => {
+    await mount(fakeConnection(async () => {}))
+    const bar = screen().querySelector("section[aria-label='Actions'] p")
+    expect(bar?.textContent).toBe("Ton tour")
+  })
+
   describe("once I am out", () => {
     const out = roomWith({
       currentPlayerId: "lina",

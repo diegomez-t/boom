@@ -14,6 +14,8 @@ type Props = {
   turn: "mine" | "other" | "over"
   /** Whose turn it is, when it is not mine. */
   currentName: string
+  /** Turns the current player still owes, this one included. */
+  turnsOwed: number
   /** I am out of the game: the bar only says whose turn it is. */
   out?: boolean
   /** A pending action (Contrordre window, Tribut…) holds the turn. */
@@ -39,6 +41,7 @@ function clock(ms: number): string {
 export function ActionBar({
   turn,
   currentName,
+  turnsOwed,
   out = false,
   held,
   busy = false,
@@ -67,6 +70,19 @@ export function ActionBar({
     return t(cardEffectKey(selection.effect))
   })()
 
+  const mine = (() => {
+    const time =
+      turnEndsAt === null ? null : clock(remainingMs(turnEndsAt, offset, now))
+    if (turnsOwed > 1) {
+      return time === null
+        ? t("game.turn.mineOwed", { owed: turnsOwed })
+        : t("game.turn.mineOwedTimed", { owed: turnsOwed, time })
+    }
+    return time === null
+      ? t("game.turn.mine")
+      : t("game.turn.mineTimed", { time })
+  })()
+
   let label = t("game.actions.play")
   if (selection.kind === "play") {
     if (selection.effect === "pair") label = t("game.actions.playPair")
@@ -87,11 +103,7 @@ export function ActionBar({
           ? t("game.turn.over")
           : turn === "other"
             ? t("game.turn.other", { name: currentName })
-            : turnEndsAt === null
-              ? t("game.turn.mine")
-              : t("game.turn.mineTimed", {
-                  time: clock(remainingMs(turnEndsAt, offset, now)),
-                })}
+            : mine}
       </p>
       <p className={styles.hint} aria-live="polite">
         {hint}
