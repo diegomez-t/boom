@@ -379,7 +379,8 @@
       "replay": "Rejouer",
       "waitingHost": "En attente de l'hôte…",
       "home": "Retour à l'accueil"
-    }
+    },
+    "heading": "Boom — partie en cours"
   },
   "home": {
     "title": "Boom",
