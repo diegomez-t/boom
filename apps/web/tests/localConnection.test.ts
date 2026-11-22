@@ -247,7 +247,7 @@ describe("LocalConnection", () => {
     expect(nextBot(["me"]).id).toBe("bot-1")
   })
 
-  it("is inert after leave: the save is gone and stays gone", async () => {
+  it("leaving keeps the game to resume, and the connection goes inert", async () => {
     const storage = memoryStorage()
     const conn = createLocalConnection({
       profile,
@@ -256,12 +256,14 @@ describe("LocalConnection", () => {
       storage,
       timing,
     })
+    const saved = storage.getItem(SOLO_SAVE_KEY)
     await conn.leave()
-    expect(storage.getItem(SOLO_SAVE_KEY)).toBeNull()
+    expect(storage.getItem(SOLO_SAVE_KEY)).toBe(saved)
     await conn.act({ type: "draw" })
     await vi.advanceTimersByTimeAsync(5000)
-    expect(storage.getItem(SOLO_SAVE_KEY)).toBeNull()
+    expect(storage.getItem(SOLO_SAVE_KEY)).toBe(saved)
     expect(vi.getTimerCount()).toBe(0)
+    expect(hasSoloSave(storage)).toBe(true)
   })
 
   it("hasSoloSave starts no timers", () => {
