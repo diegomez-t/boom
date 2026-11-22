@@ -2,7 +2,7 @@
 
 import { Logout, Menu } from "@getpapillon/papicons"
 import { useTranslations } from "next-intl"
-import { useEffect, useRef, useState } from "react"
+import { type ReactNode, useEffect, useRef, useState } from "react"
 import { InkButton } from "@/components/ink/InkButton"
 import type { DrawOdds } from "@/lib/risk"
 import styles from "./GameHeader.module.css"
@@ -11,6 +11,8 @@ type Props = {
   odds: DrawOdds
   onLeave: () => void
 }
+
+const em = (chunks: ReactNode) => <em>{chunks}</em>
 
 function shut(menu: HTMLDetailsElement | null) {
   if (menu) menu.open = false
@@ -64,11 +66,19 @@ export function GameHeader({ odds, onLeave }: Props) {
       </span>
       <p className={styles.risk}>
         <span className={styles.long}>
-          {t("reserve", { count: odds.reserve })} · <em>{mega}</em>
-          {risk !== null && <> · {risk}</>}
+          {t.rich(risk === null ? "riskLong" : "riskLongWith", {
+            reserve: t("reserve", { count: odds.reserve }),
+            mega,
+            risk: risk ?? "",
+            em,
+          })}
         </span>
         <span className={styles.short}>
-          {t("short", { count: odds.reserve })} · <em>{mega}</em>
+          {t.rich("riskShort", {
+            short: t("short", { count: odds.reserve }),
+            mega,
+            em,
+          })}
         </span>
       </p>
       <details
