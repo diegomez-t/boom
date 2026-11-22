@@ -3,6 +3,7 @@ import {
   actionPayloadSchema,
   actionSchema,
   botRemoveSchema,
+  CODE_ALPHABET,
   helloSchema,
   joinSchema,
   settingsPayloadSchema,
@@ -41,6 +42,13 @@ describe("joinSchema", () => {
     expect(joinSchema.parse({ code: "abc234" }).code).toBe("ABC234")
     for (const bad of ["ABCDE1", "ABC0DE", "ABCODE", "ABCIDE", "ABC23"]) {
       expect(joinSchema.safeParse({ code: bad }).success).toBe(false)
+    }
+  })
+
+  it("accepts every letter of CODE_ALPHABET, which leaves out look-alikes", () => {
+    expect(CODE_ALPHABET).toBe("ABCDEFGHJKLMNPQRSTUVWXYZ23456789")
+    for (const char of CODE_ALPHABET) {
+      expect(joinSchema.safeParse({ code: char.repeat(6) }).success).toBe(true)
     }
   })
 })

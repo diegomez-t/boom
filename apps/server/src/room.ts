@@ -54,6 +54,8 @@ export class Room {
       hostId: p.host.playerId,
       settings,
       rng: cryptoRng,
+      // The driver's clock: engine deadlines and driver timers agree.
+      clock: nodeTimers.now,
     })
     this.driver = new GameDriver(this, {
       timers: nodeTimers,
@@ -84,9 +86,12 @@ export class Room {
   // Seats the session (or gives it its seat back) and subscribes its sockets
   // to its own view of the game.
   join(session: Session) {
+    const seat = this.game.getPlayerById(session.playerId)
+    // Leaving a running game is final: the seat stays only for the record.
+    if (seat?.left) throw new RoomError("game-started")
     clearTimeout(session.awayTimer)
     session.awayTimer = undefined
-    if (this.game.getPlayerById(session.playerId)) {
+    if (seat) {
       this.game.setAway(session.playerId, false)
     } else {
       this.game.addPlayer(
@@ -151,7 +156,10 @@ export class Room {
       new Player({
         id: `bot-${this.botCount}`,
         name,
-        avatar: randomAvatar(this.game.players.map((p) => p.avatar)),
+        avatar: randomAvatar(
+          this.game.players.map((p) => p.avatar),
+          cryptoRng,
+        ),
         isBot: true,
       }),
     )
