@@ -35,8 +35,10 @@ function decisionKey(game: Game): string {
   return `${game.turnNumber}:${pending?.type ?? "turn"}:${endsAt}`
 }
 
-// Plays for bots and away players, and fires the engine's deadlines.
+// Plays for bots, away players and a player whose turn timer ran out, and
+// fires the engine's deadlines and the turn timer.
 export class GameDriver {
+  // When the current turn timer runs out; null when paused, expired or off.
   turnEndsAt: number | null = null
   private readonly host: DriverHost
   private readonly timers: Timers
@@ -45,6 +47,12 @@ export class GameDriver {
   private readonly bot: Bot
   private readonly steps = new Map<string, Step>()
   private deadline: Deadline | null = null
+  // The turn the timer belongs to, its time left while paused, the running
+  // timer, and the last turn whose timer ran out.
+  private timerTurn: number | null = null
+  private timerLeftMs = 0
+  private turnTimer: { handle: TimerHandle; endsAt: number } | null = null
+  private expiredTurn: number | null = null
   private disposed = false
 
   constructor(host: DriverHost, options: DriverOptions) {
@@ -58,6 +66,7 @@ export class GameDriver {
   // To call after every change of state.
   schedule(): void {
     if (this.disposed) return
+    this.scheduleTurnTimer()
     const key = decisionKey(this.host.game)
     const driven = this.playersToDrive()
     for (const [id, step] of this.steps) {
@@ -76,11 +85,65 @@ export class GameDriver {
     this.disposed = true
     for (const [id, step] of this.steps) this.cancelStep(id, step)
     this.clearDeadline()
+    this.stopTurnTimer()
   }
 
   private drives(playerId: string): boolean {
-    const player = this.host.game.getPlayerById(playerId)
-    return !!player && (player.isBot || player.isAway)
+    const game = this.host.game
+    const player = game.getPlayerById(playerId)
+    if (!player) return false
+    const timedOut =
+      this.expiredTurn === game.turnNumber && playerId === game.currentPlayerId
+    return player.isBot || player.isAway || timedOut
+  }
+
+  // Idempotent: the time left is taken once when a pause starts, and the
+  // timer restarts once when it ends, however often this runs.
+  private scheduleTurnTimer(): void {
+    const game = this.host.game
+    const seconds = game.settings.toJson().turnDuration
+    if (!game.isPlaying() || seconds === 0) {
+      this.stopTurnTimer()
+      this.timerTurn = null
+      this.expiredTurn = null
+      return
+    }
+    if (game.turnNumber !== this.timerTurn) {
+      this.stopTurnTimer()
+      this.timerTurn = game.turnNumber
+      this.timerLeftMs = seconds * 1000
+    }
+    if (this.expiredTurn === game.turnNumber) return
+    // The engine dates what it waits on from others (counter window, tribute,
+    // defuse): the turn timer waits too. A reorder has no date: it runs on.
+    const paused = !!game.pending && "endsAt" in game.pending
+    if (paused && this.turnTimer) {
+      this.timerLeftMs = Math.max(0, this.turnTimer.endsAt - this.timers.now())
+      this.stopTurnTimer()
+    } else if (!paused && !this.turnTimer) {
+      const turn = game.turnNumber
+      const endsAt = this.timers.now() + this.timerLeftMs
+      const handle = this.timers.set(
+        () => this.fireTurnTimer(turn),
+        this.timerLeftMs,
+      )
+      this.turnTimer = { handle, endsAt }
+      this.turnEndsAt = endsAt
+    }
+  }
+
+  private stopTurnTimer(): void {
+    if (this.turnTimer) this.timers.clear(this.turnTimer.handle)
+    this.turnTimer = null
+    this.turnEndsAt = null
+  }
+
+  // The driver plays for the current player until this turn ends.
+  private fireTurnTimer(turn: number): void {
+    this.turnTimer = null
+    this.turnEndsAt = null
+    this.expiredTurn = turn
+    this.schedule()
   }
 
   private playersToDrive(): string[] {
@@ -152,16 +215,24 @@ export class GameDriver {
 
   private fireDeadline(key: string, endsAt: number): void {
     if (this.deadline) this.deadline.fired = true
+    if (decisionKey(this.host.game) !== key) {
+      // The game moved on without schedule(): drop this stale deadline.
+      this.deadline = null
+      this.schedule()
+      return
+    }
     try {
       this.host.expire()
     } catch (error) {
       if (error instanceof GameError && error.code === "deadline-not-reached") {
         // Fired early: try again. The 1 ms minimum is intended, so an early
         // timer can never spin at 0 ms.
-        this.armDeadline(key, endsAt, 1)
+        if (!this.disposed) this.armDeadline(key, endsAt, 1)
         return
       }
       console.error("driver: deadline expiry failed", error)
+      // No second shot at this deadline, but the rest may have moved on.
+      this.schedule()
     }
   }
 }
