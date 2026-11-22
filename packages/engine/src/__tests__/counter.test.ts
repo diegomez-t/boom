@@ -108,6 +108,39 @@ describe("counter window", () => {
     expect(ids(game)).not.toEqual(before)
   })
 
+  it("a player who passed cannot counter in the same window", () => {
+    const { game } = setup()
+    game.apply("p1", { type: "play", cardIds: ["grand-chambard-1"] })
+    game.apply("p2", { type: "pass" })
+    expect(
+      codeOf(() =>
+        game.apply("p2", { type: "counter", cardId: "contrordre-2" }),
+      ),
+    ).toBe("not-eligible")
+    expect(game.getPlayerById("p2")?.hand).toHaveLength(1)
+    expect(game.getPlayersToAct()).toEqual(["p3"])
+  })
+
+  it("a new window after a counter lets a player who passed counter again", () => {
+    const { game } = rigGame({
+      players: 3,
+      hands: {
+        p1: ["grand-chambard"],
+        p2: ["contrordre"],
+        p3: ["contrordre"],
+      },
+      reserve: [...reserve],
+    })
+    game.apply("p1", { type: "play", cardIds: ["grand-chambard-1"] })
+    game.apply("p2", { type: "pass" })
+    game.apply("p3", { type: "counter", cardId: "contrordre-2" })
+    game.apply("p2", { type: "counter", cardId: "contrordre-1" })
+    expect(game.pending).toMatchObject({
+      type: "counter-window",
+      counters: ["p3", "p2"],
+    })
+  })
+
   it("the author cannot counter its own card", () => {
     const { game } = setup()
     game.apply("p1", { type: "play", cardIds: ["grand-chambard-1"] })

@@ -34,7 +34,13 @@ export function counter(game: Game, playerId: string, cardId: string): void {
   if (pending?.type !== "counter-window") {
     throw new GameError("invalid-turn-state")
   }
-  if (!pending.eligible.includes(playerId)) throw new GameError("not-eligible")
+  // "Laisser passer" is final for this window; a new one resets it.
+  if (
+    !pending.eligible.includes(playerId) ||
+    pending.passed.includes(playerId)
+  ) {
+    throw new GameError("not-eligible")
+  }
   const player = game.getPlayerById(playerId)
   const index =
     player?.hand.findIndex((c) => c.id === cardId && c.kind === "contrordre") ??
