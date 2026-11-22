@@ -17,6 +17,8 @@ type Props = {
   busy?: boolean
   /** Card ids, top to bottom. */
   onReorder: (order: string[]) => void
+  /** A refusal of my last action, shown in the dialog. */
+  error?: string | null
 }
 
 type Direction = "up" | "down"
@@ -25,7 +27,12 @@ type Direction = "up" | "down"
  * Main Habile: I put the top of the Réserve back in the order I want, with
  * « monter / descendre » buttons (keyboard and touch, no drag and drop).
  */
-export function ReorderDialog({ cards, busy = false, onReorder }: Props) {
+export function ReorderDialog({
+  cards,
+  busy = false,
+  error = null,
+  onReorder,
+}: Props) {
   const t = useTranslations()
   const [order, setOrder] = useState(() => cards.map((c) => c.id))
   const [refocus, setRefocus] = useState<{ id: string; dir: Direction }>()
@@ -60,6 +67,7 @@ export function ReorderDialog({ cards, busy = false, onReorder }: Props) {
       onClose={() => {}}
       title={t("game.reorder.title")}
       dismissible={false}
+      error={error}
     >
       <p className={styles.hint}>{t("game.reorder.hint")}</p>
       <ol ref={list} className={styles.rows}>

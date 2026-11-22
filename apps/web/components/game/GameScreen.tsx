@@ -57,7 +57,12 @@ export function GameScreen({ connection, onLeave, onPlayAgain }: Props) {
   const { room, offset } = useConnection(connection)
   const [selected, setSelected] = useState<string[]>([])
   const [picking, setPicking] = useState<Picking>(null)
-  const [error, setError] = useState<string | null>(null)
+  // A refusal, with the dialog open when the action was sent: it shows in
+  // that dialog (a toast would sit behind it), or in the toast without one.
+  const [error, setError] = useState<{
+    text: string
+    dialog: string | null
+  } | null>(null)
   const { busy, start } = useInFlight(room)
   const handRef = useRef<HTMLUListElement>(null)
   // The hand and pending action when an action was sent: once the screen
@@ -95,17 +100,31 @@ export function GameScreen({ connection, onLeave, onPlayAgain }: Props) {
   if (picking && !canPick) setPicking(null)
   const nameOf = (id: string) =>
     game.players.find((p) => p.id === id)?.name ?? ""
+  // The modal dialog open, if any.
+  const dialog =
+    game.status === "finished"
+      ? "over"
+      : pending?.type === "tribute" && pending.from === me.id
+        ? `tribute:${pending.endsAt}`
+        : pending?.type === "defuse" && pending.playerId === me.id
+          ? `defuse:${pending.endsAt}`
+          : pending?.type === "reorder" && pending.playerId === me.id
+            ? "reorder"
+            : null
+  const shownError = error?.dialog === dialog ? error.text : null
 
   const fail = (reason: unknown) =>
-    setError(
-      t(
+    setError({
+      text: t(
         `errors.${reason instanceof ConnectionError ? reason.code : "unknown"}`,
       ),
-    )
+      dialog,
+    })
   /** Sends an action, unless one is still in flight. */
   const act = (action: GameAction, done?: () => void) => {
     const task = start(() => connection.act(action))
     if (!task) return
+    setError(null)
     focusAfter.current = scene
     task.then(done, (reason: unknown) => {
       focusAfter.current = null
@@ -223,6 +242,7 @@ export function GameScreen({ connection, onLeave, onPlayAgain }: Props) {
           endsAt={pending.endsAt}
           offset={offset}
           busy={busy}
+          error={shownError}
           onGive={(cardId) => act({ type: "give", cardId })}
         />
       )}
@@ -238,6 +258,7 @@ export function GameScreen({ connection, onLeave, onPlayAgain }: Props) {
           }
           offset={offset}
           busy={busy}
+          error={shownError}
           onPlace={(position) => act({ type: "place", position })}
         />
       )}
@@ -245,6 +266,7 @@ export function GameScreen({ connection, onLeave, onPlayAgain }: Props) {
         <ReorderDialog
           cards={game.peek ?? []}
           busy={busy}
+          error={shownError}
           onReorder={(order) => act({ type: "reorder", order })}
         />
       )}
@@ -253,12 +275,16 @@ export function GameScreen({ connection, onLeave, onPlayAgain }: Props) {
           view={game}
           canReplay={game.hostId === me.id}
           busy={busy}
+          error={shownError}
           onReplay={() => start(() => connection.replay())?.catch(fail)}
           onHome={leave}
         />
       )}
       <CardFlights game={game} />
-      <Toast message={error} onDismiss={() => setError(null)} />
+      <Toast
+        message={dialog === null ? shownError : null}
+        onDismiss={() => setError(null)}
+      />
     </div>
   )
 }

@@ -72,3 +72,9 @@
     transition: none;
   }
 }
+
+.error {
+  margin: var(--space-3) 0 0;
+  color: var(--family-danger-text);
+  font-style: italic;
+}

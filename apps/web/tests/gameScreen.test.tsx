@@ -541,6 +541,29 @@ describe("GameScreen", () => {
     expect(button("Piocher").disabled).toBe(false)
   })
 
+  it("a refusal while a dialog is open shows in the dialog", async () => {
+    const connection = fakeConnection(
+      () => Promise.reject(new ConnectionError("not-eligible")),
+      roomWith({
+        pending: {
+          type: "tribute",
+          from: "me",
+          to: "lina",
+          endsAt: Date.now() + 15_000,
+        },
+      }),
+    )
+    await mount(connection)
+    await click(
+      screen().querySelector('[data-choices] [aria-label="Colis Piégé"]'),
+    )
+    await click(button("Donner"))
+    const alert = screen().querySelector("dialog [role='alert']")
+    expect(alert?.textContent).toBe(fr.errors["not-eligible"])
+    // Not behind the modal dialog, where no one would see it.
+    expect(screen().querySelector("[role='status']")?.textContent).toBe("")
+  })
+
   it("the menu closes on Escape and on a click outside", async () => {
     await mount(fakeConnection(async () => {}))
     const menu = screen().querySelector("details") as HTMLDetailsElement

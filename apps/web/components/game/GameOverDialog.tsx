@@ -14,6 +14,8 @@ type Props = {
   busy?: boolean
   onReplay: () => void
   onHome: () => void
+  /** A refusal of my last action, shown in the dialog. */
+  error?: string | null
 }
 
 /** Winner first, then the others from the last eliminated to the first. */
@@ -32,6 +34,7 @@ export function GameOverDialog({
   view,
   canReplay,
   busy = false,
+  error = null,
   onReplay,
   onHome,
 }: Props) {
@@ -51,6 +54,7 @@ export function GameOverDialog({
       onClose={() => {}}
       title={t("game.over.title")}
       dismissible={false}
+      error={error}
     >
       <p className={styles.headline}>{headline}</p>
       <h3 className={styles.subtitle}>{t("game.over.ranking")}</h3>
