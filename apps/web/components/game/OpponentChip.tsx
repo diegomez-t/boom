@@ -53,7 +53,7 @@ export function OpponentChip({ player, active, owed, isHost }: Props) {
         <span className={styles.sub}>
           {status ?? cards}
           {status && !player.eliminated && (
-            <span className={styles.hidden}> · {cards}</span>
+            <span className="visually-hidden"> · {cards}</span>
           )}
         </span>
         {!player.eliminated && player.handCount > 0 && (

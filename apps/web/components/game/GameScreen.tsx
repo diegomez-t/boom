@@ -2,7 +2,7 @@
 
 import type { GameAction, PlayerView } from "@boom/engine"
 import { useTranslations } from "next-intl"
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { Toast } from "@/components/ink/Toast"
 import { ConnectionError, type GameConnection } from "@/lib/connection/types"
 import { drawOdds } from "@/lib/risk"
@@ -33,6 +33,7 @@ export function GameScreen({ connection, onLeave }: Props) {
   const { room, offset } = useConnection(connection)
   const [selected, setSelected] = useState<string[]>([])
   const [error, setError] = useState<string | null>(null)
+  const handRef = useRef<HTMLUListElement>(null)
 
   const game = room?.game
   const me = game?.players.find((player) => player.id === connection.playerId)
@@ -70,7 +71,13 @@ export function GameScreen({ connection, onLeave }: Props) {
     // Targets and named cards are chosen in pickers (not here yet).
     if (selection.kind !== "play" || selection.needsTarget) return
     const cardIds = chosen.map((card) => card.id)
-    run(connection.act({ type: "play", cardIds }).then(() => setSelected([])))
+    run(
+      connection.act({ type: "play", cardIds }).then(() => {
+        setSelected([])
+        // Jouer is now disabled: keep keyboard focus in the hand.
+        handRef.current?.querySelector("button")?.focus()
+      }),
+    )
   }
   const leave = () => run(connection.leave().then(() => onLeave?.()))
 
@@ -88,7 +95,12 @@ export function GameScreen({ connection, onLeave }: Props) {
       <TableCenter view={game} />
       <div className={styles.bottom}>
         {!me.eliminated && (
-          <Hand cards={hand} selected={new Set(selected)} onToggle={toggle} />
+          <Hand
+            ref={handRef}
+            cards={hand}
+            selected={new Set(selected)}
+            onToggle={toggle}
+          />
         )}
         <ActionBar
           turn={turn}

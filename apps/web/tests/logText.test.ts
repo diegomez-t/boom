@@ -144,13 +144,43 @@ describe("logLine", () => {
         effect: "colis-piege",
         targetId: "me",
       }),
-    ).toMatchObject({ family: "esquive", card: "Colis Piégé" })
+    ).toMatchObject({
+      family: "esquive",
+      parts: { before: "Lina joue ", card: "Colis Piégé", after: " sur toi." },
+    })
     expect(line({ type: "defused", by: "max" })).toMatchObject({
       family: "danger",
-      card: "Méga-Pétard",
+      parts: { before: "Max a replacé un ", card: "Méga-Pétard", after: "." },
     })
-    expect(line({ type: "drew", by: "hugo", from: "top" }).family).toBe(
-      undefined,
+    expect(line({ type: "drew", by: "hugo", from: "top" })).toEqual({
+      text: "Hugo pioche une carte.",
+    })
+  })
+
+  it("colours the card, never a player named like it", () => {
+    const named = {
+      ...view,
+      players: [...view.players, player("p", "Planque")],
+    } as GameView
+    const result = logLine(
+      {
+        seq: 1,
+        event: {
+          type: "played",
+          by: "p",
+          kinds: ["planque"],
+          effect: "planque",
+        },
+        visibleTo: null,
+      },
+      named,
+      t,
     )
+    expect(result.text).toBe("Planque joue Planque.")
+    expect(result.parts).toEqual({
+      before: "Planque joue ",
+      card: "Planque",
+      after: ".",
+    })
   })
 })

@@ -143,7 +143,9 @@
       "logo": "Boom",
       "reserve": "Réserve : {count, plural, =0 {aucune carte} one {# carte} other {# cartes}}",
       "mega": "{count, plural, =0 {aucun Méga-Pétard} one {# Méga-Pétard} other {# Méga-Pétards}}",
-      "odds": "{oneIn, plural, =1 {Méga-Pétard assuré} other {environ 1 chance sur #}}",
+      "certain": "Méga-Pétard assuré",
+      "oneIn": "environ 1 chance sur {n}",
+      "percent": "risque : {p} %",
       "short": "{count, plural, =0 {aucune carte} one {# carte} other {# cartes}}",
       "menu": "Menu de la partie",
       "leave": "Quitter la partie"

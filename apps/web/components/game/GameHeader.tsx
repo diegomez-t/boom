@@ -2,25 +2,56 @@
 
 import { Logout, Menu } from "@getpapillon/papicons"
 import { useTranslations } from "next-intl"
-import { useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import { InkButton } from "@/components/ink/InkButton"
-import type { drawOdds } from "@/lib/risk"
+import type { DrawOdds } from "@/lib/risk"
 import styles from "./GameHeader.module.css"
 
 type Props = {
-  odds: ReturnType<typeof drawOdds>
+  odds: DrawOdds
   onLeave: () => void
+}
+
+function shut(menu: HTMLDetailsElement | null) {
+  if (menu) menu.open = false
 }
 
 /** Logo, the risk of the next draw, and the menu (leave the game). */
 export function GameHeader({ odds, onLeave }: Props) {
   const t = useTranslations("game.header")
   const menu = useRef<HTMLDetailsElement>(null)
+  const [open, setOpen] = useState(false)
   const logo = t("logo")
   const mega = t("mega", { count: odds.megaLeft })
+  const risk = odds.certain
+    ? t("certain")
+    : odds.oneIn !== null
+      ? t("oneIn", { n: odds.oneIn })
+      : odds.percent !== null
+        ? t("percent", { p: odds.percent })
+        : null
+
+  // While open, Escape or a click outside closes the menu.
+  useEffect(() => {
+    if (!open) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return
+      shut(menu.current)
+      menu.current?.querySelector("summary")?.focus()
+    }
+    const onPointer = (event: PointerEvent) => {
+      if (!menu.current?.contains(event.target as Node)) shut(menu.current)
+    }
+    document.addEventListener("keydown", onKey)
+    document.addEventListener("pointerdown", onPointer)
+    return () => {
+      document.removeEventListener("keydown", onKey)
+      document.removeEventListener("pointerdown", onPointer)
+    }
+  }, [open])
 
   const leave = () => {
-    if (menu.current) menu.current.open = false
+    shut(menu.current)
     onLeave()
   }
 
@@ -34,13 +65,17 @@ export function GameHeader({ odds, onLeave }: Props) {
       <p className={styles.risk}>
         <span className={styles.long}>
           {t("reserve", { count: odds.reserve })} · <em>{mega}</em>
-          {odds.oneIn !== null && <> · {t("odds", { oneIn: odds.oneIn })}</>}
+          {risk !== null && <> · {risk}</>}
         </span>
         <span className={styles.short}>
           {t("short", { count: odds.reserve })} · <em>{mega}</em>
         </span>
       </p>
-      <details ref={menu} className={styles.menu}>
+      <details
+        ref={menu}
+        className={styles.menu}
+        onToggle={(event) => setOpen(event.currentTarget.open)}
+      >
         <summary className={styles.toggle} aria-label={t("menu")}>
           <Menu size={22} color="currentColor" />
         </summary>

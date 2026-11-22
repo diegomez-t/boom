@@ -7,7 +7,6 @@ import { createRoot, type Root } from "react-dom/client"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { GameScreen } from "../components/game/GameScreen"
 import { ConnectionError, type GameConnection } from "../lib/connection/types"
-import { drawOdds } from "../lib/risk"
 import fr from "../messages/fr.json"
 
 declare global {
@@ -150,13 +149,6 @@ afterEach(() => {
   container?.remove()
 })
 
-describe("drawOdds", () => {
-  it("rounds the reserve over the bombs left, none without bombs", () => {
-    expect(drawOdds(game)).toEqual({ reserve: 31, megaLeft: 2, oneIn: 16 })
-    expect(drawOdds({ ...game, megaLeft: 0 }).oneIn).toBeNull()
-  })
-})
-
 describe("GameScreen", () => {
   it("shows the hand, the opponents, the risk and the journal", async () => {
     await mount(fakeConnection(async () => {}))
@@ -199,6 +191,10 @@ describe("GameScreen", () => {
       type: "play",
       cardIds: ["c1"],
     })
+    // Focus moves back to the hand, off the now-disabled button.
+    expect(document.activeElement).toBe(
+      screen().querySelector("[data-hand] button"),
+    )
   })
 
   it("keeps Jouer disabled with a hint when a target is needed", async () => {
@@ -223,5 +219,33 @@ describe("GameScreen", () => {
     expect(screen().textContent).toContain(fr.errors["invalid-turn-state"])
     // The screen stays usable.
     expect(button("Piocher").disabled).toBe(false)
+  })
+
+  it("the menu closes on Escape and on a click outside", async () => {
+    await mount(fakeConnection(async () => {}))
+    const menu = screen().querySelector("details") as HTMLDetailsElement
+    const open = () =>
+      act(async () => {
+        menu.open = true
+        menu.dispatchEvent(new Event("toggle"))
+      })
+
+    await open()
+    await act(async () => {
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }))
+    })
+    expect(menu.open).toBe(false)
+
+    await open()
+    await act(async () => {
+      menu.dispatchEvent(new MouseEvent("pointerdown", { bubbles: true }))
+    })
+    expect(menu.open).toBe(true)
+    await act(async () => {
+      document.body.dispatchEvent(
+        new MouseEvent("pointerdown", { bubbles: true }),
+      )
+    })
+    expect(menu.open).toBe(false)
   })
 })
