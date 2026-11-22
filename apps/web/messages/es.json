@@ -18,10 +18,13 @@
   },
   "site": {
     "footer": {
-      "play": "Jugar",
-      "home": "Inicio",
-      "solo": "Jugar solo",
-      "lobby": "Partidas públicas",
+      "label": "Pages du site",
+      "rules": "Règles",
+      "faq": "FAQ",
+      "about": "À propos",
+      "legal": "Mentions légales",
+      "privacy": "Confidentialité",
+      "terms": "Conditions",
       "copyright": "© {year} {site}"
     }
   },
@@ -148,7 +151,10 @@
       "percent": "risque : {p} %",
       "short": "{count, plural, =0 {aucune carte} one {# carte} other {# cartes}}",
       "menu": "Menu de la partie",
-      "leave": "Quitter la partie"
+      "leave": "Quitter la partie",
+      "riskLong": "{reserve} · <em>{mega}</em>",
+      "riskLongWith": "{reserve} · <em>{mega}</em> · {risk}",
+      "riskShort": "{short} · <em>{mega}</em>"
     },
     "opponents": {
       "label": "Adversaires",
@@ -158,7 +164,8 @@
       "eliminated": "éliminé",
       "bot": "bot",
       "host": "hôte",
-      "turns": "{count} tours"
+      "turns": "{count} tours",
+      "alsoCards": " · {cards}"
     },
     "table": {
       "label": "Table",
@@ -394,7 +401,8 @@
     "codeInvalid": "Code invalide : 6 caractères.",
     "resume": "Reprendre la partie en cours",
     "resumeOnline": "En ligne · {code}",
-    "resumeSolo": "Partie solo"
+    "resumeSolo": "Partie solo",
+    "actions": "Façons de jouer"
   },
   "solo": {
     "title": "Partie solo",
@@ -447,7 +455,8 @@
       "start": "Lancer la partie",
       "needsTwo": "Il faut au moins 2 joueurs pour lancer la partie.",
       "waitHost": "En attente de l'hôte…"
-    }
+    },
+    "joining": "Connexion à la partie…"
   },
   "gameSettings": {
     "visibility": {

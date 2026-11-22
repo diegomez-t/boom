@@ -117,7 +117,7 @@ export function Home() {
           </div>
         )}
 
-        <nav className={styles.actions}>
+        <div role="group" aria-label={t("actions")} className={styles.actions}>
           <InkButton
             variant={resumes.length > 0 ? "secondary" : "primary"}
             icon={<Play size={20} color="currentColor" />}
@@ -138,7 +138,7 @@ export function Home() {
           >
             {t("lobby")}
           </InkButton>
-        </nav>
+        </div>
 
         <form className={styles.join} onSubmit={join}>
           <InkField

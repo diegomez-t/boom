@@ -10,7 +10,11 @@ const script = `(function () {
   } catch (e) {}
   // Reads documentElement each time: a locale change renders a new <html>.
   function apply() {
-    document.documentElement.setAttribute("data-theme", pref === "system" ? (media.matches ? "dark" : "light") : pref);
+    var theme = pref === "system" ? (media.matches ? "dark" : "light") : pref;
+    document.documentElement.setAttribute("data-theme", theme);
+    // The browser bar follows the chosen theme, not only the system one.
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < metas.length; i++) metas[i].setAttribute("content", theme === "dark" ? "#16181d" : "#fbfaf6");
   }
   window.__boomApplyTheme = apply;
   window.__boomSetTheme = function (next) {
