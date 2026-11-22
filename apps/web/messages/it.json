@@ -178,7 +178,9 @@
     "out": {
       "label": "Hors jeu",
       "title": "Tu as sauté !",
-      "line": "Tu regardes la fin de la partie."
+      "line": "Tu regardes la fin de la partie.",
+      "replay": "Rejouer",
+      "home": "Accueil"
     },
     "turn": {
       "mine": "Ton tour",

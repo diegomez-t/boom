@@ -34,13 +34,20 @@ function latest(conn: GameConnection) {
   return state as RoomState
 }
 
-/** A two-player solo game, as saved: lobby, or just started. */
-function soloState(started = true): GameState {
+/** A solo game (me and the bots), as saved: lobby, or just started. */
+function soloState(started = true, bots = 1): GameState {
   const game = new Game({ code: "SOLO00", hostId: "me", rng: () => 0.5 })
   game.addPlayer(new Player({ id: "me", ...profile, isBot: false }))
-  game.addPlayer(
-    new Player({ id: "bot-1", name: "Pétard", avatar: "face-02", isBot: true }),
-  )
+  for (let n = 1; n <= bots; n++) {
+    game.addPlayer(
+      new Player({
+        id: `bot-${n}`,
+        name: BOT_NAMES[n - 1] as string,
+        avatar: `face-0${n + 1}`,
+        isBot: true,
+      }),
+    )
+  }
   if (started) game.start()
   return game.toState()
 }
@@ -133,6 +140,12 @@ describe("LocalConnection", () => {
         players: started.players.map((p) => ({ ...p, id: rename(p.id) })),
       },
       withoutPeeks,
+      meOut: {
+        ...soloState(true, 2),
+        players: soloState(true, 2).players.map((p) =>
+          p.id === "me" ? { ...p, eliminated: true } : p,
+        ),
+      },
     }
     for (const [name, save] of Object.entries(saves)) {
       const storage = memoryStorage()
@@ -143,6 +156,30 @@ describe("LocalConnection", () => {
       expect(resumeLocalConnection({ storage, timing }), name).toBeNull()
       expect(storage.getItem(SOLO_SAVE_KEY), name).toBeNull()
     }
+  })
+
+  it("drops the save once I am out, while the bots play on", async () => {
+    // My turn, no Coupe-Mèche in hand, a Méga-Pétard on top of the Réserve.
+    const game = Game.fromState(soloState(true, 2))
+    const mega = game.reserve.find((c) => c.kind === "mega-petard")
+    const me = game.getPlayerById("me")
+    if (!mega || !me) throw new Error("unexpected deal")
+    game.reserve = [mega, ...game.reserve.filter((c) => c !== mega)]
+    me.hand = me.hand.filter((c) => c.kind !== "coupe-meche")
+    game.currentPlayerId = "me"
+    const storage = memoryStorage()
+    storage.setItem(SOLO_SAVE_KEY, JSON.stringify(game.toState()))
+    const conn = resumeLocalConnection({ storage, timing })
+    if (!conn) throw new Error("the save was not resumed")
+
+    await conn.act({ type: "draw" })
+    const { game: view } = latest(conn)
+    expect(view.players.find((p) => p.id === "me")?.eliminated).toBe(true)
+    expect(view.status).toBe(GAME_STATUS.PLAYING)
+    expect(storage.getItem(SOLO_SAVE_KEY)).toBeNull()
+    await vi.advanceTimersByTimeAsync(100)
+    expect(storage.getItem(SOLO_SAVE_KEY)).toBeNull()
+    conn.dispose()
   })
 
   it("resumes a save where I am placing the Méga-Pétard", async () => {

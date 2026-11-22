@@ -8,7 +8,7 @@ import type {
 } from "@boom/engine"
 import type { RoomState } from "@boom/protocol"
 import { NextIntlClientProvider } from "next-intl"
-import { act } from "react"
+import { act, type ComponentProps } from "react"
 import { createRoot, type Root } from "react-dom/client"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { GameScreen } from "../components/game/GameScreen"
@@ -149,7 +149,10 @@ const roomWithHand = (hand: GameView["players"][number]["hand"]) =>
 let root: Root | null = null
 let container: HTMLElement | undefined
 
-async function mount(connection: GameConnection) {
+async function mount(
+  connection: GameConnection,
+  props: Omit<ComponentProps<typeof GameScreen>, "connection"> = {},
+) {
   const element = document.createElement("div")
   document.body.append(element)
   container = element
@@ -157,7 +160,7 @@ async function mount(connection: GameConnection) {
   await act(async () =>
     root?.render(
       <NextIntlClientProvider locale="fr" messages={fr} timeZone="UTC">
-        <GameScreen connection={connection} />
+        <GameScreen connection={connection} {...props} />
       </NextIntlClientProvider>,
     ),
   )
@@ -695,6 +698,38 @@ describe("GameScreen", () => {
     expect(panel?.querySelector("[data-explosion]")).not.toBeNull()
     expect(button("Piocher")).toBeUndefined()
     expect(screen().querySelector("[data-hand]")).toBeNull()
+  })
+
+  describe("once I am out", () => {
+    const out = roomWith({
+      currentPlayerId: "lina",
+      players: game.players.map((p) =>
+        p.id === "me" ? { ...p, eliminated: true, hand: [], handCount: 0 } : p,
+      ),
+    })
+
+    it("solo: offers a new game with the same table, or home", async () => {
+      const onPlayAgain = vi.fn()
+      const onLeave = vi.fn()
+      const connection = fakeConnection(async () => {}, out)
+      const leave = vi.spyOn(connection, "leave")
+      await mount(connection, { onPlayAgain, onLeave })
+      const panel = screen().querySelector('[data-anchor="player:me"]')
+      await click(button("Rejouer"))
+      expect(onPlayAgain).toHaveBeenCalledWith(out.game)
+      await click(panel?.querySelector("button:last-of-type"))
+      expect(leave).toHaveBeenCalled()
+      expect(onLeave).toHaveBeenCalled()
+    })
+
+    it("online: offers home only", async () => {
+      await mount(fakeConnection(async () => {}, out))
+      const panel = screen().querySelector('[data-anchor="player:me"]')
+      const labels = [...(panel?.querySelectorAll("button") ?? [])].map(
+        (b) => b.textContent,
+      )
+      expect(labels).toEqual([fr.game.out.home])
+    })
   })
 
   describe("card flights", () => {

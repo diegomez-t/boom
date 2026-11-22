@@ -4,6 +4,7 @@ import {
   type CardKind,
   DEFUSE_FALLBACK_MS,
   type GameAction,
+  type GameView,
   type PlayerView,
 } from "@boom/engine"
 import { useTranslations } from "next-intl"
@@ -37,6 +38,8 @@ type Props = {
   connection: GameConnection
   /** Called once the viewer has left the game from the menu. */
   onLeave?: () => void
+  /** Solo only: once I am out, a new game with the same table. */
+  onPlayAgain?: (game: GameView) => void
 }
 
 /** After Jouer: the target to choose, then (Brelan) the card to ask for. */
@@ -49,7 +52,7 @@ function opponents(players: PlayerView[], viewerId: string): PlayerView[] {
 }
 
 /** The game table: opponents on top, piles and journal, the hand, actions. */
-export function GameScreen({ connection, onLeave }: Props) {
+export function GameScreen({ connection, onLeave, onPlayAgain }: Props) {
   const t = useTranslations()
   const { room, offset } = useConnection(connection)
   const [selected, setSelected] = useState<string[]>([])
@@ -167,7 +170,12 @@ export function GameScreen({ connection, onLeave }: Props) {
           />
         )}
         {me.eliminated ? (
-          <OutPanel playerId={me.id} burst={bursts.explosions[me.id]} />
+          <OutPanel
+            playerId={me.id}
+            burst={bursts.explosions[me.id]}
+            onReplay={onPlayAgain && (() => onPlayAgain(game))}
+            onHome={leave}
+          />
         ) : (
           <Hand
             ref={handRef}
