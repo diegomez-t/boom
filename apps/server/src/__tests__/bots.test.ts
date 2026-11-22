@@ -173,6 +173,46 @@ describe("bots and absences", () => {
     expect(back.playerId).not.toBe(c.playerId)
   }, 40_000)
 
+  it("a host leaving mid-game hands over to a present human, who can replay", async () => {
+    const { a, code } = await host()
+    await emitAck(a.socket, "game:bot:add")
+    const b = await client("Bob")
+    await emitAck(b.socket, "game:join", { code })
+    const stop = drive([b])
+    try {
+      await emitAck(a.socket, "game:start")
+      await until(() => last(b)?.game.status === GAME_STATUS.PLAYING)
+      expect((await emitAck(a.socket, "game:leave")).ok).toBe(true)
+      await until(() => last(b)?.game.hostId === b.playerId)
+      await until(() => last(b)?.game.status === GAME_STATUS.FINISHED, 30_000)
+    } finally {
+      stop()
+    }
+    expect((await emitAck(b.socket, "game:replay")).ok).toBe(true)
+    await until(() => last(b)?.game.status === GAME_STATUS.LOBBY)
+    expect(last(b).game.players.map((p) => p.id)).toEqual(["bot-1", b.playerId])
+  }, 40_000)
+
+  it("an away host at the end hands over to a present human, who can replay", async () => {
+    const { a, code } = await host()
+    const b = await client("Bob")
+    await emitAck(b.socket, "game:join", { code })
+    await emitAck(a.socket, "game:bot:add")
+    const stop = drive([a, b])
+    try {
+      await emitAck(a.socket, "game:start")
+      await until(() => last(b)?.game.status === GAME_STATUS.FINISHED, 30_000)
+    } finally {
+      stop()
+    }
+    expect((await emitAck(a.socket, "game:away")).ok).toBe(true)
+    await until(() => player(b, a.playerId)?.isAway === true)
+    expect(last(b).game.hostId).toBe(b.playerId)
+    expect((await emitAck(b.socket, "game:replay")).ok).toBe(true)
+    await until(() => last(b)?.game.status === GAME_STATUS.LOBBY)
+    expect(last(b).game.players.map((p) => p.id)).toEqual([b.playerId, "bot-1"])
+  }, 40_000)
+
   it("game:join after a reconnect clears isAway", async () => {
     const { a, b, code } = await awayB()
     const back = await client("Bob", b.token)

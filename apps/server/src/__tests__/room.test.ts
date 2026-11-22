@@ -147,6 +147,22 @@ describe("rooms", () => {
     expect(last(b).hostId).toBe(b.playerId)
   })
 
+  it("host leaving skips a bot: the next human is host and can start", async () => {
+    const { a, b, code } = await lobby()
+    await emitAck(a.socket, "game:bot:add")
+    await emitAck(b.socket, "game:join", { code })
+    await until(() => last(b)?.players.length === 3)
+    expect(last(b).players.map((p) => p.id)).toEqual([
+      a.playerId,
+      "bot-1",
+      b.playerId,
+    ])
+    expect((await emitAck(a.socket, "game:leave")).ok).toBe(true)
+    await until(() => last(b)?.players.length === 2)
+    expect(last(b).hostId).toBe(b.playerId)
+    expect((await emitAck(b.socket, "game:start")).ok).toBe(true)
+  })
+
   it("replay before the game is finished fails with invalid-turn-state", async () => {
     const { a, b, code } = await lobby()
     await emitAck(b.socket, "game:join", { code })
