@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "Boom",
-    "description": "Le jeu de cartes où l'on s'élimine à coups de bombes."
+    "description": "El juego de cartas en el que todos se eliminan a bombazos."
   },
   "profile": {
     "title": "Mi perfil",
@@ -10,7 +10,7 @@
     "save": "Guardar",
     "close": "Cerrar",
     "setup": "Crear mi perfil",
-    "avatarCredit": "Visages : <dicebear>DiceBear</dicebear>, style <source>Notionists</source> de Zoish, licence <licence>CC0 1.0</licence>."
+    "avatarCredit": "Caras: <dicebear>DiceBear</dicebear>, estilo <source>Notionists</source> de Zoish, licencia <licence>CC0 1.0</licence>."
   },
   "ink": {
     "close": "Cerrar",
@@ -19,865 +19,862 @@
   },
   "site": {
     "footer": {
-      "label": "Pages du site",
-      "rules": "Règles",
-      "faq": "FAQ",
-      "about": "À propos",
-      "legal": "Mentions légales",
-      "privacy": "Confidentialité",
-      "terms": "Conditions",
+      "label": "Páginas del sitio",
+      "rules": "Reglas",
+      "faq": "Preguntas frecuentes",
+      "about": "Acerca de",
+      "legal": "Aviso legal",
+      "privacy": "Privacidad",
+      "terms": "Condiciones",
       "copyright": "© {year} {site}"
     },
     "prose": {
-      "updated": "Mis à jour le {date}",
-      "contactSoon": "adresse de contact bientôt disponible",
+      "updated": "Actualizado el {date}",
+      "contactSoon": "dirección de contacto disponible pronto",
       "mail": {
-        "contact": "Contact",
-        "feedback": "Commentaire",
-        "report": "Signalement",
-        "privacy": "Données personnelles"
+        "contact": "Contacto",
+        "feedback": "Comentario",
+        "report": "Denuncia",
+        "privacy": "Datos personales"
       }
     },
     "host": {
-      "location": "8 rue de la Ville l'Évêque, 75008 Paris, France",
-      "region": "Europe (Union européenne)"
+      "location": "8 rue de la Ville l'Évêque, 75008 París, Francia",
+      "region": "Europa (Unión Europea)"
     }
   },
   "settings": {
     "theme": {
-      "label": "Thème",
-      "system": "Système",
-      "light": "Clair",
-      "dark": "Sombre"
+      "label": "Tema",
+      "system": "Sistema",
+      "light": "Claro",
+      "dark": "Oscuro"
     },
     "locale": {
-      "label": "Langue"
+      "label": "Idioma"
     }
   },
   "notFound": {
-    "title": "Page introuvable",
-    "text": "Cette page n'existe pas ou n'existe plus.",
-    "home": "Retour à l'accueil"
+    "title": "Página no encontrada",
+    "text": "Esta página no existe o ya no existe.",
+    "home": "Volver al inicio"
   },
   "errors": {
-    "game-full": "La partie est complète.",
-    "game-started": "La partie a déjà commencé.",
-    "not-playing": "Tu ne participes plus à cette partie.",
-    "not-your-turn": "Ce n'est pas ton tour.",
-    "invalid-turn-state": "Cette action n'est pas possible maintenant.",
-    "too-few-players": "Il faut au moins 2 joueurs pour commencer.",
-    "too-many-players": "Il y a trop de joueurs dans cette partie.",
-    "player-not-found": "Joueur introuvable.",
-    "card-not-in-hand": "Cette carte n'est pas dans ta main.",
-    "invalid-combination": "Cette combinaison de cartes n'est pas valide.",
-    "invalid-target": "Cette cible n'est pas valide.",
-    "nothing-to-counter": "Il n'y a rien à contrer.",
-    "not-eligible": "Tu ne peux pas faire cela.",
-    "invalid-position": "Cette position n'est pas valide.",
-    "invalid-order": "Cet ordre n'est pas valide.",
-    "deadline-not-reached": "Le délai n'est pas encore écoulé.",
-    "invalid-payload": "Demande invalide.",
-    "rate-limited": "Trop de demandes, patiente un instant.",
-    "game-not-found": "Partie introuvable.",
-    "not-host": "Seul l'hôte peut faire cela.",
-    "not-in-game": "Tu n'es pas dans cette partie.",
-    "session-required": "Crée d'abord ton profil.",
-    "server-full": "Le serveur est complet, réessaie plus tard.",
-    "unknown": "Une erreur est survenue."
+    "game-full": "La partida está completa.",
+    "game-started": "La partida ya ha empezado.",
+    "not-playing": "Ya no participas en esta partida.",
+    "not-your-turn": "No es tu turno.",
+    "invalid-turn-state": "Esta acción no es posible ahora.",
+    "too-few-players": "Hacen falta al menos 2 jugadores para empezar.",
+    "too-many-players": "Hay demasiados jugadores en esta partida.",
+    "player-not-found": "Jugador no encontrado.",
+    "card-not-in-hand": "Esta carta no está en tu mano.",
+    "invalid-combination": "Esta combinación de cartas no es válida.",
+    "invalid-target": "Este objetivo no es válido.",
+    "nothing-to-counter": "No hay nada que anular.",
+    "not-eligible": "No puedes hacer eso.",
+    "invalid-position": "Esta posición no es válida.",
+    "invalid-order": "Este orden no es válido.",
+    "deadline-not-reached": "El plazo todavía no ha terminado.",
+    "invalid-payload": "Solicitud no válida.",
+    "rate-limited": "Demasiadas solicitudes, espera un momento.",
+    "game-not-found": "Partida no encontrada.",
+    "not-host": "Solo el anfitrión puede hacer eso.",
+    "not-in-game": "No estás en esta partida.",
+    "session-required": "Primero crea tu perfil.",
+    "server-full": "El servidor está lleno, vuelve a intentarlo más tarde.",
+    "unknown": "Se ha producido un error."
   },
   "cards": {
-    "back": "Dos de carte",
+    "back": "Dorso de carta",
     "mega-petard": {
-      "name": "Méga-Pétard",
-      "effect": "Celui qui le pioche est éliminé, sauf s'il joue un Coupe-Mèche."
+      "name": "Megabomba",
+      "effect": "Quien la roba queda eliminado, salvo que juegue un Cortamechas."
     },
     "coupe-meche": {
-      "name": "Coupe-Mèche",
-      "effect": "Te sauve d'un Méga-Pétard, que tu replaces en secret dans la Réserve."
+      "name": "Cortamechas",
+      "effect": "Te salva de una Megabomba, que vuelves a colocar en secreto en la Reserva."
     },
     "patate-chaude": {
-      "name": "Patate Chaude",
-      "effect": "Ton tour finit sans piocher et le joueur suivant joue 2 tours."
+      "name": "Papa Caliente",
+      "effect": "Tu turno termina sin robar y el siguiente jugador juega 2 turnos."
     },
     "colis-piege": {
-      "name": "Colis Piégé",
-      "effect": "Ton tour finit sans piocher et le joueur de ton choix joue 2 tours."
+      "name": "Paquete Bomba",
+      "effect": "Tu turno termina sin robar y el jugador que elijas juega 2 turnos."
     },
     "planque": {
-      "name": "Planque",
-      "effect": "Ton tour finit sans piocher."
+      "name": "Escondite",
+      "effect": "Tu turno termina sin robar."
     },
     "longue-vue": {
-      "name": "Longue-Vue",
-      "effect": "Regarde en secret les 3 premières cartes de la Réserve."
+      "name": "Binocular",
+      "effect": "Mira en secreto las 3 primeras cartas de la Reserva."
     },
     "main-habile": {
-      "name": "Main Habile",
-      "effect": "Regarde les 3 premières cartes de la Réserve et remets-les dans l'ordre de ton choix."
+      "name": "Mano Hábil",
+      "effect": "Mira las 3 primeras cartas de la Reserva y vuelve a dejarlas en el orden que quieras."
     },
     "grand-chambard": {
-      "name": "Grand Chambard",
-      "effect": "Mélange toute la Réserve."
+      "name": "Cambio Radical",
+      "effect": "Baraja toda la Reserva."
     },
     "fond-de-caisse": {
-      "name": "Fond de Caisse",
-      "effect": "Finis ton tour en piochant la carte du dessous de la Réserve."
+      "name": "Fondo de la Caja",
+      "effect": "Termina tu turno robando la carta de abajo de la Reserva."
     },
     "tribut": {
-      "name": "Tribut",
-      "effect": "Un joueur de ton choix te donne une carte, qu'il choisit."
+      "name": "Tributo",
+      "effect": "Un jugador que elijas te da una carta, que elige él."
     },
     "contrordre": {
-      "name": "Contrordre",
-      "effect": "Annule l'action d'une carte ou d'une combinaison, même hors de ton tour."
+      "name": "Anulación",
+      "effect": "Anula la acción de una carta o de una combinación, incluso fuera de tu turno."
     },
     "boulon-rouille": {
-      "name": "Boulon Rouillé",
-      "effect": "Aucun effet seul ; deux identiques forment une Paire qui vole une carte au hasard."
+      "name": "Tornillo Oxidado",
+      "effect": "Sin efecto solo; dos iguales forman una Pareja que roba una carta al azar."
     },
     "bobine-de-fil": {
-      "name": "Bobine de Fil",
-      "effect": "Aucun effet seule ; deux identiques forment une Paire qui vole une carte au hasard."
+      "name": "Bobina de Hilo",
+      "effect": "Sin efecto sola; dos iguales forman una Pareja que roba una carta al azar."
     },
     "allumette-mouillee": {
-      "name": "Allumette Mouillée",
-      "effect": "Aucun effet seule ; deux identiques forment une Paire qui vole une carte au hasard."
+      "name": "Cerilla Mojada",
+      "effect": "Sin efecto sola; dos iguales forman una Pareja que roba una carta al azar."
     },
     "bout-de-ficelle": {
-      "name": "Bout de Ficelle",
-      "effect": "Aucun effet seul ; deux identiques forment une Paire qui vole une carte au hasard."
+      "name": "Trozo de Cuerda",
+      "effect": "Sin efecto solo; dos iguales forman una Pareja que roba una carta al azar."
     },
     "vieux-ressort": {
-      "name": "Vieux Ressort",
-      "effect": "Aucun effet seul ; deux identiques forment une Paire qui vole une carte au hasard."
+      "name": "Muelle Viejo",
+      "effect": "Sin efecto solo; dos iguales forman una Pareja que roba una carta al azar."
     },
     "fourre-tout": {
-      "name": "Fourre-Tout",
-      "effect": "Joker de Camelote : remplace n'importe quel modèle dans une Paire ou un Brelan."
+      "name": "Comodín",
+      "effect": "Comodín de Chatarra: sustituye a cualquier modelo en una Pareja o un Trío."
     }
   },
   "game": {
     "header": {
       "logo": "Boom",
-      "reserve": "Réserve : {count, plural, =0 {aucune carte} one {# carte} other {# cartes}}",
-      "mega": "{count, plural, =0 {aucun Méga-Pétard} one {# Méga-Pétard} other {# Méga-Pétards}}",
-      "certain": "Méga-Pétard assuré",
-      "oneIn": "environ 1 chance sur {n}",
-      "percent": "risque : {p} %",
-      "short": "{count, plural, =0 {aucune carte} one {# carte} other {# cartes}}",
-      "menu": "Menu de la partie",
-      "leave": "Quitter la partie",
+      "reserve": "Reserva: {count, plural, =0 {ninguna carta} one {# carta} other {# cartas}}",
+      "mega": "{count, plural, =0 {ninguna Megabomba} one {# Megabomba} other {# Megabombas}}",
+      "certain": "Megabomba segura",
+      "oneIn": "más o menos 1 entre {n}",
+      "percent": "riesgo: {p} %",
+      "short": "{count, plural, =0 {ninguna carta} one {# carta} other {# cartas}}",
+      "menu": "Menú de la partida",
+      "leave": "Salir de la partida",
       "riskLong": "{reserve} · <em>{mega}</em>",
       "riskLongWith": "{reserve} · <em>{mega}</em> · {risk}",
       "riskShort": "{short} · <em>{mega}</em>"
     },
     "opponents": {
-      "label": "Adversaires",
-      "cards": "{count, plural, =0 {aucune carte} one {# carte} other {# cartes}}",
-      "playing": "joue…",
-      "away": "absent · un bot joue",
-      "eliminated": "éliminé",
+      "label": "Rivales",
+      "cards": "{count, plural, =0 {ninguna carta} one {# carta} other {# cartas}}",
+      "playing": "jugando…",
+      "away": "ausente · juega un bot",
+      "eliminated": "eliminado",
       "bot": "bot",
-      "host": "hôte",
-      "turns": "{count} tours",
+      "host": "anfitrión",
+      "turns": "{count} turnos",
       "alsoCards": " · {cards}"
     },
     "table": {
-      "label": "Table",
-      "reserve": "Réserve",
-      "ashes": "Tas de cendres",
-      "ashesShort": "Cendres",
-      "ashesEmpty": "Tas de cendres vide"
+      "label": "Mesa",
+      "reserve": "Reserva",
+      "ashes": "Montón de Cenizas",
+      "ashesShort": "Cenizas",
+      "ashesEmpty": "Montón de Cenizas vacío"
     },
     "journal": {
-      "title": "Journal",
-      "empty": "La partie commence."
+      "title": "Registro",
+      "empty": "Empieza la partida."
     },
     "hand": {
-      "label": "Ta main",
-      "count": "Ta main · {count, plural, =0 {aucune carte} one {# carte} other {# cartes}}"
+      "label": "Tu mano",
+      "count": "Tu mano · {count, plural, =0 {ninguna carta} one {# carta} other {# cartas}}"
     },
     "out": {
-      "label": "Hors jeu",
-      "title": "Tu as sauté !",
-      "line": "Tu regardes la fin de la partie.",
-      "replay": "Rejouer",
-      "home": "Accueil"
+      "label": "Fuera de juego",
+      "title": "¡Has saltado por los aires!",
+      "line": "Estás viendo el final de la partida.",
+      "replay": "Volver a jugar",
+      "home": "Inicio"
     },
     "turn": {
-      "mine": "Ton tour",
-      "mineTimed": "Ton tour · {time}",
-      "other": "Tour de {name}",
-      "over": "Partie terminée",
-      "mineOwed": "Ton tour · {owed} tours",
-      "mineOwedTimed": "Ton tour · {owed} tours · {time}"
+      "mine": "Tu turno",
+      "mineTimed": "Tu turno · {time}",
+      "other": "Turno de {name}",
+      "over": "Partida terminada",
+      "mineOwed": "Tu turno · {owed} turnos",
+      "mineOwedTimed": "Tu turno · {owed} turnos · {time}"
     },
     "hint": {
-      "wait": "{name} joue…",
-      "choose": "Choisis des cartes à jouer, ou pioche pour finir ton tour.",
-      "pending": "Une action est en cours.",
-      "needsTarget": "Paire : tu prendras une carte au hasard au joueur de ton choix.",
-      "needsTargetAndName": "Brelan : tu demanderas la carte de ton choix au joueur de ton choix."
+      "wait": "{name} está jugando…",
+      "choose": "Elige cartas para jugar, o roba para terminar tu turno.",
+      "pending": "Hay una acción en curso.",
+      "needsTarget": "Pareja: le quitarás una carta al azar al jugador que elijas.",
+      "needsTargetAndName": "Trío: le pedirás la carta que quieras al jugador que elijas."
     },
     "invalid": {
-      "coupe-meche": "Le Coupe-Mèche se joue seul, quand tu pioches un Méga-Pétard.",
-      "no-effect": "Seule, cette carte n'a aucun effet : il en faut deux identiques.",
-      "mixed": "Ces cartes ne forment pas une combinaison.",
-      "lone-contrordre": "Le Contrordre se joue pour annuler l'action d'un autre joueur.",
-      "too-many": "Une combinaison compte trois cartes au plus."
+      "coupe-meche": "El Cortamechas se juega solo, cuando robas una Megabomba.",
+      "no-effect": "Sola, esta carta no tiene ningún efecto: hacen falta dos iguales.",
+      "mixed": "Estas cartas no forman una combinación.",
+      "lone-contrordre": "La Anulación se juega para anular la acción de otro jugador.",
+      "too-many": "Una combinación tiene tres cartas como máximo."
     },
     "actions": {
-      "label": "Actions",
-      "play": "Jouer",
-      "playCard": "Jouer {card}",
-      "playPair": "Jouer la Paire",
-      "playBrelan": "Jouer le Brelan",
-      "draw": "Piocher"
+      "label": "Acciones",
+      "play": "Jugar",
+      "playCard": "Jugar {card}",
+      "playPair": "Jugar la Pareja",
+      "playBrelan": "Jugar el Trío",
+      "draw": "Robar"
     },
     "log": {
-      "you": "toi",
-      "someone": "quelqu'un",
+      "you": "ti",
+      "someone": "alguien",
       "combo": {
-        "pair": "Paire",
-        "brelan": "Brelan"
+        "pair": "Pareja",
+        "brelan": "Trío"
       },
       "played": {
-        "other": "{name} joue {card}.",
-        "me": "Tu joues {card}."
+        "other": "{name} juega {card}.",
+        "me": "Juegas {card}."
       },
       "playedOn": {
-        "other": "{name} joue {card} sur {target}.",
-        "me": "Tu joues {card} sur {target}."
+        "other": "{name} juega {card} contra {target}.",
+        "me": "Juegas {card} contra {target}."
       },
       "pair": {
-        "other": "{name} joue une {card} sur {target}.",
-        "me": "Tu joues une {card} sur {target}."
+        "other": "{name} juega una {card} contra {target}.",
+        "me": "Juegas una {card} contra {target}."
       },
       "brelan": {
-        "other": "{name} joue un {card} sur {target} et demande {named}.",
-        "me": "Tu joues un {card} sur {target} et demandes {named}."
+        "other": "{name} juega un {card} contra {target} y pide {named}.",
+        "me": "Juegas un {card} contra {target} y pides {named}."
       },
       "brelanUnnamed": {
-        "other": "{name} joue un {card} sur {target}.",
-        "me": "Tu joues un {card} sur {target}."
+        "other": "{name} juega un {card} contra {target}.",
+        "me": "Juegas un {card} contra {target}."
       },
       "countered": {
-        "other": "{card} de {name}.",
-        "me": "Tu joues {card}."
+        "other": "{name} responde con {card}.",
+        "me": "Juegas {card}."
       },
-      "cancelled": "L'action est annulée.",
+      "cancelled": "La acción queda anulada.",
       "drew": {
-        "other": "{name} pioche une carte.",
-        "me": "Tu pioches une carte."
+        "other": "{name} roba una carta.",
+        "me": "Robas una carta."
       },
       "drewBottom": {
-        "other": "{name} pioche la carte du dessous de la Réserve.",
-        "me": "Tu pioches la carte du dessous de la Réserve."
+        "other": "{name} roba la carta de abajo de la Reserva.",
+        "me": "Robas la carta de abajo de la Reserva."
       },
       "defused": {
-        "other": "{name} a replacé un {card}.",
-        "me": "Tu as replacé un {card}."
+        "other": "{name} ha vuelto a colocar una {card}.",
+        "me": "Has vuelto a colocar una {card}."
       },
       "exploded": {
-        "other": "{name} a sauté sur un {card}.",
-        "me": "Tu as sauté sur un {card}."
+        "other": "{name} ha saltado por los aires con una {card}.",
+        "me": "Has saltado por los aires con una {card}."
       },
       "left": {
-        "other": "{name} a quitté la partie.",
-        "me": "Tu as quitté la partie."
+        "other": "{name} ha salido de la partida.",
+        "me": "Has salido de la partida."
       },
       "shuffled": {
-        "other": "{name} mélange la Réserve.",
-        "me": "Tu mélanges la Réserve."
+        "other": "{name} baraja la Reserva.",
+        "me": "Barajas la Reserva."
       },
       "turns": {
-        "other": "{name} doit jouer {owed} tours.",
-        "me": "Tu dois jouer {owed} tours."
+        "other": "{name} tiene que jugar {owed} turnos.",
+        "me": "Tienes que jugar {owed} turnos."
       },
       "taken": {
-        "other": "{to} prend une carte à {from}.",
-        "toMe": "Tu prends une carte à {from}.",
-        "fromMe": "{to} te prend une carte."
+        "other": "{to} le quita una carta a {from}.",
+        "toMe": "Le quitas una carta a {from}.",
+        "fromMe": "{to} te quita una carta."
       },
       "takenCard": {
-        "other": "{to} prend {card} à {from}.",
-        "toMe": "Tu prends {card} à {from}.",
-        "fromMe": "{to} te prend {card}."
+        "other": "{to} le quita {card} a {from}.",
+        "toMe": "Le quitas {card} a {from}.",
+        "fromMe": "{to} te quita {card}."
       },
-      "nothing": "Rien à prendre chez {from}.",
+      "nothing": "Nada que quitarle a {from}.",
       "won": {
-        "other": "{name} gagne la partie !",
-        "me": "Tu gagnes la partie !"
+        "other": "¡{name} gana la partida!",
+        "me": "¡Ganas la partida!"
       }
     },
     "counter": {
-      "label": "Contrordre possible",
+      "label": "Anulación posible",
       "play": {
-        "other": "{name} joue {card}",
-        "me": "Tu joues {card}"
+        "other": "{name} juega {card}",
+        "me": "Juegas {card}"
       },
       "playOn": {
-        "other": "{name} joue {card} sur {target}",
-        "me": "Tu joues {card} sur {target}"
+        "other": "{name} juega {card} contra {target}",
+        "me": "Juegas {card} contra {target}"
       },
       "pair": {
-        "other": "{name} joue une {card} sur {target}",
-        "me": "Tu joues une {card} sur {target}"
+        "other": "{name} juega una {card} contra {target}",
+        "me": "Juegas una {card} contra {target}"
       },
       "brelan": {
-        "other": "{name} joue un {card} sur {target} et demande {named}",
-        "me": "Tu joues un {card} sur {target} et demandes {named}"
+        "other": "{name} juega un {card} contra {target} y pide {named}",
+        "me": "Juegas un {card} contra {target} y pides {named}"
       },
       "sentence": "{play}.",
-      "withConsequence": "{play} : {consequence}.",
+      "withConsequence": "{play}: {consequence}.",
       "consequence": {
-        "turns": "tu devras jouer {owed} tours",
-        "tribut": "tu devras lui donner une carte de ton choix",
-        "pair": "une carte de ta main, prise au hasard, lui ira",
-        "brelan": "tu devras lui donner {named} si tu en as"
+        "turns": "tendrás que jugar {owed} turnos",
+        "tribut": "tendrás que darle una carta que elijas",
+        "pair": "se llevará una carta de tu mano, al azar",
+        "brelan": "tendrás que darle {named} si está en tu mano"
       },
       "cancelled": {
-        "other": "Contrordre de {name} : l'action sera annulée.",
-        "me": "Ton Contrordre annulera l'action."
+        "other": "Anulación de {name}: la acción no se hará.",
+        "me": "Tu Anulación cancelará la acción."
       },
       "restored": {
-        "other": "Contrordre de {name} : l'action aura lieu.",
-        "me": "Ton Contrordre rétablit l'action."
+        "other": "Anulación de {name}: la acción se hará.",
+        "me": "Tu Anulación restablece la acción."
       },
-      "counter": "Contrordre",
-      "pass": "Laisser passer"
+      "counter": "Anulación",
+      "pass": "Dejar pasar"
     },
     "pick": {
-      "target": "Sur quel joueur ?",
-      "name": "Quelle carte demandes-tu ?",
-      "cards": "{count, plural, =0 {aucune carte} one {# carte} other {# cartes}}",
-      "cancel": "Annuler"
+      "target": "¿A qué jugador?",
+      "name": "¿Qué carta pides?",
+      "cards": "{count, plural, =0 {ninguna carta} one {# carta} other {# cartas}}",
+      "cancel": "Cancelar"
     },
     "tribute": {
-      "title": "Tribut",
-      "prompt": "Choisis la carte à donner à {name}.",
-      "give": "Donner",
-      "waiting": "{from} choisit la carte à donner à {to}…",
-      "waitingMe": "{from} choisit la carte à te donner…"
+      "title": "Tributo",
+      "prompt": "Elige la carta que le das a {name}.",
+      "give": "Dar",
+      "waiting": "{from} elige la carta que le da a {to}…",
+      "waitingMe": "{from} elige la carta que te da…"
     },
     "defuse": {
-      "title": "Où remets-tu le Méga-Pétard ?",
-      "position": "Place dans la Réserve",
-      "top": "dessus",
-      "middle": "milieu",
-      "bottom": "dessous",
-      "atTop": "Sur le dessus : ce sera la prochaine carte piochée",
-      "atBottom": "Tout en dessous",
-      "under": "Sous {count, plural, one {# carte} other {# cartes}}",
-      "place": "Replacer ici",
-      "waiting": "{name} choisit où replacer le Méga-Pétard…"
+      "title": "¿Dónde vuelves a colocar la Megabomba?",
+      "position": "Posición en la Reserva",
+      "top": "arriba",
+      "middle": "en medio",
+      "bottom": "abajo",
+      "atTop": "Arriba del todo: será la próxima carta robada",
+      "atBottom": "Abajo del todo",
+      "under": "Debajo de {count, plural, one {# carta} other {# cartas}}",
+      "place": "Colocar aquí",
+      "waiting": "{name} elige dónde volver a colocar la Megabomba…"
     },
     "reorder": {
-      "title": "Remets le dessus de la Réserve dans l'ordre",
-      "hint": "La carte du haut sera piochée la première.",
-      "top": "dessus",
-      "up": "Monter {card}",
-      "down": "Descendre {card}",
-      "confirm": "Valider l'ordre",
-      "waiting": "{name} remet le dessus de la Réserve dans l'ordre…"
+      "title": "Ordena las cartas de arriba de la Reserva",
+      "hint": "La carta de arriba se robará primero.",
+      "top": "arriba",
+      "up": "Subir {card}",
+      "down": "Bajar {card}",
+      "confirm": "Confirmar el orden",
+      "waiting": "{name} está ordenando las cartas de arriba de la Reserva…"
     },
     "peek": {
-      "title": "Le dessus de la Réserve",
-      "hint": "Toi seul les vois · la première sera piochée en premier"
+      "title": "Las cartas de arriba de la Reserva",
+      "hint": "Solo tú las ves · la primera se robará primero"
     },
     "timer": {
-      "left": "Encore {seconds, plural, one {# seconde} other {# secondes}}",
-      "turn": "Fin du tour dans {seconds, plural, one {# seconde} other {# secondes}}"
+      "left": "{seconds, plural, one {Queda # segundo} other {Quedan # segundos}}",
+      "turn": "Fin del turno en {seconds, plural, one {# segundo} other {# segundos}}"
     },
     "over": {
-      "title": "Partie terminée",
+      "title": "Partida terminada",
       "winner": {
-        "other": "{name} gagne la partie !",
-        "me": "Tu gagnes la partie !"
+        "other": "¡{name} gana la partida!",
+        "me": "¡Ganas la partida!"
       },
-      "noWinner": "Personne ne gagne cette partie.",
-      "ranking": "Classement",
-      "you": "{name} (toi)",
-      "replay": "Rejouer",
-      "waitingHost": "En attente de l'hôte…",
-      "home": "Retour à l'accueil"
+      "noWinner": "Nadie gana esta partida.",
+      "ranking": "Clasificación",
+      "you": "{name} (tú)",
+      "replay": "Volver a jugar",
+      "waitingHost": "Esperando al anfitrión…",
+      "home": "Volver al inicio"
     },
-    "heading": "Boom — partie en cours"
+    "heading": "Boom — partida en curso"
   },
   "home": {
     "title": "Boom",
-    "tagline": "Pioche, joue tes cartes et évite le Méga-Pétard : le dernier debout l'emporte.",
-    "solo": "Jouer seul",
-    "create": "Créer une partie privée",
-    "lobby": "Parties publiques",
-    "code": "Code de partie",
-    "codePlaceholder": "Ex. : K7MQ2P",
-    "join": "Rejoindre",
-    "codeInvalid": "Code invalide : 6 caractères.",
-    "resume": "Reprendre la partie en cours",
-    "resumeOnline": "En ligne · {code}",
-    "resumeSolo": "Partie solo",
-    "actions": "Façons de jouer"
+    "tagline": "Roba, juega tus cartas y esquiva la Megabomba: el último en pie gana.",
+    "solo": "Jugar solo",
+    "create": "Crear una partida privada",
+    "lobby": "Partidas públicas",
+    "code": "Código de partida",
+    "codePlaceholder": "Ej.: K7MQ2P",
+    "join": "Unirse",
+    "codeInvalid": "Código no válido: 6 caracteres.",
+    "resume": "Retomar la partida en curso",
+    "resumeOnline": "En línea · {code}",
+    "resumeSolo": "Partida en solitario",
+    "actions": "Formas de jugar"
   },
   "solo": {
-    "title": "Partie solo",
-    "back": "Retour à l'accueil",
-    "bots": "Nombre de bots",
-    "fewerBots": "Retirer un bot",
-    "moreBots": "Ajouter un bot",
-    "settings": "Réglages",
-    "start": "Commencer",
-    "newGame": "Nouvelle partie",
-    "resume": "Reprendre la partie",
-    "resumeHint": "Une partie solo est en cours."
+    "title": "Partida en solitario",
+    "back": "Volver al inicio",
+    "bots": "Número de bots",
+    "fewerBots": "Quitar un bot",
+    "moreBots": "Añadir un bot",
+    "settings": "Ajustes",
+    "start": "Empezar",
+    "newGame": "Nueva partida",
+    "resume": "Retomar la partida",
+    "resumeHint": "Hay una partida en solitario en curso."
   },
   "lobby": {
-    "title": "Parties publiques",
-    "back": "Retour à l'accueil",
-    "empty": "Aucune partie publique en attente.",
-    "emptyHint": "Crée la tienne : elle apparaîtra ici pour tout le monde.",
-    "create": "Créer une partie publique",
-    "join": "Rejoindre",
-    "list": "Parties publiques en attente",
-    "players": "{count}/{max} joueurs",
-    "turn": "{seconds} s par tour",
-    "noLimit": "Sans minuteur",
-    "loading": "Recherche des parties…"
+    "title": "Partidas públicas",
+    "back": "Volver al inicio",
+    "empty": "No hay ninguna partida pública esperando.",
+    "emptyHint": "Crea la tuya: aparecerá aquí para todo el mundo.",
+    "create": "Crear una partida pública",
+    "join": "Unirse",
+    "list": "Partidas públicas esperando jugadores",
+    "players": "{count}/{max} jugadores",
+    "turn": "{seconds} s por turno",
+    "noLimit": "Sin temporizador",
+    "loading": "Buscando partidas…"
   },
   "online": {
-    "reconnecting": "Reconnexion…",
+    "reconnecting": "Reconectando…",
     "notFound": {
-      "title": "Partie introuvable",
-      "description": "La partie {code} n'existe pas ou a expiré.",
-      "lost": "La connexion à la partie {code} a été perdue.",
-      "home": "Retour à l'accueil"
+      "title": "Partida no encontrada",
+      "description": "La partida {code} no existe o ha caducado.",
+      "lost": "Se ha perdido la conexión con la partida {code}.",
+      "home": "Volver al inicio"
     },
     "share": {
-      "code": "Code",
-      "copy": "Copier le lien",
-      "copied": "Lien copié",
-      "failed": "Copie impossible"
+      "code": "Código",
+      "copy": "Copiar el enlace",
+      "copied": "Enlace copiado",
+      "failed": "No se ha podido copiar"
     },
     "waiting": {
-      "title": "Salon",
-      "leave": "Quitter le salon",
-      "players": "Joueurs ({count}/{max})",
-      "host": "Hôte",
+      "title": "Sala de espera",
+      "leave": "Salir de la sala",
+      "players": "Jugadores ({count}/{max})",
+      "host": "Anfitrión",
       "bot": "bot",
-      "addBot": "Ajouter un bot",
-      "removeBot": "Retirer {name}",
-      "settings": "Réglages",
-      "start": "Lancer la partie",
-      "needsTwo": "Il faut au moins 2 joueurs pour lancer la partie.",
-      "waitHost": "En attente de l'hôte…"
+      "addBot": "Añadir un bot",
+      "removeBot": "Quitar a {name}",
+      "settings": "Ajustes",
+      "start": "Empezar la partida",
+      "needsTwo": "Hacen falta al menos 2 jugadores para empezar la partida.",
+      "waitHost": "Esperando al anfitrión…"
     },
-    "joining": "Connexion à la partie…"
+    "joining": "Conectando con la partida…"
   },
   "gameSettings": {
     "visibility": {
-      "label": "Visibilité",
-      "private": "Privée",
-      "public": "Publique"
+      "label": "Visibilidad",
+      "private": "Privada",
+      "public": "Pública"
     },
-    "maxPlayers": "Places",
-    "fewerPlayers": "Une place de moins",
-    "morePlayers": "Une place de plus",
+    "maxPlayers": "Plazas",
+    "fewerPlayers": "Una plaza menos",
+    "morePlayers": "Una plaza más",
     "turnDuration": {
-      "label": "Minuteur",
-      "none": "Aucun",
+      "label": "Temporizador",
+      "none": "Ninguno",
       "seconds": "{seconds} s",
-      "publicHint": "Une partie publique a toujours un minuteur."
+      "publicHint": "Una partida pública siempre tiene temporizador."
     }
   },
   "crash": {
-    "title": "Quelque chose a sauté",
-    "text": "La page a rencontré un problème. Tu peux réessayer ou revenir à l'accueil.",
-    "retry": "Réessayer",
-    "home": "Accueil"
+    "title": "Algo ha saltado por los aires",
+    "text": "La página ha tenido un problema. Puedes volver a intentarlo o volver al inicio.",
+    "retry": "Reintentar",
+    "home": "Inicio"
   },
   "rules": {
-    "title": "Règles de {site}",
-    "intro": "<b>{site}</b> est un jeu de cartes d'élimination pour 2 à 10 joueurs, à partir de 8 ans, pour des parties de 10 à 20 minutes. Le dernier joueur encore en jeu gagne. Voici les règles du jeu, puis ce qui change quand on joue en ligne.",
+    "title": "Reglas de {site}",
+    "intro": "<b>{site}</b> es un juego de cartas de eliminación para 2 a 10 jugadores, a partir de 8 años, con partidas de 10 a 20 minutos. Gana el último jugador que sigue en juego. Aquí tienes las reglas del juego y, después, lo que cambia cuando se juega en línea.",
     "sections": {
       "overview": {
-        "heading": "Présentation",
+        "heading": "Presentación",
         "body": [
-          "Les joueurs sont des apprentis artificiers enfermés dans un atelier de feux d'artifice en plein chaos. Dans la Réserve de matériel se cachent des <b>Méga-Pétards</b> prêts à sauter. Chacun pioche à son tour en priant de ne pas tomber dessus, et utilise ses outils et ses ruses pour éviter la catastrophe ou la refiler aux voisins.",
-          "Le principe en trois phrases :"
+          "Los jugadores son aprendices de pirotécnico encerrados en un taller de fuegos artificiales en pleno caos. En la Reserva de material se esconden <b>Megabombas</b> a punto de estallar. Cada uno roba en su turno rezando para que no le toque, y usa sus herramientas y sus trucos para evitar la catástrofe o pasársela a los vecinos.",
+          "La idea en tres frases:"
         ],
         "steps": [
-          "À ton tour, tu joues autant de cartes que tu veux (ou aucune), puis tu pioches une carte.",
-          "Si tu pioches un Méga-Pétard sans avoir de Coupe-Mèche pour l'éteindre, tu es éliminé.",
-          "Toutes les autres cartes servent à voir, déplacer, éviter ou refiler le danger."
+          "En tu turno, juegas todas las cartas que quieras (o ninguna) y luego robas una carta.",
+          "Si robas una Megabomba sin tener un Cortamechas para apagarla, quedas eliminado.",
+          "Todas las demás cartas sirven para ver, mover, esquivar o pasar el peligro."
         ]
       },
       "vocabulary": {
-        "heading": "Vocabulaire de base",
+        "heading": "Vocabulario básico",
         "table": {
-          "head": ["Terme", "Signification"],
+          "head": ["Término", "Significado"],
           "rows": [
             [
-              "Réserve",
-              "La pioche commune, face cachée, au centre de la table"
+              "Reserva",
+              "El mazo común para robar, boca abajo, en el centro de la mesa"
             ],
             [
-              "Tas de cendres",
-              "La défausse, face visible, à côté de la Réserve"
+              "Montón de Cenizas",
+              "La pila de descarte, boca arriba, junto a la Reserva"
             ],
-            ["Méga-Pétard", "La carte qui élimine"],
-            ["Coupe-Mèche", "La seule carte qui sauve d'un Méga-Pétard"],
+            ["Megabomba", "La carta que elimina"],
+            ["Cortamechas", "La única carta que salva de una Megabomba"],
             [
-              "Étincelle ✦",
-              "Petit symbole imprimé dans le coin de certaines cartes : il sert uniquement à trier le paquet selon le nombre de joueurs"
+              "Chispa ✦",
+              "Pequeño símbolo impreso en la esquina de algunas cartas: solo sirve para separar el mazo según el número de jugadores"
             ],
-            [
-              "Camelote",
-              "Carte sans effet propre, utile uniquement en combinaison"
-            ]
+            ["Chatarra", "Carta sin efecto propio, útil solo en combinación"]
           ]
         }
       },
       "material": {
-        "heading": "Le matériel : 120 cartes",
+        "heading": "El material: 120 cartas",
         "body": [
-          "Le paquet compte 120 cartes : 9 Méga-Pétards et 111 autres cartes réparties en deux séries. La série <b>✦ Étincelle</b> (44 cartes) sert aux parties à 2 ou 3 joueurs ; la série <b>sans symbole</b> (67 cartes) sert aux parties de 4 à 7 joueurs ; de 8 à 10 joueurs, on mélange les deux."
+          "El mazo tiene 120 cartas: 9 Megabombas y 111 cartas más repartidas en dos series. La serie <b>✦ Chispa</b> (44 cartas) es para partidas de 2 o 3 jugadores; la serie <b>sin símbolo</b> (67 cartas) es para partidas de 4 a 7 jugadores; de 8 a 10 jugadores, se mezclan las dos."
         ],
         "table": {
           "head": [
-            "Carte",
-            "Série ✦ (2-3 joueurs)",
-            "Série sans symbole (4-7 joueurs)",
-            "Total (8-10 joueurs)"
+            "Carta",
+            "Serie ✦ (2-3 jugadores)",
+            "Serie sin símbolo (4-7 jugadores)",
+            "Total (8-10 jugadores)"
           ],
           "rows": [
-            ["Méga-Pétard", "—", "—", "9 (aucun symbole)"],
-            ["Coupe-Mèche", "3", "7", "10"],
-            ["Patate Chaude", "2", "3", "5"],
-            ["Colis Piégé", "2", "3", "5"],
-            ["Planque", "4", "6", "10"],
-            ["Longue-Vue", "3", "3", "6"],
-            ["Main Habile", "2", "4", "6"],
-            ["Grand Chambard", "2", "4", "6"],
-            ["Fond de Caisse", "3", "4", "7"],
-            ["Tribut", "2", "4", "6"],
-            ["Contrordre", "4", "5", "9"],
+            ["Megabomba", "—", "—", "9 (sin símbolo)"],
+            ["Cortamechas", "3", "7", "10"],
+            ["Papa Caliente", "2", "3", "5"],
+            ["Paquete Bomba", "2", "3", "5"],
+            ["Escondite", "4", "6", "10"],
+            ["Binocular", "3", "3", "6"],
+            ["Mano Hábil", "2", "4", "6"],
+            ["Cambio Radical", "2", "4", "6"],
+            ["Fondo de la Caja", "3", "4", "7"],
+            ["Tributo", "2", "4", "6"],
+            ["Anulación", "4", "5", "9"],
             [
-              "Camelotes (5 modèles)",
-              "3 par modèle = 15",
-              "4 par modèle = 20",
+              "Chatarra (5 modelos)",
+              "3 por modelo = 15",
+              "4 por modelo = 20",
               "35"
             ],
-            ["Fourre-Tout", "2", "4", "6"],
+            ["Comodín", "2", "4", "6"],
             [
-              "<b>Total hors Méga-Pétards</b>",
+              "<b>Total sin Megabombas</b>",
               "<b>44</b>",
               "<b>67</b>",
               "<b>111</b>"
             ],
-            ["<b>Total du paquet complet</b>", "—", "—", "<b>120</b>"]
+            ["<b>Total del mazo completo</b>", "—", "—", "<b>120</b>"]
           ]
         },
         "after": [
-          "<b>Les Méga-Pétards</b> ne portent aucun symbole et ne sont rangés dans aucune série. Quel que soit le nombre de joueurs, on en met toujours <b>nombre de joueurs − 1</b> (de 1 à 9) dans la partie.",
-          "<b>Les 5 modèles de Camelotes</b> : Boulon Rouillé, Bobine de Fil, Allumette Mouillée, Bout de Ficelle et Vieux Ressort. Chaque modèle existe en 3 exemplaires ✦ et en 4 exemplaires sans symbole."
+          "<b>Las Megabombas</b> no llevan ningún símbolo y no pertenecen a ninguna serie. Sea cual sea el número de jugadores, siempre se ponen <b>número de jugadores − 1</b> (de 1 a 9) en la partida.",
+          "<b>Los 5 modelos de Chatarra</b>: Tornillo Oxidado, Bobina de Hilo, Cerilla Mojada, Trozo de Cuerda y Muelle Viejo. Cada modelo tiene 3 ejemplares ✦ y 4 ejemplares sin símbolo."
         ]
       },
       "players": {
-        "heading": "Selon le nombre de joueurs",
+        "heading": "Según el número de jugadores",
         "body": [
-          "Le nombre de cartes dans la Réserve au début de la partie se calcule ainsi : cartes de la série utilisée, moins un Coupe-Mèche par joueur, moins 7 cartes distribuées par joueur, plus les Méga-Pétards ajoutés."
+          "El número de cartas de la Reserva al empezar la partida se calcula así: cartas de la serie usada, menos un Cortamechas por jugador, menos 7 cartas repartidas por jugador, más las Megabombas añadidas."
         ],
         "table": {
           "head": [
-            "Joueurs",
-            "Série utilisée",
-            "Méga-Pétards ajoutés",
-            "Coupe-Mèche restant dans la Réserve",
-            "Cartes dans la Réserve au départ"
+            "Jugadores",
+            "Serie usada",
+            "Megabombas añadidas",
+            "Cortamechas que quedan en la Reserva",
+            "Cartas en la Reserva al empezar"
           ],
           "rows": [
             ["2", "✦ (44)", "1", "1", "29"],
             ["3", "✦ (44)", "2", "0", "22"],
-            ["4", "Sans symbole (67)", "3", "3", "38"],
-            ["5", "Sans symbole (67)", "4", "2", "31"],
-            ["6", "Sans symbole (67)", "5", "1", "24"],
-            ["7", "Sans symbole (67)", "6", "0", "17"],
-            ["8", "Les deux (111)", "7", "2", "54"],
-            ["9", "Les deux (111)", "8", "1", "47"],
-            ["10", "Les deux (111)", "9", "0", "40"]
+            ["4", "Sin símbolo (67)", "3", "3", "38"],
+            ["5", "Sin símbolo (67)", "4", "2", "31"],
+            ["6", "Sin símbolo (67)", "5", "1", "24"],
+            ["7", "Sin símbolo (67)", "6", "0", "17"],
+            ["8", "Las dos (111)", "7", "2", "54"],
+            ["9", "Las dos (111)", "8", "1", "47"],
+            ["10", "Las dos (111)", "9", "0", "40"]
           ]
         }
       },
       "setup": {
-        "heading": "Mise en place",
+        "heading": "Preparación",
         "body": [
-          "En ligne, la mise en place est <b>automatique</b>. Elle suit ces étapes :"
+          "En línea, la preparación es <b>automática</b>. Sigue estos pasos:"
         ],
         "steps": [
-          "Les 9 Méga-Pétards sont mis de côté.",
-          "On garde la série qui correspond au nombre de joueurs : les cartes ✦ à 2 ou 3 joueurs, les cartes sans symbole de 4 à 7 joueurs, toutes les cartes de 8 à 10 joueurs.",
-          "Chaque joueur reçoit un Coupe-Mèche. Ceux qui restent retournent dans le paquet.",
-          "Le paquet est mélangé et chaque joueur reçoit 7 cartes, qu'il garde secrètes. Chacun a donc 8 cartes en main, dont un Coupe-Mèche.",
-          "On glisse dans le paquet autant de Méga-Pétards que le nombre de joueurs moins un (5 joueurs : 4 Méga-Pétards). Ainsi, tous les joueurs sauf un finiront par sauter.",
-          "Le paquet est mélangé et forme la Réserve, face cachée. Le Tas de cendres se forme à côté.",
-          "Le premier joueur est tiré au hasard, puis chacun joue à son tour, toujours dans le même ordre."
+          "Se apartan las 9 Megabombas.",
+          "Se usa la serie que corresponde al número de jugadores: las cartas ✦ con 2 o 3 jugadores, las cartas sin símbolo de 4 a 7 jugadores, todas las cartas de 8 a 10 jugadores.",
+          "Cada jugador recibe un Cortamechas. Los que sobran vuelven al mazo.",
+          "Se baraja el mazo y cada jugador recibe 7 cartas, que mantiene en secreto. Así, cada uno tiene 8 cartas en la mano, entre ellas un Cortamechas.",
+          "Se meten en el mazo tantas Megabombas como jugadores menos uno (5 jugadores: 4 Megabombas). Así, todos los jugadores menos uno acabarán saltando por los aires.",
+          "Se baraja el mazo, que forma la Reserva, boca abajo. El Montón de Cenizas se forma al lado.",
+          "El primer jugador se sortea y luego cada uno juega en su turno, siempre en el mismo orden."
         ],
         "after": [
-          "Les mains sont distribuées <b>avant</b> d'ajouter les Méga-Pétards : personne ne commence la partie avec un Méga-Pétard en main.",
-          "Autour d'une vraie table, commence le joueur qui a le plus récemment allumé une bougie (en cas de doute, le plus jeune) ; en ligne, c'est le hasard qui décide."
+          "Las manos se reparten <b>antes</b> de añadir las Megabombas: nadie empieza la partida con una Megabomba en la mano.",
+          "Alrededor de una mesa de verdad, empieza el jugador que haya encendido una vela más recientemente (en caso de duda, el más joven); en línea, decide el azar."
         ]
       },
       "turn": {
-        "heading": "Un tour de jeu",
+        "heading": "Un turno de juego",
         "body": [
-          "Un tour se résume à : jouer des cartes ou ne rien jouer, puis piocher. Le tour s'arrête dès que tu as pioché."
+          "Un turno se resume así: jugar cartas o no jugar nada, y luego robar. El turno termina en cuanto robas."
         ],
         "steps": [
-          "<b>Agir (facultatif).</b> Pose une carte de ta main sur le Tas de cendres et applique son effet. Une fois l'effet résolu, tu peux en jouer une autre, puis une autre, sans limite. Tu peux aussi ne rien jouer.",
-          "<b>Piocher (obligatoire).</b> Tu termines ton tour en prenant la carte du dessus de la Réserve. Si ce n'est pas un Méga-Pétard, ton tour est fini et c'est au joueur suivant. Si c'est un Méga-Pétard, tout le monde le voit (voir la carte Méga-Pétard plus bas)."
+          "<b>Actuar (opcional).</b> Pon una carta de tu mano en el Montón de Cenizas y aplica su efecto. Una vez resuelto el efecto, puedes jugar otra, y luego otra, sin límite. También puedes no jugar nada.",
+          "<b>Robar (obligatorio).</b> Terminas tu turno cogiendo la carta de arriba de la Reserva. Si no es una Megabomba, tu turno ha terminado y le toca al siguiente jugador. Si es una Megabomba, todo el mundo la ve (mira la carta Megabomba más abajo)."
         ],
         "after": [
-          "Certaines cartes (Planque, Patate Chaude, Colis Piégé) terminent ton tour <b>sans</b> que tu pioches. Le Fond de Caisse te fait piocher la carte du dessous au lieu de celle du dessus."
+          "Algunas cartas (Escondite, Papa Caliente, Paquete Bomba) terminan tu turno <b>sin</b> que robes. El Fondo de la Caja te hace robar la carta de abajo en lugar de la de arriba."
         ]
       },
       "general": {
-        "heading": "Règles générales",
+        "heading": "Reglas generales",
         "items": [
-          "<b>Pas de limite de main</b> : tu peux avoir autant de cartes que tu veux, ou aucune. Avec une main vide, tu pioches à la fin de ton tour comme d'habitude.",
-          "<b>La Réserve ne s'épuise jamais</b> : il y a toujours assez de Méga-Pétards pour éliminer tout le monde sauf un avant la fin du paquet.",
-          "<b>Compter est permis</b> : le nombre de cartes de la Réserve est affiché en permanence, pour estimer le risque.",
-          "<b>Les cartes jouées restent jouées</b> : une carte posée sur le Tas de cendres ne revient jamais en main, même si son effet est annulé."
+          "<b>Sin límite de mano</b>: puedes tener todas las cartas que quieras, o ninguna. Con la mano vacía, robas al final de tu turno como siempre.",
+          "<b>La Reserva nunca se agota</b>: siempre hay suficientes Megabombas para eliminar a todos menos a uno antes de que se acabe el mazo.",
+          "<b>Contar está permitido</b>: el número de cartas de la Reserva se muestra siempre, para calcular el riesgo.",
+          "<b>Las cartas jugadas, jugadas están</b>: una carta puesta en el Montón de Cenizas nunca vuelve a la mano, aunque se anule su efecto."
         ]
       },
       "cards": {
-        "heading": "Les cartes une à une",
+        "heading": "Las cartas una a una",
         "body": [
-          "Il y a 13 sortes de cartes, dont les Camelotes en 5 modèles. Pour chacune : le nombre d'exemplaires (série ✦ / sans symbole), le moment où on la joue et son effet exact."
+          "Hay 13 tipos de cartas, entre ellas la Chatarra en 5 modelos. Para cada una: el número de ejemplares (serie ✦ / sin símbolo), cuándo se juega y su efecto exacto."
         ],
         "entries": {
           "mega-petard": {
-            "count": "9 cartes, sans symbole",
+            "count": "9 cartas, sin símbolo",
             "body": [
-              "<b>Quand</b> : jamais joué volontairement ; il est révélé quand on le pioche.",
-              "<b>Effet</b> : dès que tu le pioches, tout le monde le voit. Si tu as un Coupe-Mèche en main, il te sauve (voir ci-dessous). Sinon, tu es <b>éliminé</b> : toute ta main et le Méga-Pétard partent sur le Tas de cendres, et tu ne joues plus de la partie."
+              "<b>Cuándo</b>: nunca se juega a propósito; se revela al robarla.",
+              "<b>Efecto</b>: en cuanto la robas, todo el mundo la ve. Si tienes un Cortamechas en la mano, te salva (mira más abajo). Si no, quedas <b>eliminado</b>: toda tu mano y la Megabomba van al Montón de Cenizas, y ya no juegas más en la partida."
             ]
           },
           "coupe-meche": {
-            "count": "3 ✦ / 7 sans symbole",
+            "count": "3 ✦ / 7 sin símbolo",
             "body": [
-              "<b>Quand</b> : uniquement juste après avoir pioché un Méga-Pétard.",
-              "<b>Effet</b> : tu échappes à l'élimination. Le Coupe-Mèche part sur le Tas de cendres, puis tu replaces le Méga-Pétard <b>en secret</b> dans la Réserve, à l'endroit de ton choix : dessus, deuxième, au milieu, tout en bas… Tu ne peux ni regarder ni réorganiser les autres cartes. Ton tour se termine ensuite.",
-              "<b>En ligne</b> : le Coupe-Mèche se joue tout seul. Tu choisis la place du Méga-Pétard dans le temps de ton minuteur de tour (30 secondes s'il n'y en a pas) ; sinon, elle est tirée au hasard. Les autres voient seulement que tu as replacé un Méga-Pétard.",
-              "C'est la carte la plus précieuse du jeu : garde-la, et essaie d'en récupérer d'autres."
+              "<b>Cuándo</b>: solo justo después de robar una Megabomba.",
+              "<b>Efecto</b>: te libras de la eliminación. El Cortamechas va al Montón de Cenizas y después vuelves a colocar la Megabomba <b>en secreto</b> en la Reserva, donde quieras: arriba, segunda, en medio, abajo del todo… No puedes mirar ni reordenar las demás cartas. Después, tu turno termina.",
+              "<b>En línea</b>: el Cortamechas se juega solo. Eliges la posición de la Megabomba dentro del tiempo de tu temporizador de turno (30 segundos si no hay); si no, se sortea. Los demás solo ven que has vuelto a colocar una Megabomba.",
+              "Es la carta más valiosa del juego: guárdala e intenta conseguir más."
             ]
           },
           "patate-chaude": {
-            "count": "2 ✦ / 3 sans symbole",
+            "count": "2 ✦ / 3 sin símbolo",
             "body": [
-              "<b>Quand</b> : pendant ton tour.",
-              "<b>Effet</b> : ton tour se termine immédiatement <b>sans piocher</b>, et le joueur suivant doit jouer <b>2 tours d'affilée</b>. À chacun de ces tours, il joue normalement (des cartes ou rien, puis il pioche)."
+              "<b>Cuándo</b>: durante tu turno.",
+              "<b>Efecto</b>: tu turno termina inmediatamente <b>sin robar</b>, y el siguiente jugador tiene que jugar <b>2 turnos seguidos</b>. En cada uno de esos turnos juega con normalidad (cartas o nada, y luego roba)."
             ]
           },
           "colis-piege": {
-            "count": "2 ✦ / 3 sans symbole",
+            "count": "2 ✦ / 3 sin símbolo",
             "body": [
-              "<b>Quand</b> : pendant ton tour.",
-              "<b>Effet</b> : comme la Patate Chaude, mais tu choisis <b>n'importe quel autre joueur</b> : c'est lui qui joue 2 tours d'affilée. Le jeu reprend ensuite à partir de lui, dans le sens habituel. Les joueurs placés entre vous deux sautent leur tour.",
-              "<b>Cumul (Patate Chaude et Colis Piégé)</b> : si la cible joue elle-même une Patate Chaude ou un Colis Piégé pendant l'un de ses tours, son tour en cours s'arrête. La nouvelle cible doit jouer 2 tours, <b>plus</b> les tours que la précédente n'avait pas encore joués. Exemple : je dois jouer 2 tours et je renvoie le danger dès mon premier tour ; ma cible jouera 3 tours (2 nouveaux + 1 qu'il me restait). Si je l'avais renvoyé lors de mon second tour, elle n'en jouerait que 2. La charge peut ainsi grimper à 4 tours ou plus."
+              "<b>Cuándo</b>: durante tu turno.",
+              "<b>Efecto</b>: como la Papa Caliente, pero eliges a <b>cualquier otro jugador</b>: es él quien juega 2 turnos seguidos. Después, el juego sigue a partir de él, en el sentido habitual. Los jugadores sentados entre los dos se saltan su turno.",
+              "<b>Acumulación (Papa Caliente y Paquete Bomba)</b>: si el objetivo juega a su vez una Papa Caliente o un Paquete Bomba durante uno de sus turnos, su turno en curso termina. El nuevo objetivo tiene que jugar 2 turnos, <b>más</b> los turnos que el anterior todavía no había jugado. Ejemplo: tengo que jugar 2 turnos y paso el peligro en mi primer turno; mi objetivo jugará 3 turnos (2 nuevos + 1 que me quedaba). Si lo hubiera pasado en mi segundo turno, solo jugaría 2. Así, la carga puede subir a 4 turnos o más."
             ]
           },
           "planque": {
-            "count": "4 ✦ / 6 sans symbole",
+            "count": "4 ✦ / 6 sin símbolo",
             "body": [
-              "<b>Quand</b> : pendant ton tour.",
-              "<b>Effet</b> : ton tour se termine immédiatement <b>sans piocher</b>. Si tu dois jouer plusieurs tours (Patate Chaude, Colis Piégé), une Planque n'en annule <b>qu'un seul</b> : il faut deux Planques pour éviter les deux."
+              "<b>Cuándo</b>: durante tu turno.",
+              "<b>Efecto</b>: tu turno termina inmediatamente <b>sin robar</b>. Si tienes que jugar varios turnos (Papa Caliente, Paquete Bomba), un Escondite anula <b>solo uno</b>: hacen falta dos Escondites para librarte de los dos."
             ]
           },
           "longue-vue": {
-            "count": "3 ✦ / 3 sans symbole",
+            "count": "3 ✦ / 3 sin símbolo",
             "body": [
-              "<b>Quand</b> : pendant ton tour.",
-              "<b>Effet</b> : regarde en secret les 3 premières cartes de la Réserve, sans changer leur ordre ni les montrer. Ton tour continue."
+              "<b>Cuándo</b>: durante tu turno.",
+              "<b>Efecto</b>: mira en secreto las 3 primeras cartas de la Reserva, sin cambiar su orden ni enseñarlas. Tu turno continúa."
             ]
           },
           "main-habile": {
-            "count": "2 ✦ / 4 sans symbole",
+            "count": "2 ✦ / 4 sin símbolo",
             "body": [
-              "<b>Quand</b> : pendant ton tour.",
-              "<b>Effet</b> : regarde en secret les 3 premières cartes de la Réserve et remets-les face cachée sur la Réserve <b>dans l'ordre que tu veux</b>. Ton tour continue."
+              "<b>Cuándo</b>: durante tu turno.",
+              "<b>Efecto</b>: mira en secreto las 3 primeras cartas de la Reserva y vuelve a dejarlas boca abajo sobre la Reserva <b>en el orden que quieras</b>. Tu turno continúa."
             ]
           },
           "grand-chambard": {
-            "count": "2 ✦ / 4 sans symbole",
+            "count": "2 ✦ / 4 sin símbolo",
             "body": [
-              "<b>Quand</b> : pendant ton tour.",
-              "<b>Effet</b> : mélange toute la Réserve. C'est l'idéal quand tu sais (ou crains) qu'un Méga-Pétard est sur le dessus. Ton tour continue."
+              "<b>Cuándo</b>: durante tu turno.",
+              "<b>Efecto</b>: baraja toda la Reserva. Es ideal cuando sabes (o temes) que hay una Megabomba arriba. Tu turno continúa."
             ]
           },
           "fond-de-caisse": {
-            "count": "3 ✦ / 4 sans symbole",
+            "count": "3 ✦ / 4 sin símbolo",
             "body": [
-              "<b>Quand</b> : pendant ton tour.",
-              "<b>Effet</b> : termine ton tour en piochant la carte <b>du dessous</b> de la Réserve au lieu de celle du dessus. Si c'est un Méga-Pétard, les règles normales s'appliquent."
+              "<b>Cuándo</b>: durante tu turno.",
+              "<b>Efecto</b>: termina tu turno robando la carta <b>de abajo</b> de la Reserva en lugar de la de arriba. Si es una Megabomba, se aplican las reglas normales."
             ]
           },
           "tribut": {
-            "count": "2 ✦ / 4 sans symbole",
+            "count": "2 ✦ / 4 sin símbolo",
             "body": [
-              "<b>Quand</b> : pendant ton tour.",
-              "<b>Effet</b> : choisis un autre joueur. Il doit te donner 1 carte de sa main, <b>au choix de celui qui donne</b>. S'il n'a aucune carte, il ne se passe rien.",
-              "<b>En ligne</b> : le joueur visé a 15 secondes pour choisir la carte qu'il donne ; passé ce délai, une carte de sa main est tirée au hasard."
+              "<b>Cuándo</b>: durante tu turno.",
+              "<b>Efecto</b>: elige a otro jugador. Tiene que darte 1 carta de su mano, <b>elegida por quien la da</b>. Si no tiene ninguna carta, no pasa nada.",
+              "<b>En línea</b>: el jugador elegido tiene 15 segundos para escoger la carta que da; pasado ese tiempo, se sortea una carta de su mano."
             ]
           },
           "contrordre": {
-            "count": "4 ✦ / 5 sans symbole",
+            "count": "4 ✦ / 5 sin símbolo",
             "body": [
-              "<b>Quand</b> : à n'importe quel moment, <b>même hors de ton tour</b>, tant que l'effet visé n'est pas encore appliqué.",
-              "<b>Effet</b> : annule l'action d'une autre carte ou d'une combinaison, comme si elle n'avait jamais été jouée. Les cartes annulées restent sur le Tas de cendres.",
-              "Un Contrordre peut être annulé par un autre Contrordre, qui peut l'être à son tour, et ainsi de suite. On compte les Contrordres posés : nombre impair, l'action est annulée ; nombre pair, elle s'applique.",
-              "Il peut viser une combinaison (Paire, Brelan), mais <b>pas</b> un Méga-Pétard ni un Coupe-Mèche.",
-              "<b>En ligne</b> : après chaque carte à effet ou combinaison, une fenêtre de 3 secondes s'ouvre pour poser un Contrordre (voir « Ce qui change en ligne »)."
+              "<b>Cuándo</b>: en cualquier momento, <b>incluso fuera de tu turno</b>, mientras el efecto al que apunta no se haya aplicado todavía.",
+              "<b>Efecto</b>: anula la acción de otra carta o de una combinación, como si nunca se hubiera jugado. Las cartas anuladas se quedan en el Montón de Cenizas.",
+              "Una Anulación puede ser anulada por otra Anulación, que a su vez puede ser anulada, y así sucesivamente. Se cuentan las Anulaciones jugadas: si el número es impar, la acción se anula; si es par, se aplica.",
+              "Puede apuntar a una combinación (Pareja, Trío), pero <b>no</b> a una Megabomba ni a un Cortamechas.",
+              "<b>En línea</b>: después de cada carta con efecto o combinación, se abre un plazo de 3 segundos para jugar una Anulación (mira «Lo que cambia en línea»)."
             ]
           },
           "camelotes": {
-            "name": "Camelotes",
-            "count": "5 modèles, 3 ✦ / 4 sans symbole par modèle",
+            "name": "Chatarra",
+            "count": "5 modelos, 3 ✦ / 4 sin símbolo por modelo",
             "body": [
-              "<b>Effet</b> : aucun effet seules. Deux Camelotes identiques jouées ensemble forment une <b>Paire</b> (voir les combinaisons) qui te permet de prendre une carte au hasard dans la main d'un autre joueur."
+              "<b>Efecto</b>: ningún efecto por sí solas. Dos cartas de Chatarra iguales jugadas juntas forman una <b>Pareja</b> (mira las combinaciones), que te permite quitarle una carta al azar de la mano a otro jugador."
             ]
           },
           "fourre-tout": {
-            "count": "2 ✦ / 4 sans symbole",
+            "count": "2 ✦ / 4 sin símbolo",
             "body": [
-              "<b>Effet</b> : joker de Camelote. Il remplace n'importe quel modèle de Camelote dans une Paire ou un Brelan. Il ne peut <b>pas</b> remplacer une carte à effet (Grand Chambard, Patate Chaude, etc.) et n'a aucun effet seul.",
-              "Une combinaison doit contenir au moins une vraie Camelote : deux Fourre-Tout seuls ne forment pas une Paire, mais deux Fourre-Tout et une Camelote forment un Brelan valide."
+              "<b>Efecto</b>: comodín de Chatarra. Sustituye a cualquier modelo de Chatarra en una Pareja o un Trío. <b>No</b> puede sustituir a una carta con efecto (Cambio Radical, Papa Caliente, etc.) y no tiene ningún efecto por sí solo.",
+              "Una combinación tiene que contener al menos una carta de Chatarra de verdad: dos Comodines solos no forman una Pareja, pero dos Comodines y una carta de Chatarra forman un Trío válido."
             ]
           }
         }
       },
       "combos": {
-        "heading": "Les combinaisons",
+        "heading": "Las combinaciones",
         "body": [
-          "Les combinaisons permettent de voler des cartes. Conseil : lis cette partie après une première partie.",
-          "<b>Règle commune.</b> Une combinaison se forme avec des cartes <b>portant le même nom</b>. Cela vaut pour presque toutes les cartes du paquet, pas seulement les Camelotes : deux Grand Chambard, deux Planques, et même deux Contrordres. Quand tu joues une combinaison, <b>on ignore l'effet écrit sur les cartes</b> : seul l'effet de la combinaison s'applique."
+          "Las combinaciones permiten robar cartas a los demás. Consejo: lee esta parte después de una primera partida.",
+          "<b>Regla común.</b> Una combinación se forma con cartas <b>que tienen el mismo nombre</b>. Vale para casi todas las cartas del mazo, no solo para la Chatarra: dos Cambios Radicales, dos Escondites e incluso dos Anulaciones. Cuando juegas una combinación, <b>se ignora el efecto escrito en las cartas</b>: solo se aplica el efecto de la combinación."
         ],
         "table": {
-          "head": ["Combinaison", "Cartes à jouer", "Effet"],
+          "head": ["Combinación", "Cartas que jugar", "Efecto"],
           "rows": [
             [
-              "<b>Paire</b>",
-              "2 cartes identiques",
-              "Choisis un autre joueur et prends une carte au hasard dans sa main, sans la voir."
+              "<b>Pareja</b>",
+              "2 cartas iguales",
+              "Elige a otro jugador y quítale una carta al azar de la mano, sin verla."
             ],
             [
-              "<b>Brelan</b>",
-              "3 cartes identiques",
-              "Choisis un autre joueur et <b>nomme une carte</b> précise (par exemple : « Donne-moi un Coupe-Mèche »). S'il l'a, il doit te la donner. Sinon, tu n'obtiens rien."
+              "<b>Trío</b>",
+              "3 cartas iguales",
+              "Elige a otro jugador y <b>nombra una carta</b> concreta (por ejemplo: «Dame un Cortamechas»). Si la tiene, tiene que dártela. Si no, no consigues nada."
             ]
           ]
         },
         "after": [
-          "Le <b>Coupe-Mèche ne peut jamais entrer dans une Paire ou un Brelan</b>. Toutes les autres cartes peuvent former une combinaison, <b>y compris le Contrordre</b> : une Paire de Contrordres jouée à ton tour vole une carte.",
-          "Le Fourre-Tout ne complète que les combinaisons de Camelotes, à condition qu'elles contiennent au moins une vraie Camelote.",
-          "Un Contrordre peut annuler une combinaison. Les cartes de la combinaison restent alors sur le Tas de cendres.",
-          "En ligne, pour un Brelan, tu nommes la carte dans la liste des sortes de cartes (le Méga-Pétard n'y figure pas : personne n'en a en main)."
+          "El <b>Cortamechas nunca puede formar parte de una Pareja ni de un Trío</b>. Todas las demás cartas pueden formar una combinación, <b>incluida la Anulación</b>: una Pareja de Anulaciones jugada en tu turno roba una carta.",
+          "El Comodín solo completa combinaciones de Chatarra, siempre que contengan al menos una carta de Chatarra de verdad.",
+          "Una Anulación puede anular una combinación. Las cartas de la combinación se quedan entonces en el Montón de Cenizas.",
+          "En línea, para un Trío, nombras la carta en la lista de tipos de cartas (la Megabomba no está: nadie tiene una en la mano)."
         ]
       },
       "online": {
-        "heading": "Ce qui change en ligne",
+        "heading": "Lo que cambia en línea",
         "body": [
-          "Les règles ci-dessus font foi. Pour jouer à distance, le jeu en ligne ajoute ceci :"
+          "Las reglas anteriores son las que cuentan. Para jugar a distancia, el juego en línea añade lo siguiente:"
         ],
         "items": [
-          "<b>Mise en place automatique</b>, selon les tableaux ci-dessus ; le premier joueur est tiré au hasard.",
-          "<b>Fenêtre de Contrordre</b> : après chaque carte à effet ou combinaison jouée, une fenêtre de <b>3 secondes</b> s'ouvre pour tous les joueurs encore en jeu, avec un compte à rebours visible. Sa durée ne dépend jamais de qui détient un Contrordre. Elle se ferme plus tôt seulement si tous ceux qui peuvent réagir ont choisi « Laisser passer ». Un Contrordre posé rouvre une fenêtre de 3 secondes pour un contre-Contrordre, et ainsi de suite. L'effet s'applique (ou non, selon le nombre de Contrordres) quand la dernière fenêtre se ferme.",
-          "<b>Qui peut réagir</b> : tous les joueurs encore en jeu, sauf celui qui vient de poser la carte visée. On n'annule pas sa propre carte, mais on peut contrer, dans la fenêtre suivante, le Contrordre qui la vise.",
-          "<b>Tribut</b> : le joueur visé a <b>15 secondes</b> pour choisir la carte qu'il donne ; passé ce délai, une carte de sa main est tirée au hasard.",
-          "<b>Coupe-Mèche</b> : il se joue automatiquement quand tu pioches un Méga-Pétard. Tu choisis ensuite, <b>en secret</b>, la place du Méga-Pétard dans la Réserve (dessus, 2e, …, dessous), dans le temps de ton minuteur de tour ou en 30 secondes s'il n'y en a pas ; sinon, la place est tirée au hasard. Les autres voient seulement que tu as replacé un Méga-Pétard.",
-          "<b>Minuteur de tour</b> (aucun, 15, 30 ou 60 secondes, au choix de l'hôte) : quand il expire, un bot joue ce tour à ta place. Il est en pause pendant les fenêtres de Contrordre et le choix d'un Tribut. Une partie publique a toujours un minuteur.",
-          "<b>Colis Piégé</b> : il vise toujours un autre joueur, jamais toi-même.",
-          "<b>Informations publiques</b>, affichées en permanence : le nombre de cartes dans la Réserve, le nombre de cartes en main de chaque joueur, les tours qu'il reste à jouer au joueur actif, les joueurs éliminés et leur ordre d'élimination, la dernière carte du Tas de cendres. Les cartes vues avec la Longue-Vue ou la Main Habile, la carte reçue par Tribut ou par Paire et la place choisie pour un Méga-Pétard restent connues du seul joueur concerné.",
-          "<b>Quitter une partie en cours</b> : tu n'es pas éliminé. Ta place est gardée et un bot la joue ; tu peux la reprendre à tout moment avant la fin, depuis le même navigateur, avec le lien ou le code de la partie. Dans le salon d'attente, quitter libère ta place."
+          "<b>Preparación automática</b>, según las tablas anteriores; el primer jugador se sortea.",
+          "<b>Plazo de Anulación</b>: después de cada carta con efecto o combinación jugada, se abre un plazo de <b>3 segundos</b> para todos los jugadores que siguen en juego, con una cuenta atrás visible. Su duración nunca depende de quién tiene una Anulación. Solo se cierra antes si todos los que pueden reaccionar han elegido «Dejar pasar». Una Anulación jugada vuelve a abrir un plazo de 3 segundos para una contra-Anulación, y así sucesivamente. El efecto se aplica (o no, según el número de Anulaciones) cuando se cierra el último plazo.",
+          "<b>Quién puede reaccionar</b>: todos los jugadores que siguen en juego, salvo quien acaba de jugar la carta en cuestión. No se puede anular la propia carta, pero sí contrarrestar, en el plazo siguiente, la Anulación que apunta a ella.",
+          "<b>Tributo</b>: el jugador elegido tiene <b>15 segundos</b> para escoger la carta que da; pasado ese tiempo, se sortea una carta de su mano.",
+          "<b>Cortamechas</b>: se juega automáticamente cuando robas una Megabomba. Después eliges, <b>en secreto</b>, la posición de la Megabomba en la Reserva (arriba, 2.ª, …, abajo), dentro del tiempo de tu temporizador de turno o en 30 segundos si no hay; si no, la posición se sortea. Los demás solo ven que has vuelto a colocar una Megabomba.",
+          "<b>Temporizador de turno</b> (ninguno, 15, 30 o 60 segundos, a elección del anfitrión): cuando se agota, un bot juega ese turno por ti. Se detiene durante los plazos de Anulación y mientras se elige un Tributo. Una partida pública siempre tiene temporizador.",
+          "<b>Paquete Bomba</b>: siempre apunta a otro jugador, nunca a ti mismo.",
+          "<b>Información pública</b>, siempre a la vista: el número de cartas de la Reserva, el número de cartas en la mano de cada jugador, los turnos que le quedan por jugar al jugador activo, los jugadores eliminados y su orden de eliminación, la última carta del Montón de Cenizas. Las cartas vistas con el Binocular o la Mano Hábil, la carta recibida por Tributo o por Pareja y la posición elegida para una Megabomba solo las conoce el jugador implicado.",
+          "<b>Salir de una partida en curso</b>: no quedas eliminado. Tu plaza se guarda y la juega un bot; puedes recuperarla en cualquier momento antes del final, desde el mismo navegador, con el enlace o el código de la partida. En la sala de espera, salir libera tu plaza."
         ]
       },
       "end": {
-        "heading": "Fin de partie",
+        "heading": "Final de la partida",
         "body": [
-          "La partie s'arrête quand il ne reste qu'un joueur : il gagne. Comme le paquet contient un Méga-Pétard de moins que le nombre de joueurs, il y a toujours exactement un survivant. Il n'y a pas de manches : on joue jusqu'au dernier survivant.",
-          "Un joueur éliminé alors qu'il devait encore jouer des tours (Patate Chaude, Colis Piégé) ne joue plus : <b>ses tours restants sont perdus</b>, et le joueur suivant joue un tour normal.",
-          "L'écran de fin montre le vainqueur et l'ordre d'élimination ; « Rejouer » permet d'en relancer une."
+          "La partida termina cuando solo queda un jugador: él gana. Como el mazo tiene una Megabomba menos que el número de jugadores, siempre hay exactamente un superviviente. No hay rondas: se juega hasta el último superviviente.",
+          "Un jugador eliminado cuando todavía tenía turnos por jugar (Papa Caliente, Paquete Bomba) ya no juega: <b>sus turnos pendientes se pierden</b>, y el siguiente jugador juega un turno normal.",
+          "La pantalla final muestra al ganador y el orden de eliminación; «Volver a jugar» permite empezar otra."
         ]
       },
       "tips": {
-        "heading": "Conseils de jeu",
+        "heading": "Consejos de juego",
         "items": [
-          "<b>Économise tes cartes au début.</b> Quand la Réserve est épaisse, le risque de piocher un Méga-Pétard est faible : garde tes Planques et tes Patates Chaudes pour la fin.",
-          "<b>Compte la Réserve.</b> Avec 3 Méga-Pétards dans 12 cartes, tu as 1 chance sur 4 à chaque pioche. Avec 1 dans 40, environ 1 sur 40.",
-          "<b>Observe les Coupe-Mèche.</b> Quand quelqu'un replace un Méga-Pétard, demande-toi où il a pu le glisser : sur le dessus, peut-être, pour le joueur suivant.",
-          "<b>Garde un Contrordre.</b> C'est ta seule défense hors de ton tour."
+          "<b>Ahorra cartas al principio.</b> Cuando la Reserva es gruesa, el riesgo de robar una Megabomba es bajo: guarda tus Escondites y tus Papas Calientes para el final.",
+          "<b>Cuenta la Reserva.</b> Con 3 Megabombas en 12 cartas, tienes 1 posibilidad entre 4 en cada robo. Con 1 en 40, más o menos 1 entre 40.",
+          "<b>Fíjate en los Cortamechas.</b> Cuando alguien vuelve a colocar una Megabomba, pregúntate dónde ha podido meterla: arriba, quizá, para el siguiente jugador.",
+          "<b>Guarda una Anulación.</b> Es tu única defensa fuera de tu turno."
         ]
       },
       "example": {
-        "heading": "Exemple de tour commenté",
+        "heading": "Ejemplo de turno comentado",
         "body": [
-          "C'est au tour de Camille. Le joueur précédent a hésité longtemps avant de piocher, et elle soupçonne qu'un Méga-Pétard a été replacé sur le dessus."
+          "Es el turno de Camille. El jugador anterior ha dudado mucho antes de robar, y ella sospecha que ha vuelto a colocar una Megabomba arriba."
         ],
         "steps": [
-          "Camille joue une <b>Longue-Vue</b> et regarde les 3 premières cartes : la première est bien un Méga-Pétard.",
-          "Elle joue une <b>Patate Chaude</b> pour ne pas piocher et refiler 2 tours à Hugo, son voisin.",
-          "Hugo réplique aussitôt avec un <b>Contrordre</b> : la Patate Chaude est annulée. C'est toujours le tour de Camille, et elle devra piocher.",
-          "Camille joue un <b>Grand Chambard</b> et mélange la Réserve. Le Méga-Pétard est maintenant à un endroit inconnu.",
-          "Elle pioche la carte du dessus : c'est une Bobine de Fil. Elle respire, et son tour est fini."
+          "Camille juega un <b>Binocular</b> y mira las 3 primeras cartas: la primera es, efectivamente, una Megabomba.",
+          "Juega una <b>Papa Caliente</b> para no robar y pasarle 2 turnos a Hugo, su vecino.",
+          "Hugo responde enseguida con una <b>Anulación</b>: la Papa Caliente queda anulada. Sigue siendo el turno de Camille, y tendrá que robar.",
+          "Camille juega un <b>Cambio Radical</b> y baraja la Reserva. Ahora la Megabomba está en un lugar desconocido.",
+          "Roba la carta de arriba: es una Bobina de Hilo. Respira aliviada, y su turno termina."
         ]
       },
       "special": {
-        "heading": "Cas particuliers",
+        "heading": "Casos particulares",
         "table": {
-          "head": ["Situation", "Règle"],
+          "head": ["Situación", "Regla"],
           "rows": [
             [
-              "Je dois jouer 2 tours et je pioche un Méga-Pétard au premier",
-              "Si je l'éteins avec un Coupe-Mèche, seul ce tour se termine. Je joue encore mon second tour."
+              "Tengo que jugar 2 turnos y robo una Megabomba en el primero",
+              "Si la apago con un Cortamechas, solo termina ese turno. Todavía juego el segundo."
             ],
             [
-              "Je dois jouer 2 tours et je joue une Planque",
-              "La Planque n'annule qu'un tour. Je joue encore le second."
+              "Tengo que jugar 2 turnos y juego un Escondite",
+              "El Escondite solo anula un turno. Todavía juego el segundo."
             ],
             [
-              "Je joue un Contrordre sur un Méga-Pétard ou un Coupe-Mèche",
-              "Interdit : ces deux cartes ne peuvent pas être annulées."
+              "Juego una Anulación contra una Megabomba o un Cortamechas",
+              "Prohibido: estas dos cartas no se pueden anular."
             ],
             [
-              "Tribut ou Paire contre un joueur sans carte",
-              "Rien ne se passe. La carte jouée est perdue."
+              "Tributo o Pareja contra un jugador sin cartas",
+              "No pasa nada. La carta jugada se pierde."
             ],
             [
-              "Brelan : le joueur visé n'a pas la carte nommée",
-              "Il le dit, et tu n'obtiens rien."
+              "Trío: el jugador elegido no tiene la carta nombrada",
+              "Lo dice, y no consigues nada."
             ],
             [
-              "Joueur éliminé",
-              "Toute sa main va sur le Tas de cendres. Il ne peut plus jouer aucune carte, pas même un Contrordre sur l'action en cours, et on ne peut plus le cibler."
+              "Jugador eliminado",
+              "Toda su mano va al Montón de Cenizas. Ya no puede jugar ninguna carta, ni siquiera una Anulación contra la acción en curso, y ya no se le puede elegir como objetivo."
             ],
             [
-              "Joueur éliminé alors qu'il devait encore jouer des tours",
-              "Ses tours restants sont perdus. Le joueur suivant joue un tour normal."
+              "Jugador eliminado cuando todavía tenía turnos por jugar",
+              "Sus turnos pendientes se pierden. El siguiente jugador juega un turno normal."
             ],
             [
-              "Combien de cartes un joueur a-t-il en main ?",
-              "C'est une information publique : elle est affichée à côté de chaque joueur."
+              "¿Cuántas cartas tiene un jugador en la mano?",
+              "Es información pública: se muestra junto a cada jugador."
             ],
             [
-              "Deux Fourre-Tout sans Camelote",
-              "Ce n'est pas une Paire valide. En revanche, deux Fourre-Tout et une Camelote forment un Brelan valide."
+              "Dos Comodines sin Chatarra",
+              "No es una Pareja válida. En cambio, dos Comodines y una carta de Chatarra forman un Trío válido."
             ],
             [
-              "Un Coupe-Mèche dans une combinaison",
-              "Impossible : le Coupe-Mèche ne sert qu'à éteindre un Méga-Pétard."
+              "Un Cortamechas en una combinación",
+              "Imposible: el Cortamechas solo sirve para apagar una Megabomba."
             ],
             [
-              "Je quitte une partie en cours",
-              "Je ne suis pas éliminé : un bot joue à ma place, et je peux revenir avant la fin avec le lien ou le code de la partie."
+              "Salgo de una partida en curso",
+              "No quedo eliminado: un bot juega por mí, y puedo volver antes del final con el enlace o el código de la partida."
             ]
           ]
         }
@@ -885,452 +882,452 @@
     }
   },
   "faq": {
-    "title": "Questions fréquentes sur Boom",
-    "intro": "Tout ce qu'il faut savoir pour jouer à Boom : lancer une partie, les règles, quelques conseils de stratégie, et ce que le site garde de toi.",
+    "title": "Preguntas frecuentes sobre Boom",
+    "intro": "Todo lo que necesitas saber para jugar a Boom: empezar una partida, las reglas, algunos consejos de estrategia y lo que el sitio guarda de ti.",
     "categories": {
       "play": {
-        "heading": "Jouer",
+        "heading": "Jugar",
         "items": [
           {
-            "q": "Comment commencer une partie de Boom ?",
-            "a": "Ouvre Boom, choisis un pseudo et un avatar, puis clique sur « Jouer seul » pour affronter des bots, sur « Créer une partie privée » pour inviter tes amis, ou sur « Parties publiques » pour rejoindre des joueurs qui attendent."
+            "q": "¿Cómo empiezo una partida de Boom?",
+            "a": "Abre Boom, elige un apodo y un avatar, y haz clic en «Jugar solo» para enfrentarte a bots, en «Crear una partida privada» para invitar a tus amigos, o en «Partidas públicas» para unirte a jugadores que están esperando."
           },
           {
-            "q": "Combien de joueurs peuvent jouer ensemble ?",
-            "a": "De 2 à 10. Une partie en ligne compte 6 places par défaut, que l'hôte peut régler de 2 à 10 ; il peut aussi compléter la table avec des bots. Une partie dure de 10 à 20 minutes environ."
+            "q": "¿Cuántos jugadores pueden jugar juntos?",
+            "a": "De 2 a 10. Una partida en línea tiene 6 plazas por defecto, que el anfitrión puede ajustar de 2 a 10; también puede completar la mesa con bots. Una partida dura de 10 a 20 minutos, más o menos."
           },
           {
-            "q": "Peut-on jouer seul ?",
-            "a": "Oui. En partie solo, tu joues contre 1 à 9 bots, sans attendre personne. Tu choisis leur nombre et le minuteur de tour avant de commencer, ou pas de minuteur du tout pour prendre ton temps."
+            "q": "¿Se puede jugar solo?",
+            "a": "Sí. En una partida en solitario, juegas contra 1 a 9 bots, sin esperar a nadie. Antes de empezar eliges cuántos son y el temporizador de turno, o ningún temporizador para ir con calma."
           },
           {
-            "q": "Comment jouer avec des amis à distance ?",
-            "a": "Clique sur « Créer une partie privée » : un code de 6 caractères s'affiche, avec un bouton pour copier le lien. Envoie-le à tes amis ; ils rejoignent la partie depuis leur navigateur, où qu'ils soient. L'hôte lance la partie quand tout le monde est là."
+            "q": "¿Cómo juego con amigos a distancia?",
+            "a": "Haz clic en «Crear una partida privada»: aparece un código de 6 caracteres, con un botón para copiar el enlace. Envíaselo a tus amigos; se unen a la partida desde su navegador, estén donde estén. El anfitrión empieza la partida cuando están todos."
           },
           {
-            "q": "Comment rejoindre une partie publique ?",
-            "a": "Ouvre « Parties publiques » : la liste montre les parties qui attendent des joueurs, avec leurs places et leur minuteur. Clique sur « Rejoindre ». Tu peux aussi créer ta propre partie publique : elle a toujours un minuteur de tour."
+            "q": "¿Cómo me uno a una partida pública?",
+            "a": "Abre «Partidas públicas»: la lista muestra las partidas que esperan jugadores, con sus plazas y su temporizador. Haz clic en «Unirse». También puedes crear tu propia partida pública: siempre tiene temporizador de turno."
           },
           {
-            "q": "Que se passe-t-il si je quitte une partie en cours ?",
-            "a": "Tu n'es pas éliminé. Ta place est gardée et un bot la joue en attendant. Tu peux la reprendre à tout moment avant la fin, depuis le même navigateur, avec le lien ou le code de la partie ; l'accueil te propose aussi d'y retourner. Dans le salon d'attente, avant le début de la partie, quitter libère ta place."
+            "q": "¿Qué pasa si salgo de una partida en curso?",
+            "a": "No quedas eliminado. Tu plaza se guarda y mientras tanto la juega un bot. Puedes recuperarla en cualquier momento antes del final, desde el mismo navegador, con el enlace o el código de la partida; la página de inicio también te propone volver. En la sala de espera, antes de que empiece la partida, salir libera tu plaza."
           },
           {
-            "q": "Et si je perds la connexion ?",
-            "a": "Ta place est gardée. Si tu reviens dans la minute, tu reprends là où tu en étais ; sinon, un bot joue à ta place jusqu'à ton retour."
+            "q": "¿Y si pierdo la conexión?",
+            "a": "Tu plaza se guarda. Si vuelves en menos de un minuto, sigues donde lo habías dejado; si no, un bot juega por ti hasta que vuelvas."
           },
           {
-            "q": "Peut-on reprendre une partie solo plus tard ?",
-            "a": "Oui. La partie solo en cours est gardée dans ton navigateur : l'accueil te propose de la reprendre là où tu l'avais laissée."
+            "q": "¿Puedo retomar una partida en solitario más tarde?",
+            "a": "Sí. La partida en solitario en curso se guarda en tu navegador: la página de inicio te propone retomarla donde la dejaste."
           }
         ]
       },
       "rules": {
-        "heading": "Règles",
+        "heading": "Reglas",
         "items": [
           {
-            "q": "Comment gagne-t-on ?",
-            "a": "En étant le dernier joueur encore en jeu. Il y a toujours un Méga-Pétard de moins que de joueurs : tout le monde finit par sauter, sauf un."
+            "q": "¿Cómo se gana?",
+            "a": "Siendo el último jugador que sigue en juego. Siempre hay una Megabomba menos que jugadores: todos acaban saltando por los aires, menos uno."
           },
           {
-            "q": "Que se passe-t-il quand je pioche un Méga-Pétard ?",
-            "a": "Si tu as un Coupe-Mèche, il se joue tout seul et te sauve : tu choisis alors en secret où replacer le Méga-Pétard dans la Réserve. Sinon, tu es éliminé et toute ta main part sur le Tas de cendres. Chaque joueur commence la partie avec un Coupe-Mèche."
+            "q": "¿Qué pasa cuando robo una Megabomba?",
+            "a": "Si tienes un Cortamechas, se juega solo y te salva: entonces eliges en secreto dónde volver a colocar la Megabomba en la Reserva. Si no, quedas eliminado y toda tu mano va al Montón de Cenizas. Cada jugador empieza la partida con un Cortamechas."
           },
           {
-            "q": "Comment marche le Contrordre en ligne ?",
-            "a": "Après chaque carte à effet ou combinaison, une fenêtre de 3 secondes s'ouvre pour tous les joueurs encore en jeu, sauf celui qui vient de jouer. Clique sur « Contrordre » pour annuler l'action, ou sur « Laisser passer ». Un Contrordre rouvre une fenêtre de 3 secondes pour un contre-Contrordre : avec un nombre impair de Contrordres, l'action est annulée ; avec un nombre pair, elle s'applique. On ne peut contrer ni un Méga-Pétard ni un Coupe-Mèche."
+            "q": "¿Cómo funciona la Anulación en línea?",
+            "a": "Después de cada carta con efecto o combinación, se abre un plazo de 3 segundos para todos los jugadores que siguen en juego, salvo quien acaba de jugar. Haz clic en «Anulación» para anular la acción, o en «Dejar pasar». Una Anulación vuelve a abrir un plazo de 3 segundos para una contra-Anulación: con un número impar de Anulaciones, la acción se anula; con un número par, se aplica. No se puede anular una Megabomba ni un Cortamechas."
           },
           {
-            "q": "Quelles cartes peuvent former une Paire ou un Brelan ?",
-            "a": "Deux ou trois cartes du même nom, quelles qu'elles soient, sauf le Coupe-Mèche : deux Camelotes identiques, mais aussi deux Planques ou deux Contrordres. L'effet écrit sur les cartes est alors ignoré : une Paire vole une carte au hasard, un Brelan demande une carte précise. Le Fourre-Tout complète seulement une combinaison de Camelotes qui contient au moins une vraie Camelote."
+            "q": "¿Qué cartas pueden formar una Pareja o un Trío?",
+            "a": "Dos o tres cartas con el mismo nombre, sean cuales sean, salvo el Cortamechas: dos cartas de Chatarra iguales, pero también dos Escondites o dos Anulaciones. En ese caso se ignora el efecto escrito en las cartas: una Pareja roba una carta al azar, un Trío pide una carta concreta. El Comodín solo completa una combinación de Chatarra que contenga al menos una carta de Chatarra de verdad."
           },
           {
-            "q": "Que se passe-t-il quand je dois jouer plusieurs tours ?",
-            "a": "Après une Patate Chaude ou un Colis Piégé, tu joues 2 tours d'affilée ; le nombre de tours qu'il te reste est affiché. Une Planque n'en évite qu'un. Si tu renvoies une Patate Chaude ou un Colis Piégé, ta cible joue 2 tours, plus ceux qu'il te restait à jouer après celui-ci. Si tu es éliminé avant de les avoir joués, ils sont perdus."
+            "q": "¿Qué pasa cuando tengo que jugar varios turnos?",
+            "a": "Después de una Papa Caliente o un Paquete Bomba, juegas 2 turnos seguidos; se muestra el número de turnos que te quedan. Un Escondite solo te libra de uno. Si devuelves una Papa Caliente o un Paquete Bomba, tu objetivo juega 2 turnos, más los que te quedaban por jugar después de este. Si quedas eliminado antes de jugarlos, se pierden."
           },
           {
-            "q": "Combien de temps ai-je pour donner une carte au Tribut ?",
-            "a": "15 secondes. C'est toi qui choisis la carte que tu donnes ; passé ce délai, une carte de ta main est tirée au hasard."
+            "q": "¿Cuánto tiempo tengo para dar una carta en un Tributo?",
+            "a": "15 segundos. Tú eliges la carta que das; pasado ese tiempo, se sortea una carta de tu mano."
           }
         ]
       },
       "strategy": {
-        "heading": "Stratégie",
+        "heading": "Estrategia",
         "items": [
           {
-            "q": "Quand jouer ses Planques et ses Patates Chaudes ?",
-            "a": "Plutôt tard. Au début, la Réserve est épaisse et le risque de piocher un Méga-Pétard est faible. Garde tes cartes d'esquive pour quand la Réserve s'amincit : le risque affiché en haut de l'écran t'aide à décider."
+            "q": "¿Cuándo jugar los Escondites y las Papas Calientes?",
+            "a": "Mejor tarde. Al principio, la Reserva es gruesa y el riesgo de robar una Megabomba es bajo. Guarda tus cartas para esquivar para cuando la Reserva adelgace: el riesgo que se muestra arriba de la pantalla te ayuda a decidir."
           },
           {
-            "q": "Comment savoir si un Méga-Pétard arrive ?",
-            "a": "Compte : le nombre de cartes de la Réserve et de Méga-Pétards restants est toujours affiché. La Longue-Vue et la Main Habile montrent le dessus de la Réserve. Un joueur qui vient de replacer un Méga-Pétard l'a peut-être mis sur le dessus pour son voisin : un Grand Chambard remet alors tout au hasard."
+            "q": "¿Cómo saber si viene una Megabomba?",
+            "a": "Cuenta: el número de cartas de la Reserva y de Megabombas que quedan se muestra siempre. El Binocular y la Mano Hábil enseñan las cartas de arriba de la Reserva. Un jugador que acaba de volver a colocar una Megabomba quizá la haya puesto arriba para su vecino: un Cambio Radical lo vuelve a dejar todo al azar."
           },
           {
-            "q": "Faut-il garder un Contrordre ?",
-            "a": "Oui, si tu peux : c'est ta seule défense hors de ton tour, contre une Patate Chaude, un Colis Piégé ou un vol qui te vise."
+            "q": "¿Conviene guardar una Anulación?",
+            "a": "Sí, si puedes: es tu única defensa fuera de tu turno, contra una Papa Caliente, un Paquete Bomba o un robo que vaya a por ti."
           }
         ]
       },
       "app": {
-        "heading": "Application et données",
+        "heading": "Aplicación y datos",
         "items": [
           {
-            "q": "Mes parties sont-elles enregistrées ?",
-            "a": "Non. Il n'y a ni compte ni base de données : une partie en ligne n'existe que dans la mémoire du serveur et disparaît quand elle se ferme (au plus 5 minutes après le départ du dernier joueur). Aucun historique n'est gardé. Seule ta partie solo en cours est gardée, dans ton navigateur, pour que tu puisses la reprendre."
+            "q": "¿Se guardan mis partidas?",
+            "a": "No. No hay cuenta ni base de datos: una partida en línea solo existe en la memoria del servidor y desaparece cuando se cierra (como mucho 5 minutos después de que se vaya el último jugador). No se guarda ningún historial. Solo se guarda tu partida en solitario en curso, en tu navegador, para que puedas retomarla."
           },
           {
-            "q": "Faut-il créer un compte ou installer quelque chose ?",
-            "a": "Non, rien d'obligatoire. Boom se joue dans le navigateur, sur ordinateur comme sur téléphone, en français, anglais, espagnol et italien. Si tu veux, tu peux l'installer comme une application : sur Android ou ordinateur, utilise le bouton « Installer l'application » de l'accueil (ou le menu de ton navigateur) ; sur iPhone et iPad, touche Partager puis « Sur l'écran d'accueil ». Ton pseudo et ton avatar restent dans ton navigateur."
+            "q": "¿Hay que crear una cuenta o instalar algo?",
+            "a": "No, nada obligatorio. Boom se juega en el navegador, tanto en el ordenador como en el móvil, en francés, inglés, español e italiano. Si quieres, puedes instalarlo como una aplicación: en Android o en el ordenador, usa el botón «Instalar la aplicación» de la página de inicio (o el menú de tu navegador); en iPhone y iPad, toca Compartir y luego «Añadir a pantalla de inicio». Tu apodo y tu avatar se quedan en tu navegador."
           },
           {
-            "q": "Comment signaler un problème ou un pseudo ?",
-            "a": "Écris à l'adresse de contact indiquée dans les mentions légales, en donnant le code de la partie si besoin."
+            "q": "¿Cómo denuncio un problema o un apodo?",
+            "a": "Escribe a la dirección de contacto que aparece en el aviso legal, indicando el código de la partida si hace falta."
           }
         ]
       }
     }
   },
   "about": {
-    "title": "À propos de {site}",
+    "title": "Acerca de {site}",
     "sections": {
       "game": {
-        "heading": "Le jeu",
+        "heading": "El juego",
         "body": [
-          "{site} est un jeu de cartes d'élimination pour 2 à 10 joueurs. Des apprentis artificiers piochent à tour de rôle dans une Réserve où se cachent des Méga-Pétards : à chacun d'éviter l'explosion, ou de la refiler aux autres. Le dernier encore en jeu gagne."
+          "{site} es un juego de cartas de eliminación para 2 a 10 jugadores. Unos aprendices de pirotécnico roban por turnos de una Reserva donde se esconden Megabombas: cada uno tiene que evitar la explosión, o pasársela a los demás. Gana el último que sigue en juego."
         ],
         "items": [
-          "Gratuit, sans publicité et sans compte.",
-          "<solo>Seul contre des bots</solo>, ou en ligne avec tes amis dans une partie privée (avec un code) ou <lobby>publique</lobby>.",
-          "Dans le navigateur, sur ordinateur comme sur téléphone, en français, anglais, espagnol et italien."
+          "Gratis, sin publicidad y sin cuenta.",
+          "<solo>Solo contra bots</solo>, o en línea con tus amigos en una partida privada (con un código) o <lobby>pública</lobby>.",
+          "En el navegador, tanto en el ordenador como en el móvil, en francés, inglés, español e italiano."
         ],
         "after": [
-          "Nouveau ? Commence par les <rules>règles du jeu</rules> ou les <faq>questions fréquentes</faq>."
+          "¿Eres nuevo? Empieza por las <rules>reglas del juego</rules> o las <faq>preguntas frecuentes</faq>."
         ]
       },
       "team": {
-        "heading": "Qui est derrière",
+        "heading": "Quién está detrás",
         "body": [
-          "{site} a été créé par <b>{editor}</b> : il en a écrit les règles, puis a conçu et développé le site.",
-          "Pour le retrouver : <website></website>, <github></github> et <linkedin></linkedin>.",
-          "Une idée, un bug, un retour ? Écris à <contactFeedback></contactFeedback>."
+          "{site} lo ha creado <b>{editor}</b>: escribió sus reglas y después diseñó y desarrolló el sitio.",
+          "Para encontrarlo: <website></website>, <github></github> y <linkedin></linkedin>.",
+          "¿Una idea, un fallo, un comentario? Escribe a <contactFeedback></contactFeedback>."
         ]
       },
       "credits": {
-        "heading": "Crédits",
+        "heading": "Créditos",
         "body": [
-          "Merci aux auteurs des ressources libres utilisées par le site :"
+          "Gracias a los autores de los recursos libres que usa el sitio:"
         ],
         "items": [
-          "<b>Avatars</b> : <dicebear>DiceBear</dicebear> — style Notionists. <avatarsLicence></avatarsLicence>.",
-          "<b>Icônes</b> : <papicons>Papicons</papicons> par l'association Papillon, sous licence MIT.",
-          "<b>Polices</b> : <imFell>IM Fell English</imFell> et IM Fell English SC, par Igino Marini, sous licence <ofl>SIL Open Font License</ofl>."
+          "<b>Avatares</b>: <dicebear>DiceBear</dicebear> — estilo Notionists. <avatarsLicence></avatarsLicence>.",
+          "<b>Iconos</b>: <papicons>Papicons</papicons> de la asociación Papillon, con licencia MIT.",
+          "<b>Fuentes</b>: <imFell>IM Fell English</imFell> e IM Fell English SC, de Igino Marini, con licencia <ofl>SIL Open Font License</ofl>."
         ]
       }
     },
     "credits": {
-      "avatarsLicence": "Visages de Zoish, licence CC0 1.0 (domaine public)"
+      "avatarsLicence": "Caras de Zoish, licencia CC0 1.0 (dominio público)"
     }
   },
   "legal": {
-    "title": "Mentions légales",
+    "title": "Aviso legal",
     "sections": {
       "editor": {
-        "heading": "Éditeur du site",
+        "heading": "Editor del sitio",
         "body": [
-          "Le site <b>{site}</b> ({url}) est édité par <b>{editor}</b>, personne physique agissant à titre non professionnel (article 6, III-2 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique).",
-          "Contact : <contact></contact>"
+          "El sitio <b>{site}</b> ({url}) lo edita <b>{editor}</b>, persona física que actúa a título no profesional (artículo 6, III-2 de la ley francesa n.º 2004-575 de 21 de junio de 2004 para la confianza en la economía digital).",
+          "Contacto: <contact></contact>"
         ]
       },
       "director": {
-        "heading": "Directeur de la publication",
+        "heading": "Director de la publicación",
         "body": ["{editor}"]
       },
       "hosting": {
-        "heading": "Hébergement",
+        "heading": "Alojamiento",
         "body": [
-          "<b>{host}</b>, {location} — <hostLink>scaleway.com</hostLink>. Le serveur est situé en {region}."
+          "<b>{host}</b>, {location} — <hostLink>scaleway.com</hostLink>. El servidor está situado en {region}."
         ]
       },
       "ip": {
-        "heading": "Propriété intellectuelle",
+        "heading": "Propiedad intelectual",
         "body": [
-          "Les règles du jeu, le code, les textes, les dessins des cartes et la conception du site sont la propriété de {editor}. Toute reproduction sans autorisation écrite est interdite.",
-          "Les avatars, les icônes et les polices restent la propriété de leurs auteurs et sont utilisés selon leurs licences : voir les <credits>crédits</credits>."
+          "Las reglas del juego, el código, los textos, los dibujos de las cartas y el diseño del sitio son propiedad de {editor}. Queda prohibida cualquier reproducción sin autorización por escrito.",
+          "Los avatares, los iconos y las fuentes siguen siendo propiedad de sus autores y se usan según sus licencias: mira los <credits>créditos</credits>."
         ]
       },
       "content": {
-        "heading": "Contenus publiés par les joueurs",
+        "heading": "Contenidos publicados por los jugadores",
         "body": [
-          "Les pseudos sont choisis par les joueurs eux-mêmes, sans contrôle préalable. L'éditeur n'en est pas l'auteur. Il retire promptement tout contenu manifestement illicite qui lui est signalé.",
-          "Pour signaler un pseudo : <contactReport></contactReport>, en indiquant le code de la partie."
+          "Los apodos los eligen los propios jugadores, sin control previo. El editor no es su autor. Retira con prontitud cualquier contenido manifiestamente ilícito que se le notifique.",
+          "Para denunciar un apodo: <contactReport></contactReport>, indicando el código de la partida."
         ]
       },
       "data": {
-        "heading": "Données personnelles",
+        "heading": "Datos personales",
         "body": [
-          "Le site n'utilise ni compte, ni cookie de suivi, ni outil de statistiques, ni publicité. Seul un cookie technique retient ta langue. Le détail des données traitées et de tes droits est dans la <privacy>politique de confidentialité</privacy>."
+          "El sitio no usa cuentas, ni cookies de seguimiento, ni herramientas de estadísticas, ni publicidad. Solo una cookie técnica recuerda tu idioma. El detalle de los datos tratados y de tus derechos está en la <privacy>política de privacidad</privacy>."
         ]
       }
     }
   },
   "privacy": {
-    "title": "Politique de confidentialité",
+    "title": "Política de privacidad",
     "sections": {
       "summary": {
-        "heading": "Ce qu'il faut retenir",
+        "heading": "Lo esencial",
         "items": [
-          "Pas de compte, pas d'e-mail, pas de base de données, pas de cookie de suivi, pas de statistiques, pas de publicité.",
-          "Ton pseudo et ton avatar sont gardés <b>dans ton navigateur</b>. Le serveur ne les garde qu'en mémoire, le temps de ta visite et de tes parties en ligne, sans les écrire nulle part.",
-          "Rien n'est vendu ni partagé à des fins commerciales."
+          "Sin cuenta, sin correo electrónico, sin base de datos, sin cookies de seguimiento, sin estadísticas, sin publicidad.",
+          "Tu apodo y tu avatar se guardan <b>en tu navegador</b>. El servidor solo los mantiene en memoria, durante tu visita y tus partidas en línea, sin escribirlos en ninguna parte.",
+          "No se vende ni se comparte nada con fines comerciales."
         ]
       },
       "controller": {
-        "heading": "Responsable du traitement",
+        "heading": "Responsable del tratamiento",
         "body": [
-          "{editor}, éditeur du site (voir les <legal>mentions légales</legal>). Contact : <contactPrivacy></contactPrivacy>"
+          "{editor}, editor del sitio (mira el <legal>aviso legal</legal>). Contacto: <contactPrivacy></contactPrivacy>"
         ]
       },
       "data": {
-        "heading": "Quelles données, pourquoi, combien de temps",
+        "heading": "Qué datos, para qué y durante cuánto tiempo",
         "table": {
-          "head": ["Données", "Pourquoi", "Où et combien de temps"],
+          "head": ["Datos", "Para qué", "Dónde y durante cuánto tiempo"],
           "rows": [
             [
-              "Ton pseudo et ton avatar",
-              "Te retrouver d'une visite à l'autre",
-              "Dans ton navigateur (stockage local, <code>boom:profile</code>), jusqu'à ce que tu l'effaces"
+              "Tu apodo y tu avatar",
+              "Reconocerte de una visita a otra",
+              "En tu navegador (almacenamiento local, <code>boom:profile</code>), hasta que lo borres"
             ],
             [
-              "Le thème que tu choisis",
-              "Afficher le site en clair ou en sombre, comme tu l'as choisi",
-              "Dans ton navigateur (stockage local, <code>boom:theme</code>), jusqu'à ce que tu l'effaces"
+              "El tema que eliges",
+              "Mostrar el sitio en claro o en oscuro, como lo hayas elegido",
+              "En tu navegador (almacenamiento local, <code>boom:theme</code>), hasta que lo borres"
             ],
             [
-              "La langue que tu choisis",
-              "Afficher le site dans ta langue",
-              "Dans ton navigateur : un cookie technique (<code>NEXT_LOCALE</code>) d'un an au plus"
+              "El idioma que eliges",
+              "Mostrar el sitio en tu idioma",
+              "En tu navegador: una cookie técnica (<code>NEXT_LOCALE</code>) de un año como máximo"
             ],
             [
-              "Ta partie solo en cours",
-              "La reprendre plus tard",
-              "Dans ton navigateur (stockage local, <code>boom:solo</code>), jusqu'à la fin de la partie ou ton élimination"
+              "Tu partida en solitario en curso",
+              "Retomarla más tarde",
+              "En tu navegador (almacenamiento local, <code>boom:solo</code>), hasta el final de la partida o tu eliminación"
             ],
             [
-              "Un jeton de session",
-              "Te rendre ta place si ta connexion coupe ou si tu reviens dans une partie en cours",
-              "Dans ton navigateur (stockage local, <code>boom:token</code>), jusqu'à ce que tu l'effaces"
+              "Un token de sesión",
+              "Devolverte tu plaza si se corta la conexión o si vuelves a una partida en curso",
+              "En tu navegador (almacenamiento local, <code>boom:token</code>), hasta que lo borres"
             ],
             [
-              "Ton choix de ne plus voir la proposition d'installer l'application",
-              "Ne pas te la proposer à nouveau",
-              "Dans ton navigateur (stockage local, <code>boom:installDismissed</code>), jusqu'à ce que tu l'effaces"
+              "Tu decisión de no volver a ver la propuesta de instalar la aplicación",
+              "No volver a proponértela",
+              "En tu navegador (almacenamiento local, <code>boom:installDismissed</code>), hasta que lo borres"
             ],
             [
-              "Les pages que tu as visitées, les fichiers du jeu, les icônes et les avatars (cache du service worker, pour que le jeu démarre plus vite et que la partie solo s'ouvre sans connexion)",
-              "Faire démarrer le jeu plus vite, et ouvrir une page déjà visitée sans connexion",
-              "Dans ton navigateur uniquement, jamais envoyés ailleurs, jusqu'à ce que tu effaces les données du site (réglages du navigateur)"
+              "Las páginas que has visitado, los archivos del juego, los iconos y los avatares (caché del service worker, para que el juego arranque más rápido y la partida en solitario se abra sin conexión)",
+              "Hacer que el juego arranque más rápido y abrir sin conexión una página ya visitada",
+              "Solo en tu navegador, nunca se envían a ninguna otra parte, hasta que borres los datos del sitio (ajustes del navegador)"
             ],
             [
-              "Pseudo, avatar et jeton de session, puis les coups joués pendant une partie en ligne",
-              "Te reconnaître, faire tourner la partie et l'afficher aux autres joueurs",
-              "Sur le serveur, en mémoire seulement : oubliés une minute après ta déconnexion si tu n'es dans aucune partie, sinon à la fermeture de la partie (au plus 5 minutes après le départ du dernier joueur), et dans tous les cas au redémarrage du serveur"
+              "Apodo, avatar y token de sesión, y luego las jugadas hechas durante una partida en línea",
+              "Reconocerte, hacer funcionar la partida y mostrarla a los demás jugadores",
+              "En el servidor, solo en memoria: se olvidan un minuto después de tu desconexión si no estás en ninguna partida; si no, al cerrarse la partida (como mucho 5 minutos después de que se vaya el último jugador), y en todo caso al reiniciarse el servidor"
             ],
             [
-              "Adresse IP",
-              "Acheminer les connexions",
-              "Le jeu ne l'enregistre pas. Le serveur web peut la garder dans ses journaux techniques pour une durée limitée."
+              "Dirección IP",
+              "Encaminar las conexiones",
+              "El juego no la registra. El servidor web puede guardarla en sus registros técnicos durante un tiempo limitado."
             ]
           ]
         },
         "after": [
-          "Choisis un pseudo plutôt que ton nom complet : il est visible des autres joueurs.",
-          "Les polices, les avatars et les dessins des cartes sont servis par le site lui-même : ton navigateur ne contacte aucun service tiers."
+          "Elige un apodo en lugar de tu nombre completo: los demás jugadores lo ven.",
+          "Las fuentes, los avatares y los dibujos de las cartas los sirve el propio sitio: tu navegador no se conecta a ningún servicio de terceros."
         ]
       },
       "basis": {
-        "heading": "Base légale",
+        "heading": "Base jurídica",
         "items": [
-          "<b>Exécution du service</b> que tu demandes : faire une partie.",
-          "<b>Intérêt légitime</b> à faire fonctionner et protéger le site (journaux techniques du serveur)."
+          "<b>Prestación del servicio</b> que pides: jugar una partida.",
+          "<b>Interés legítimo</b> en hacer funcionar y proteger el sitio (registros técnicos del servidor)."
         ],
         "after": [
-          "Le stockage local et le cookie de langue servent uniquement au fonctionnement du site : ils ne demandent donc pas de consentement."
+          "El almacenamiento local y la cookie de idioma solo sirven para el funcionamiento del sitio: por eso no requieren consentimiento."
         ]
       },
       "recipients": {
-        "heading": "Qui voit tes données",
+        "heading": "Quién ve tus datos",
         "items": [
-          "Les autres joueurs de ta partie voient ton pseudo et ton avatar.",
-          "Dans une partie publique, la liste des parties affiche le pseudo et l'avatar de l'hôte.",
-          "L'hébergeur, {host}, fournit le serveur sur lequel tourne le site, situé en {region} : voir aussi sa <hostPrivacy>politique de confidentialité</hostPrivacy>."
+          "Los demás jugadores de tu partida ven tu apodo y tu avatar.",
+          "En una partida pública, la lista de partidas muestra el apodo y el avatar del anfitrión.",
+          "El proveedor de alojamiento, {host}, proporciona el servidor en el que funciona el sitio, situado en {region}: mira también su <hostPrivacy>política de privacidad</hostPrivacy>."
         ]
       },
       "rights": {
-        "heading": "Tes droits",
+        "heading": "Tus derechos",
         "body": [
-          "Tu peux demander l'accès, la rectification ou l'effacement de tes données, t'opposer à leur traitement ou en demander la limitation, en écrivant à <contactPrivacy></contactPrivacy>. Le site n'ayant ni compte ni base de données, il ne garde presque rien sur le serveur : l'essentiel est dans ton navigateur.",
-          "Les données gardées dans ton navigateur s'effacent depuis ses réglages (« effacer les données du site »).",
-          "Si tu estimes que tes droits ne sont pas respectés, tu peux adresser une réclamation à la <cnil>CNIL</cnil>."
+          "Puedes solicitar el acceso, la rectificación o la supresión de tus datos, oponerte a su tratamiento o pedir su limitación, escribiendo a <contactPrivacy></contactPrivacy>. Como el sitio no tiene cuentas ni base de datos, no guarda casi nada en el servidor: lo esencial está en tu navegador.",
+          "Los datos guardados en tu navegador se borran desde sus ajustes («borrar los datos del sitio»).",
+          "Si consideras que no se respetan tus derechos, puedes presentar una reclamación ante la <cnil>CNIL</cnil> (la autoridad francesa de protección de datos)."
         ]
       },
       "minors": {
-        "heading": "Mineurs",
+        "heading": "Menores",
         "body": [
-          "Le jeu ne demande aucune donnée d'identité. Si tu as moins de {age} ans, joue avec l'accord de tes parents."
+          "El juego no pide ningún dato de identidad. Si tienes menos de {age} años, juega con el permiso de tus padres."
         ]
       },
       "security": {
-        "heading": "Sécurité",
+        "heading": "Seguridad",
         "body": [
-          "Le site est servi uniquement en HTTPS. Le serveur limite le nombre d'actions par connexion et la taille des messages qu'il accepte."
+          "El sitio se sirve únicamente por HTTPS. El servidor limita el número de acciones por conexión y el tamaño de los mensajes que acepta."
         ]
       }
     }
   },
   "terms": {
-    "title": "Conditions d'utilisation",
+    "title": "Condiciones de uso",
     "sections": {
       "purpose": {
-        "heading": "1. Objet",
+        "heading": "1. Objeto",
         "body": [
-          "Ces conditions encadrent l'utilisation du site {site}, édité par {editor} (voir les <legal>mentions légales</legal>). En jouant, tu les acceptes."
+          "Estas condiciones regulan el uso del sitio {site}, editado por {editor} (mira el <legal>aviso legal</legal>). Al jugar, las aceptas."
         ]
       },
       "access": {
-        "heading": "2. Accès au jeu",
+        "heading": "2. Acceso al juego",
         "items": [
-          "Le jeu est gratuit, sans publicité et sans compte.",
-          "Si tu as moins de {age} ans, joue avec l'accord de tes parents.",
-          "Le site est fourni « en l'état ». Il peut être interrompu, modifié ou arrêté à tout moment. Une partie en ligne en cours peut être perdue lors d'un redémarrage du serveur."
+          "El juego es gratuito, sin publicidad y sin cuenta.",
+          "Si tienes menos de {age} años, juega con el permiso de tus padres.",
+          "El sitio se ofrece «tal cual». Puede interrumpirse, modificarse o cerrarse en cualquier momento. Una partida en línea en curso puede perderse si se reinicia el servidor."
         ]
       },
       "conduct": {
-        "heading": "3. Règles de conduite",
-        "body": ["Il est interdit :"],
+        "heading": "3. Normas de conducta",
+        "body": ["Está prohibido:"],
         "items": [
-          "de choisir un pseudo injurieux, haineux, discriminatoire, à caractère sexuel ou contraire à la loi ;",
-          "de se faire passer pour quelqu'un d'autre ;",
-          "de tricher, d'exploiter un bug ou d'automatiser des parties pour gêner les autres joueurs ;",
-          "de surcharger le service ou de tenter de contourner ses protections."
+          "elegir un apodo injurioso, de odio, discriminatorio, de carácter sexual o contrario a la ley;",
+          "hacerse pasar por otra persona;",
+          "hacer trampas, aprovechar un fallo o automatizar partidas para molestar a los demás jugadores;",
+          "sobrecargar el servicio o intentar eludir sus protecciones."
         ]
       },
       "content": {
-        "heading": "4. Ton pseudo",
+        "heading": "4. Tu apodo",
         "body": [
-          "Tu restes responsable du pseudo que tu choisis et tu garantis qu'il respecte la loi et les droits des autres. L'éditeur peut exclure sans préavis un joueur qui ne respecte pas ces conditions."
+          "Sigues siendo responsable del apodo que eliges y garantizas que respeta la ley y los derechos de los demás. El editor puede excluir sin previo aviso a un jugador que no respete estas condiciones."
         ]
       },
       "report": {
-        "heading": "5. Signaler un problème",
+        "heading": "5. Denunciar un problema",
         "body": [
-          "Un pseudo ou un comportement à signaler, un bug à remonter : écris à <contactReport></contactReport> en donnant le code de la partie."
+          "Un apodo o un comportamiento que denunciar, un fallo que comunicar: escribe a <contactReport></contactReport> indicando el código de la partida."
         ]
       },
       "ip": {
-        "heading": "6. Propriété intellectuelle",
+        "heading": "6. Propiedad intelectual",
         "body": [
-          "Les règles du jeu, le code, les dessins des cartes et la conception du site appartiennent à {editor}. Les avatars, les icônes et les polices appartiennent à leurs auteurs et sont utilisés selon leurs licences : voir les <credits>crédits</credits>."
+          "Las reglas del juego, el código, los dibujos de las cartas y el diseño del sitio pertenecen a {editor}. Los avatares, los iconos y las fuentes pertenecen a sus autores y se usan según sus licencias: mira los <credits>créditos</credits>."
         ]
       },
       "liability": {
-        "heading": "7. Responsabilité",
+        "heading": "7. Responsabilidad",
         "body": [
-          "L'éditeur ne peut être tenu responsable d'une interruption du service, de la perte d'une partie, ni des pseudos choisis par les joueurs, sauf s'il n'a pas retiré promptement un contenu manifestement illicite qui lui a été signalé."
+          "El editor no puede ser considerado responsable de una interrupción del servicio, de la pérdida de una partida ni de los apodos elegidos por los jugadores, salvo si no ha retirado con prontitud un contenido manifiestamente ilícito que se le haya notificado."
         ]
       },
       "data": {
-        "heading": "8. Données personnelles",
-        "body": ["Voir la <privacy>politique de confidentialité</privacy>."]
+        "heading": "8. Datos personales",
+        "body": ["Mira la <privacy>política de privacidad</privacy>."]
       },
       "law": {
-        "heading": "9. Modifications et droit applicable",
+        "heading": "9. Modificaciones y legislación aplicable",
         "body": [
-          "Ces conditions peuvent évoluer : la date de mise à jour est indiquée en haut de la page. Elles sont soumises au droit français. En cas de litige, une solution amiable sera recherchée avant toute action devant les tribunaux français compétents."
+          "Estas condiciones pueden cambiar: la fecha de actualización aparece en la parte superior de la página. Se rigen por la legislación francesa. En caso de litigio, se buscará una solución amistosa antes de cualquier acción ante los tribunales franceses competentes."
         ]
       }
     }
   },
   "seo": {
-    "title": "Boom — jeu de cartes explosif en ligne et gratuit",
-    "description": "Jeu de cartes d'élimination en ligne, gratuit et sans compte : pioche, évite le Méga-Pétard et sois le dernier debout. De 2 à 10 joueurs, seul ou entre amis.",
-    "keywords": "jeu de cartes en ligne, jeu de cartes gratuit, jeu de cartes explosif, jeu de cartes multijoueur, jeu de cartes entre amis, jeu de cartes sans inscription, jeu d'élimination, jouer aux cartes en ligne, jeu de société en ligne, jeu de cartes contre des bots, Boom",
-    "ogAlt": "Boom : un Méga-Pétard dessiné à l'encre, mèche allumée, à côté du nom du jeu",
-    "breadcrumbHome": "Accueil",
+    "title": "Boom — juego de cartas explosivo en línea y gratis",
+    "description": "Juego de cartas de eliminación en línea, gratis y sin cuenta: roba, esquiva la Megabomba y sé el último en pie. De 2 a 10 jugadores, solo o con amigos.",
+    "keywords": "juego de cartas en línea, juego de cartas gratis, juego de cartas explosivo, juego de cartas multijugador, juego de cartas con amigos, juego de cartas sin registro, juego de eliminación, jugar a las cartas en línea, juego de mesa en línea, juego de cartas contra bots, Boom",
+    "ogAlt": "Boom: una Megabomba dibujada en tinta, con la mecha encendida, junto al nombre del juego",
+    "breadcrumbHome": "Inicio",
     "pages": {
-      "solo": "Joue à Boom seul contre 1 à 9 bots, sans compte et sans attendre. Ta partie en cours est gardée dans ton navigateur.",
-      "lobby": "Les parties publiques de Boom en attente de joueurs : rejoins-en une ou crée la tienne.",
-      "rules": "Les règles complètes de Boom : le matériel, la mise en place, un tour de jeu, chaque carte, les combinaisons et ce qui change en ligne.",
-      "faq": "Toutes les réponses sur Boom : lancer une partie seul ou entre amis, les règles, quelques conseils de stratégie et tes données.",
-      "about": "Boom, le jeu de cartes explosif en ligne, gratuit, sans publicité et sans compte : qui le fait, et les crédits.",
-      "legal": "Mentions légales du site Boom.",
-      "privacy": "Comment Boom traite tes données : pas de compte, pas de publicité, pas de traceur.",
-      "terms": "Conditions d'utilisation du jeu Boom."
+      "solo": "Juega a Boom solo contra 1 a 9 bots, sin cuenta y sin esperas. Tu partida en curso se guarda en tu navegador.",
+      "lobby": "Las partidas públicas de Boom que esperan jugadores: únete a una o crea la tuya.",
+      "rules": "Las reglas completas de Boom: el material, la preparación, un turno de juego, cada carta, las combinaciones y lo que cambia en línea.",
+      "faq": "Todas las respuestas sobre Boom: empezar una partida solo o con amigos, las reglas, algunos consejos de estrategia y tus datos.",
+      "about": "Boom, el juego de cartas explosivo en línea, gratis, sin publicidad y sin cuenta: quién lo hace, y los créditos.",
+      "legal": "Aviso legal del sitio Boom.",
+      "privacy": "Cómo trata Boom tus datos: sin cuenta, sin publicidad, sin rastreadores.",
+      "terms": "Condiciones de uso del juego Boom."
     },
     "titles": {
-      "solo": "Jouer seul",
-      "lobby": "Parties publiques"
+      "solo": "Jugar solo",
+      "lobby": "Partidas públicas"
     },
     "game": {
-      "title": "Rejoins ma partie de {site} — code {code}",
-      "description": "On t'attend ! Clique pour rejoindre la partie : un jeu de cartes explosif en ligne, gratuit et sans compte, dans le navigateur.",
-      "invite": "Rejoins ma partie de {site}",
-      "alt": "Invitation à une partie de Boom, avec le code de la partie"
+      "title": "Únete a mi partida de {site} — código {code}",
+      "description": "¡Te estamos esperando! Haz clic para unirte a la partida: un juego de cartas explosivo en línea, gratis y sin cuenta, en el navegador.",
+      "invite": "Únete a mi partida de {site}",
+      "alt": "Invitación a una partida de Boom, con el código de la partida"
     },
     "home": {
-      "h1Sub": "Jeu de cartes explosif en ligne et gratuit",
-      "aboutTitle": "Boom, le jeu de cartes où le dernier debout gagne",
+      "h1Sub": "Juego de cartas explosivo en línea y gratis",
+      "aboutTitle": "Boom, el juego de cartas en el que gana el último en pie",
       "aboutText": [
-        "Boom est un jeu de cartes d'élimination en ligne, gratuit et sans compte. Dans la Réserve se cachent des Méga-Pétards : à ton tour, tu joues autant de cartes que tu veux, puis tu pioches. Tombe sur un Méga-Pétard sans Coupe-Mèche pour l'éteindre, et tu sautes.",
-        "Pour t'en sortir, regarde le dessus de la Réserve, mélange-la, passe ton tour ou refile le danger à tes voisins. Joue seul contre des bots, crée une partie privée et partage son code avec tes amis, ou rejoins une partie publique, dans le navigateur, sur ordinateur, tablette ou téléphone."
+        "Boom es un juego de cartas de eliminación en línea, gratis y sin cuenta. En la Reserva se esconden Megabombas: en tu turno, juegas todas las cartas que quieras y luego robas. Si te toca una Megabomba sin un Cortamechas para apagarla, saltas por los aires.",
+        "Para salir del apuro, mira las cartas de arriba de la Reserva, barájala, pasa tu turno o pásales el peligro a tus vecinos. Juega solo contra bots, crea una partida privada y comparte su código con tus amigos, o únete a una partida pública, en el navegador, en el ordenador, la tableta o el móvil."
       ],
-      "featuresTitle": "Pourquoi jouer à Boom",
+      "featuresTitle": "Por qué jugar a Boom",
       "features": [
-        "Gratuit, sans compte, sans téléchargement et sans publicité",
-        "De 2 à 10 joueurs : seul contre 1 à 9 bots, ou en ligne entre amis",
-        "Des parties rapides, de 10 à 20 minutes",
-        "En français, anglais, espagnol et italien, sur tous les écrans"
+        "Gratis, sin cuenta, sin descargas y sin publicidad",
+        "De 2 a 10 jugadores: solo contra 1 a 9 bots, o en línea con amigos",
+        "Partidas rápidas, de 10 a 20 minutos",
+        "En francés, inglés, español e italiano, en todas las pantallas"
       ],
-      "howTitle": "Comment jouer à Boom",
+      "howTitle": "Cómo jugar a Boom",
       "steps": [
-        "Choisis un pseudo et un avatar.",
-        "Joue seul contre des bots, crée une partie privée et envoie son code à tes amis, ou rejoins une partie publique.",
-        "À ton tour, joue autant de cartes que tu veux pour voir, déplacer ou refiler le danger, puis pioche une carte.",
-        "Si tu pioches un Méga-Pétard, seul un Coupe-Mèche te sauve. Le dernier joueur encore en jeu gagne."
+        "Elige un apodo y un avatar.",
+        "Juega solo contra bots, crea una partida privada y envía su código a tus amigos, o únete a una partida pública.",
+        "En tu turno, juega todas las cartas que quieras para ver, mover o pasar el peligro, y luego roba una carta.",
+        "Si robas una Megabomba, solo un Cortamechas te salva. Gana el último jugador que sigue en juego."
       ],
-      "rulesLink": "Lire les règles complètes",
-      "faqTitle": "Questions fréquentes",
+      "rulesLink": "Leer las reglas completas",
+      "faqTitle": "Preguntas frecuentes",
       "faq": [
         {
-          "q": "Qu'est-ce que Boom ?",
-          "a": "Boom est un jeu de cartes d'élimination en ligne et gratuit. Chacun pioche à son tour en évitant les Méga-Pétards cachés dans la Réserve ; celui qui en pioche un sans Coupe-Mèche est éliminé. Le dernier joueur encore en jeu gagne."
+          "q": "¿Qué es Boom?",
+          "a": "Boom es un juego de cartas de eliminación en línea y gratis. Cada uno roba en su turno evitando las Megabombas escondidas en la Reserva; quien roba una sin Cortamechas queda eliminado. Gana el último jugador que sigue en juego."
         },
         {
-          "q": "Faut-il créer un compte ou télécharger une application ?",
-          "a": "Non. Boom se joue directement dans le navigateur, sur ordinateur, tablette ou téléphone, sans compte, sans téléchargement et sans publicité. Il suffit de choisir un pseudo et un avatar."
+          "q": "¿Hay que crear una cuenta o descargar una aplicación?",
+          "a": "No. Boom se juega directamente en el navegador, en el ordenador, la tableta o el móvil, sin cuenta, sin descargas y sin publicidad. Basta con elegir un apodo y un avatar."
         },
         {
-          "q": "À combien de joueurs peut-on jouer ?",
-          "a": "De 2 à 10 joueurs. Seul, tu joues contre 1 à 9 bots ; en ligne, l'hôte choisit le nombre de places et peut compléter la table avec des bots."
+          "q": "¿Cuántos jugadores pueden jugar?",
+          "a": "De 2 a 10 jugadores. Solo, juegas contra 1 a 9 bots; en línea, el anfitrión elige el número de plazas y puede completar la mesa con bots."
         },
         {
-          "q": "Comment jouer avec mes amis ?",
-          "a": "Clique sur « Créer une partie privée », puis envoie le code de 6 caractères ou le lien à tes amis. L'hôte lance la partie quand tout le monde est là."
+          "q": "¿Cómo juego con mis amigos?",
+          "a": "Haz clic en «Crear una partida privada» y envía a tus amigos el código de 6 caracteres o el enlace. El anfitrión empieza la partida cuando están todos."
         },
         {
-          "q": "Combien de temps dure une partie ?",
-          "a": "De 10 à 20 minutes environ. Il n'y a pas de manches : on joue jusqu'au dernier survivant."
+          "q": "¿Cuánto dura una partida?",
+          "a": "De 10 a 20 minutos, más o menos. No hay rondas: se juega hasta el último superviviente."
         }
       ],
-      "faqLink": "Toutes les questions"
+      "faqLink": "Todas las preguntas"
     }
   },
   "install": {
-    "button": "Installer l'application",
-    "iosTitle": "Installe Boom sur ton écran d'accueil",
-    "iosText": "Joue en plein écran, comme avec une application :",
-    "shareStep": "touche Partager",
-    "homeStep": "puis « Sur l'écran d'accueil ».",
-    "moreMenu": "Sur iOS 26, Partager se trouve dans le menu « ••• » de Safari.",
-    "close": "Fermer"
+    "button": "Instalar la aplicación",
+    "iosTitle": "Instala Boom en tu pantalla de inicio",
+    "iosText": "Juega a pantalla completa, como con una aplicación:",
+    "shareStep": "toca Compartir",
+    "homeStep": "y luego «Añadir a pantalla de inicio».",
+    "moreMenu": "En iOS 26, Compartir está en el menú «•••» de Safari.",
+    "close": "Cerrar"
   }
 }
