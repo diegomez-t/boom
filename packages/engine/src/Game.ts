@@ -1,3 +1,4 @@
+import type { GameAction } from "./actions.js"
 import type { Card } from "./cards.js"
 import {
   GAME_STATUS,
@@ -7,10 +8,12 @@ import {
 } from "./constants.js"
 import { GameError } from "./GameError.js"
 import { Player } from "./Player.js"
+import type { Pending } from "./pending.js"
 import { type Clock, pickIndex, type Rng } from "./rng.js"
 import { Settings, type SettingsUpdate } from "./Settings.js"
 import { setUpTable } from "./setup.js"
-import type { GameState, LogEntry, Peeks, Pending } from "./types.js"
+import { drawCard, expireDefuse, placeMegaPetard } from "./turn.js"
+import type { GameState, LogEntry, Peeks } from "./types.js"
 
 export type GameDeps = { rng?: Rng; clock?: Clock }
 
@@ -32,8 +35,8 @@ export class Game {
   eliminationOrder: string[] = []
   winnerId: string | null = null
   megaTotal = 0
-  protected rng: Rng
-  protected clock: Clock
+  rng: Rng
+  clock: Clock
 
   constructor(
     p: { code: string; hostId: string; settings?: Settings } & GameDeps,
@@ -170,7 +173,71 @@ export class Game {
     this.status = GAME_STATUS.PLAYING
   }
 
+  apply(playerId: string, action: GameAction): void {
+    if (!this.isPlaying()) throw new GameError("not-playing")
+    const pending = this.pending
+    if (pending?.type === "defuse") {
+      if (playerId !== pending.playerId) throw new GameError("not-your-turn")
+      if (action.type !== "place") throw new GameError("invalid-turn-state")
+      placeMegaPetard(this, action.position)
+      return
+    }
+    switch (action.type) {
+      case "draw":
+        if (playerId !== this.currentPlayerId)
+          throw new GameError("not-your-turn")
+        if (pending) throw new GameError("invalid-turn-state")
+        drawCard(this, "top")
+        return
+      default:
+        // play, counter, pass, give, reorder: later tasks.
+        throw new GameError("invalid-turn-state")
+    }
+  }
+
+  expire(): void {
+    if (!this.isPlaying()) throw new GameError("not-playing")
+    const pending = this.pending
+    if (!pending || pending.type === "reorder") {
+      throw new GameError("invalid-turn-state")
+    }
+    if (
+      pending.type !== "counter-window" &&
+      pending.type !== "defuse" &&
+      pending.type !== "tribute"
+    ) {
+      throw new GameError("invalid-turn-state")
+    }
+    if (pending.endsAt > this.clock())
+      throw new GameError("deadline-not-reached")
+    if (pending.type === "defuse") {
+      expireDefuse(this)
+      return
+    }
+    // counter-window and tribute expiry: later tasks.
+    throw new GameError("invalid-turn-state")
+  }
+
+  getPlayersToAct(): string[] {
+    const pending = this.pending
+    if (pending) {
+      switch (pending.type) {
+        case "counter-window":
+          return pending.eligible.filter((id) => !pending.passed.includes(id))
+        case "tribute":
+          return [pending.from]
+        case "defuse":
+        case "reorder":
+          return [pending.playerId]
+      }
+    }
+    return this.isPlaying() && this.currentPlayerId
+      ? [this.currentPlayerId]
+      : []
+  }
+
   backToLobby(): void {
+    if (!this.isFinished()) throw new GameError("invalid-turn-state")
     for (const p of this.players) {
       p.hand = []
       p.eliminated = false
