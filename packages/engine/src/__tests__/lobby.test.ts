@@ -29,6 +29,15 @@ describe("lobby", () => {
     expect(codeOf(() => game.addPlayer(mk("p3")))).toBe("game-full")
   })
 
+  it("never lowers maxPlayers below the players already seated", () => {
+    const game = lobby(4)
+    game.updateSettings({ maxPlayers: 2 })
+    expect(game.settings.toJson().maxPlayers).toBe(4)
+    expect(game.isFull()).toBe(true)
+    game.updateSettings({ maxPlayers: 5 })
+    expect(game.settings.toJson().maxPlayers).toBe(5)
+  })
+
   it("rejects joins after start", () => {
     const game = lobby(2)
     game.start()

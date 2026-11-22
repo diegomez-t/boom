@@ -192,7 +192,13 @@ export class Game {
 
   updateSettings(update: SettingsUpdate): void {
     if (!this.isInLobby()) throw new GameError("game-started")
-    this.settings.update(update)
+    const { maxPlayers } = update
+    // Never below the players already seated.
+    this.settings.update(
+      maxPlayers === undefined
+        ? update
+        : { ...update, maxPlayers: Math.max(maxPlayers, this.players.length) },
+    )
   }
 
   start(): void {
