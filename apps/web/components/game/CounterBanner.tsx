@@ -19,7 +19,8 @@ import { Stamp } from "./Stamp"
 type Window = Extract<PendingView, { type: "counter-window" }>
 
 type Props = {
-  pending: Window
+  /** Null while no window is open: the banner stays as an empty live region. */
+  pending: Window | null
   view: GameView
   offset: number
   /** An action is in flight: buttons wait for it. */
@@ -109,6 +110,8 @@ function status(pending: Window, view: GameView, t: Translate) {
 /**
  * The Contrordre window, shown to everyone: the play, a ring countdown, and
  * Contrordre / Laisser passer for whoever can still answer with a Contrordre.
+ * Always mounted: its live region must exist before a window opens for the
+ * first sentence to be announced.
  */
 export function CounterBanner({
   pending,
@@ -125,31 +128,43 @@ export function CounterBanner({
     .find((p) => p.id === me)
     ?.hand?.find((c) => c.kind === "contrordre")
   const canAnswer =
+    pending !== null &&
     contrordre !== undefined &&
     pending.eligible.includes(me) &&
     !pending.passed.includes(me)
-  const line = describe(pending, view, t)
-  const after = status(pending, view, t)
+  const line = pending && describe(pending, view, t)
+  const after = pending && status(pending, view, t)
 
   return (
-    <section className={styles.banner} aria-label={t("game.counter.label")}>
-      <span className={styles.ring}>
-        <Countdown
-          endsAt={pending.endsAt}
-          offset={offset}
-          totalMs={COUNTER_WINDOW_MS}
-        />
-      </span>
-      <p className={styles.text} aria-live="polite">
-        {line.before}
-        <span className={styles.card} data-family={line.family}>
-          {line.card}
+    <section
+      className={pending ? styles.banner : "visually-hidden"}
+      aria-label={pending ? t("game.counter.label") : undefined}
+    >
+      {pending && (
+        <span className={styles.ring}>
+          <Countdown
+            endsAt={pending.endsAt}
+            offset={offset}
+            totalMs={COUNTER_WINDOW_MS}
+          />
         </span>
-        {line.after}
+      )}
+      <p className={styles.text} aria-live="polite">
+        {line && (
+          <>
+            {line.before}
+            <span className={styles.card} data-family={line.family}>
+              {line.card}
+            </span>
+            {line.after}
+          </>
+        )}
         {after && <span className={styles.status}> {after}</span>}
       </p>
       {/* Only for a Contrordre of this window: a new one has none yet. */}
-      {stamp !== null && pending.counters.length > 0 && <Stamp key={stamp} />}
+      {stamp !== null && pending && pending.counters.length > 0 && (
+        <Stamp key={stamp} />
+      )}
       {canAnswer && (
         <span className={styles.actions}>
           <InkButton

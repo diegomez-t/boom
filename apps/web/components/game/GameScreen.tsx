@@ -193,17 +193,15 @@ export function GameScreen({
           <PeekStrip cards={game.peek} />
         )}
       <div className={styles.bottom}>
-        {pending?.type === "counter-window" && (
-          <CounterBanner
-            pending={pending}
-            view={game}
-            offset={offset}
-            busy={busy}
-            onCounter={(cardId) => act({ type: "counter", cardId })}
-            onPass={() => act({ type: "pass" })}
-            stamp={bursts.stamp}
-          />
-        )}
+        <CounterBanner
+          pending={pending?.type === "counter-window" ? pending : null}
+          view={game}
+          offset={offset}
+          busy={busy}
+          onCounter={(cardId) => act({ type: "counter", cardId })}
+          onPass={() => act({ type: "pass" })}
+          stamp={bursts.stamp}
+        />
         {me.eliminated ? (
           <OutPanel
             playerId={me.id}

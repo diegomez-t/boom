@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import type { GameView, PendingView } from "@boom/engine"
+import { act, useState } from "react"
 import { describe, expect, it, vi } from "vitest"
 import { CounterBanner } from "../components/game/CounterBanner"
 import { button, click, mount } from "./dom"
@@ -41,7 +42,38 @@ function show(pending: CounterWindow, view: GameView = armed) {
   ).then((root) => ({ root, onCounter, onPass }))
 }
 
+/** Opens and closes the window from the test, the banner staying mounted. */
+let setWindow: (pending: CounterWindow | null) => void = () => {}
+function Harness() {
+  const [pending, setPending] = useState<CounterWindow | null>(null)
+  setWindow = setPending
+  return (
+    <CounterBanner
+      pending={pending}
+      view={armed}
+      offset={0}
+      onCounter={() => {}}
+      onPass={() => {}}
+    />
+  )
+}
+
 describe("CounterBanner", () => {
+  it("keeps its live region mounted, so the first sentence is announced", async () => {
+    const root = await mount(<Harness />)
+    const live = root.querySelector("[aria-live]")
+    expect(live?.textContent).toBe("")
+    expect(root.querySelector("button")).toBeNull()
+
+    await act(async () => setWindow(counterWindow()))
+    expect(root.querySelector("[aria-live]")).toBe(live)
+    expect(live?.textContent).toContain("Lina joue Colis Piégé sur toi")
+
+    await act(async () => setWindow(null))
+    expect(root.querySelector("[aria-live]")).toBe(live)
+    expect(live?.textContent).toBe("")
+  })
+
   it("tells the target what the play will do to them", async () => {
     const { root } = await show(counterWindow())
     expect(root.textContent).toContain(
