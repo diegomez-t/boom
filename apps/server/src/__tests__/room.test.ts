@@ -2,12 +2,17 @@ import { GAME_STATUS, type GameView, type SettingsUpdate } from "@boom/engine"
 import { BOT_NAMES, CODE_ALPHABET } from "@boom/protocol"
 import { Server } from "socket.io"
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { createServer, DEFAULT_SERVER_TIMING } from "../app.js"
+import {
+  createServer,
+  DEFAULT_SERVER_TIMING,
+  type ServerTiming,
+} from "../app.js"
 import { Room, type RoomDeps } from "../room.js"
 import { Sessions } from "../sessions.js"
 import { MemoryGameStore } from "../store.js"
 import {
   connect,
+  drive,
   emitAck,
   startTestServer,
   type TestSocket,
@@ -37,8 +42,11 @@ async function client(name: string): Promise<Client> {
   return { socket, ...res.data, states }
 }
 
-async function lobby(settings: SettingsUpdate = {}) {
-  server = await startTestServer()
+async function lobby(
+  settings: SettingsUpdate = {},
+  timing?: Partial<ServerTiming>,
+) {
+  server = await startTestServer(timing)
   const a = await client("Ana")
   const b = await client("Bob")
   const created = await emitAck(a.socket, "game:create", {
@@ -174,7 +182,10 @@ describe("rooms", () => {
   })
 
   it("a failed join keeps the player in their current room", async () => {
-    const { a, b, code } = await lobby()
+    const { a, b, code } = await lobby(
+      {},
+      { botDelayMs: [5, 20], awayAfterMs: 300 },
+    )
     await emitAck(b.socket, "game:join", { code })
     const c = await client("Cy")
     const other = await emitAck(c.socket, "game:create", {
@@ -194,7 +205,25 @@ describe("rooms", () => {
     ).toBe("not-playing")
     await emitAck(a.socket, "game:bot:add")
     await until(() => last(b)?.players.length === 3)
-  })
+
+    // A failed join does not cancel an absence under way: B stepped away
+    // from the running game, and the driver ends up playing for B.
+    const stop = drive([a])
+    try {
+      expect((await emitAck(a.socket, "game:start")).ok).toBe(true)
+      expect((await emitAck(b.socket, "game:away")).ok).toBe(true)
+      expect(
+        await emitAck(b.socket, "game:join", { code: other.data.code }),
+      ).toEqual({ ok: false, code: "game-full" })
+      const seat = () => last(a)?.players.find((p) => p.id === b.playerId)
+      await until(() => seat()?.isAway === true)
+      await until(() =>
+        last(a).log.some((e) => "by" in e.event && e.event.by === b.playerId),
+      )
+    } finally {
+      stop()
+    }
+  }, 20_000)
 
   it("re-hello with another token leaves the old game's socket room", async () => {
     const { a, code } = await lobby()
