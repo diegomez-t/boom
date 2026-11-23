@@ -9,7 +9,8 @@
     "avatar": "Avatar",
     "save": "Enregistrer",
     "close": "Fermer",
-    "setup": "Créer mon profil"
+    "setup": "Créer mon profil",
+    "avatarCredit": "Visages : <dicebear>DiceBear</dicebear>, style <source>Notionists</source> de Zoish, licence <licence>CC0 1.0</licence>."
   },
   "ink": {
     "close": "Fermer",
@@ -18,11 +19,29 @@
   },
   "site": {
     "footer": {
-      "play": "Jouer",
-      "home": "Accueil",
-      "solo": "Jouer seul",
-      "lobby": "Parties publiques",
+      "label": "Pages du site",
+      "rules": "Règles",
+      "faq": "FAQ",
+      "about": "À propos",
+      "legal": "Mentions légales",
+      "privacy": "Confidentialité",
+      "terms": "Conditions",
       "copyright": "© {year} {site}"
+    },
+    "prose": {
+      "updated": "Mis à jour le {date}",
+      "contactSoon": "adresse de contact bientôt disponible",
+      "mail": {
+        "contact": "Contact",
+        "feedback": "Commentaire",
+        "report": "Signalement",
+        "privacy": "Données personnelles"
+      }
+    },
+    "host": {
+      "location": "8 rue de la Ville l'Évêque, 75008 Paris, France",
+      "phone": "+33 1 84 13 00 00",
+      "region": "Europe (Union européenne)"
     }
   },
   "settings": {
@@ -148,7 +167,10 @@
       "percent": "risque : {p} %",
       "short": "{count, plural, =0 {aucune carte} one {# carte} other {# cartes}}",
       "menu": "Menu de la partie",
-      "leave": "Quitter la partie"
+      "leave": "Quitter la partie",
+      "riskLong": "{reserve} · <em>{mega}</em>",
+      "riskLongWith": "{reserve} · <em>{mega}</em> · {risk}",
+      "riskShort": "{short} · <em>{mega}</em>"
     },
     "opponents": {
       "label": "Adversaires",
@@ -158,7 +180,8 @@
       "eliminated": "éliminé",
       "bot": "bot",
       "host": "hôte",
-      "turns": "{count} tours"
+      "turns": "{count} tours",
+      "alsoCards": " · {cards}"
     },
     "table": {
       "label": "Table",
@@ -394,7 +417,8 @@
     "codeInvalid": "Code invalide : 6 caractères.",
     "resume": "Reprendre la partie en cours",
     "resumeOnline": "En ligne · {code}",
-    "resumeSolo": "Partie solo"
+    "resumeSolo": "Partie solo",
+    "actions": "Façons de jouer"
   },
   "solo": {
     "title": "Partie solo",
@@ -447,7 +471,8 @@
       "start": "Lancer la partie",
       "needsTwo": "Il faut au moins 2 joueurs pour lancer la partie.",
       "waitHost": "En attente de l'hôte…"
-    }
+    },
+    "joining": "Connexion à la partie…"
   },
   "gameSettings": {
     "visibility": {
@@ -470,5 +495,848 @@
     "text": "La page a rencontré un problème. Tu peux réessayer ou revenir à l'accueil.",
     "retry": "Réessayer",
     "home": "Accueil"
+  },
+  "rules": {
+    "title": "Règles de {site}",
+    "intro": "<b>{site}</b> est un jeu de cartes d'élimination pour 2 à 10 joueurs, à partir de 8 ans, pour des parties de 10 à 20 minutes. Le dernier joueur encore en jeu gagne. Voici les règles du jeu, puis ce qui change quand on joue en ligne.",
+    "sections": {
+      "overview": {
+        "heading": "Présentation",
+        "body": [
+          "Les joueurs sont des apprentis artificiers enfermés dans un atelier de feux d'artifice en plein chaos. Dans la Réserve de matériel se cachent des <b>Méga-Pétards</b> prêts à sauter. Chacun pioche à son tour en priant de ne pas tomber dessus, et utilise ses outils et ses ruses pour éviter la catastrophe ou la refiler aux voisins.",
+          "Le principe en trois phrases :"
+        ],
+        "steps": [
+          "À ton tour, tu joues autant de cartes que tu veux (ou aucune), puis tu pioches une carte.",
+          "Si tu pioches un Méga-Pétard sans avoir de Coupe-Mèche pour l'éteindre, tu es éliminé.",
+          "Toutes les autres cartes servent à voir, déplacer, éviter ou refiler le danger."
+        ]
+      },
+      "vocabulary": {
+        "heading": "Vocabulaire de base",
+        "table": {
+          "head": ["Terme", "Signification"],
+          "rows": [
+            [
+              "Réserve",
+              "La pioche commune, face cachée, au centre de la table"
+            ],
+            [
+              "Tas de cendres",
+              "La défausse, face visible, à côté de la Réserve"
+            ],
+            ["Méga-Pétard", "La carte qui élimine"],
+            ["Coupe-Mèche", "La seule carte qui sauve d'un Méga-Pétard"],
+            [
+              "Étincelle ✦",
+              "Petit symbole imprimé dans le coin de certaines cartes : il sert uniquement à trier le paquet selon le nombre de joueurs"
+            ],
+            [
+              "Camelote",
+              "Carte sans effet propre, utile uniquement en combinaison"
+            ]
+          ]
+        }
+      },
+      "material": {
+        "heading": "Le matériel : 120 cartes",
+        "body": [
+          "Le paquet compte 120 cartes : 9 Méga-Pétards et 111 autres cartes réparties en deux séries. La série <b>✦ Étincelle</b> (44 cartes) sert aux parties à 2 ou 3 joueurs ; la série <b>sans symbole</b> (67 cartes) sert aux parties de 4 à 7 joueurs ; de 8 à 10 joueurs, on mélange les deux."
+        ],
+        "table": {
+          "head": [
+            "Carte",
+            "Série ✦ (2-3 joueurs)",
+            "Série sans symbole (4-7 joueurs)",
+            "Total (8-10 joueurs)"
+          ],
+          "rows": [
+            ["Méga-Pétard", "—", "—", "9 (aucun symbole)"],
+            ["Coupe-Mèche", "3", "7", "10"],
+            ["Patate Chaude", "2", "3", "5"],
+            ["Colis Piégé", "2", "3", "5"],
+            ["Planque", "4", "6", "10"],
+            ["Longue-Vue", "3", "3", "6"],
+            ["Main Habile", "2", "4", "6"],
+            ["Grand Chambard", "2", "4", "6"],
+            ["Fond de Caisse", "3", "4", "7"],
+            ["Tribut", "2", "4", "6"],
+            ["Contrordre", "4", "5", "9"],
+            [
+              "Camelotes (5 modèles)",
+              "3 par modèle = 15",
+              "4 par modèle = 20",
+              "35"
+            ],
+            ["Fourre-Tout", "2", "4", "6"],
+            [
+              "<b>Total hors Méga-Pétards</b>",
+              "<b>44</b>",
+              "<b>67</b>",
+              "<b>111</b>"
+            ],
+            ["<b>Total du paquet complet</b>", "—", "—", "<b>120</b>"]
+          ]
+        },
+        "after": [
+          "<b>Les Méga-Pétards</b> ne portent aucun symbole et ne sont rangés dans aucune série. Quel que soit le nombre de joueurs, on en met toujours <b>nombre de joueurs − 1</b> (de 1 à 9) dans la partie.",
+          "<b>Les 5 modèles de Camelotes</b> : Boulon Rouillé, Bobine de Fil, Allumette Mouillée, Bout de Ficelle et Vieux Ressort. Chaque modèle existe en 3 exemplaires ✦ et en 4 exemplaires sans symbole."
+        ]
+      },
+      "players": {
+        "heading": "Selon le nombre de joueurs",
+        "body": [
+          "Le nombre de cartes dans la Réserve au début de la partie se calcule ainsi : cartes de la série utilisée, moins un Coupe-Mèche par joueur, moins 7 cartes distribuées par joueur, plus les Méga-Pétards ajoutés."
+        ],
+        "table": {
+          "head": [
+            "Joueurs",
+            "Série utilisée",
+            "Méga-Pétards ajoutés",
+            "Coupe-Mèche restant dans la Réserve",
+            "Cartes dans la Réserve au départ"
+          ],
+          "rows": [
+            ["2", "✦ (44)", "1", "1", "29"],
+            ["3", "✦ (44)", "2", "0", "22"],
+            ["4", "Sans symbole (67)", "3", "3", "38"],
+            ["5", "Sans symbole (67)", "4", "2", "31"],
+            ["6", "Sans symbole (67)", "5", "1", "24"],
+            ["7", "Sans symbole (67)", "6", "0", "17"],
+            ["8", "Les deux (111)", "7", "2", "54"],
+            ["9", "Les deux (111)", "8", "1", "47"],
+            ["10", "Les deux (111)", "9", "0", "40"]
+          ]
+        }
+      },
+      "setup": {
+        "heading": "Mise en place",
+        "body": [
+          "En ligne, la mise en place est <b>automatique</b>. Elle suit ces étapes :"
+        ],
+        "steps": [
+          "Les 9 Méga-Pétards sont mis de côté.",
+          "On garde la série qui correspond au nombre de joueurs : les cartes ✦ à 2 ou 3 joueurs, les cartes sans symbole de 4 à 7 joueurs, toutes les cartes de 8 à 10 joueurs.",
+          "Chaque joueur reçoit un Coupe-Mèche. Ceux qui restent retournent dans le paquet.",
+          "Le paquet est mélangé et chaque joueur reçoit 7 cartes, qu'il garde secrètes. Chacun a donc 8 cartes en main, dont un Coupe-Mèche.",
+          "On glisse dans le paquet autant de Méga-Pétards que le nombre de joueurs moins un (5 joueurs : 4 Méga-Pétards). Ainsi, tous les joueurs sauf un finiront par sauter.",
+          "Le paquet est mélangé et forme la Réserve, face cachée. Le Tas de cendres se forme à côté.",
+          "Le premier joueur est tiré au hasard, puis chacun joue à son tour, toujours dans le même ordre."
+        ],
+        "after": [
+          "Les mains sont distribuées <b>avant</b> d'ajouter les Méga-Pétards : personne ne commence la partie avec un Méga-Pétard en main.",
+          "Autour d'une vraie table, commence le joueur qui a le plus récemment allumé une bougie (en cas de doute, le plus jeune) ; en ligne, c'est le hasard qui décide."
+        ]
+      },
+      "turn": {
+        "heading": "Un tour de jeu",
+        "body": [
+          "Un tour se résume à : jouer des cartes ou ne rien jouer, puis piocher. Le tour s'arrête dès que tu as pioché."
+        ],
+        "steps": [
+          "<b>Agir (facultatif).</b> Pose une carte de ta main sur le Tas de cendres et applique son effet. Une fois l'effet résolu, tu peux en jouer une autre, puis une autre, sans limite. Tu peux aussi ne rien jouer.",
+          "<b>Piocher (obligatoire).</b> Tu termines ton tour en prenant la carte du dessus de la Réserve. Si ce n'est pas un Méga-Pétard, ton tour est fini et c'est au joueur suivant. Si c'est un Méga-Pétard, tout le monde le voit (voir la carte Méga-Pétard plus bas)."
+        ],
+        "after": [
+          "Certaines cartes (Planque, Patate Chaude, Colis Piégé) terminent ton tour <b>sans</b> que tu pioches. Le Fond de Caisse te fait piocher la carte du dessous au lieu de celle du dessus."
+        ]
+      },
+      "general": {
+        "heading": "Règles générales",
+        "items": [
+          "<b>Pas de limite de main</b> : tu peux avoir autant de cartes que tu veux, ou aucune. Avec une main vide, tu pioches à la fin de ton tour comme d'habitude.",
+          "<b>La Réserve ne s'épuise jamais</b> : il y a toujours assez de Méga-Pétards pour éliminer tout le monde sauf un avant la fin du paquet.",
+          "<b>Compter est permis</b> : le nombre de cartes de la Réserve est affiché en permanence, pour estimer le risque.",
+          "<b>Les cartes jouées restent jouées</b> : une carte posée sur le Tas de cendres ne revient jamais en main, même si son effet est annulé."
+        ]
+      },
+      "cards": {
+        "heading": "Les cartes une à une",
+        "body": [
+          "Il y a 13 sortes de cartes, dont les Camelotes en 5 modèles. Pour chacune : le nombre d'exemplaires (série ✦ / sans symbole), le moment où on la joue et son effet exact."
+        ],
+        "entries": {
+          "mega-petard": {
+            "count": "9 cartes, sans symbole",
+            "body": [
+              "<b>Quand</b> : jamais joué volontairement ; il est révélé quand on le pioche.",
+              "<b>Effet</b> : dès que tu le pioches, tout le monde le voit. Si tu as un Coupe-Mèche en main, il te sauve (voir ci-dessous). Sinon, tu es <b>éliminé</b> : toute ta main et le Méga-Pétard partent sur le Tas de cendres, et tu ne joues plus de la partie."
+            ]
+          },
+          "coupe-meche": {
+            "count": "3 ✦ / 7 sans symbole",
+            "body": [
+              "<b>Quand</b> : uniquement juste après avoir pioché un Méga-Pétard.",
+              "<b>Effet</b> : tu échappes à l'élimination. Le Coupe-Mèche part sur le Tas de cendres, puis tu replaces le Méga-Pétard <b>en secret</b> dans la Réserve, à l'endroit de ton choix : dessus, deuxième, au milieu, tout en bas… Tu ne peux ni regarder ni réorganiser les autres cartes. Ton tour se termine ensuite.",
+              "<b>En ligne</b> : le Coupe-Mèche se joue tout seul. Tu choisis la place du Méga-Pétard dans le temps de ton minuteur de tour (30 secondes s'il n'y en a pas) ; sinon, elle est tirée au hasard. Les autres voient seulement que tu as replacé un Méga-Pétard.",
+              "C'est la carte la plus précieuse du jeu : garde-la, et essaie d'en récupérer d'autres."
+            ]
+          },
+          "patate-chaude": {
+            "count": "2 ✦ / 3 sans symbole",
+            "body": [
+              "<b>Quand</b> : pendant ton tour.",
+              "<b>Effet</b> : ton tour se termine immédiatement <b>sans piocher</b>, et le joueur suivant doit jouer <b>2 tours d'affilée</b>. À chacun de ces tours, il joue normalement (des cartes ou rien, puis il pioche)."
+            ]
+          },
+          "colis-piege": {
+            "count": "2 ✦ / 3 sans symbole",
+            "body": [
+              "<b>Quand</b> : pendant ton tour.",
+              "<b>Effet</b> : comme la Patate Chaude, mais tu choisis <b>n'importe quel autre joueur</b> : c'est lui qui joue 2 tours d'affilée. Le jeu reprend ensuite à partir de lui, dans le sens habituel. Les joueurs placés entre vous deux sautent leur tour.",
+              "<b>Cumul (Patate Chaude et Colis Piégé)</b> : si la cible joue elle-même une Patate Chaude ou un Colis Piégé pendant l'un de ses tours, son tour en cours s'arrête. La nouvelle cible doit jouer 2 tours, <b>plus</b> les tours que la précédente n'avait pas encore joués. Exemple : je dois jouer 2 tours et je renvoie le danger dès mon premier tour ; ma cible jouera 3 tours (2 nouveaux + 1 qu'il me restait). Si je l'avais renvoyé lors de mon second tour, elle n'en jouerait que 2. La charge peut ainsi grimper à 4 tours ou plus."
+            ]
+          },
+          "planque": {
+            "count": "4 ✦ / 6 sans symbole",
+            "body": [
+              "<b>Quand</b> : pendant ton tour.",
+              "<b>Effet</b> : ton tour se termine immédiatement <b>sans piocher</b>. Si tu dois jouer plusieurs tours (Patate Chaude, Colis Piégé), une Planque n'en annule <b>qu'un seul</b> : il faut deux Planques pour éviter les deux."
+            ]
+          },
+          "longue-vue": {
+            "count": "3 ✦ / 3 sans symbole",
+            "body": [
+              "<b>Quand</b> : pendant ton tour.",
+              "<b>Effet</b> : regarde en secret les 3 premières cartes de la Réserve, sans changer leur ordre ni les montrer. Ton tour continue."
+            ]
+          },
+          "main-habile": {
+            "count": "2 ✦ / 4 sans symbole",
+            "body": [
+              "<b>Quand</b> : pendant ton tour.",
+              "<b>Effet</b> : regarde en secret les 3 premières cartes de la Réserve et remets-les face cachée sur la Réserve <b>dans l'ordre que tu veux</b>. Ton tour continue."
+            ]
+          },
+          "grand-chambard": {
+            "count": "2 ✦ / 4 sans symbole",
+            "body": [
+              "<b>Quand</b> : pendant ton tour.",
+              "<b>Effet</b> : mélange toute la Réserve. C'est l'idéal quand tu sais (ou crains) qu'un Méga-Pétard est sur le dessus. Ton tour continue."
+            ]
+          },
+          "fond-de-caisse": {
+            "count": "3 ✦ / 4 sans symbole",
+            "body": [
+              "<b>Quand</b> : pendant ton tour.",
+              "<b>Effet</b> : termine ton tour en piochant la carte <b>du dessous</b> de la Réserve au lieu de celle du dessus. Si c'est un Méga-Pétard, les règles normales s'appliquent."
+            ]
+          },
+          "tribut": {
+            "count": "2 ✦ / 4 sans symbole",
+            "body": [
+              "<b>Quand</b> : pendant ton tour.",
+              "<b>Effet</b> : choisis un autre joueur. Il doit te donner 1 carte de sa main, <b>au choix de celui qui donne</b>. S'il n'a aucune carte, il ne se passe rien.",
+              "<b>En ligne</b> : le joueur visé a 15 secondes pour choisir la carte qu'il donne ; passé ce délai, une carte de sa main est tirée au hasard."
+            ]
+          },
+          "contrordre": {
+            "count": "4 ✦ / 5 sans symbole",
+            "body": [
+              "<b>Quand</b> : à n'importe quel moment, <b>même hors de ton tour</b>, tant que l'effet visé n'est pas encore appliqué.",
+              "<b>Effet</b> : annule l'action d'une autre carte ou d'une combinaison, comme si elle n'avait jamais été jouée. Les cartes annulées restent sur le Tas de cendres.",
+              "Un Contrordre peut être annulé par un autre Contrordre, qui peut l'être à son tour, et ainsi de suite. On compte les Contrordres posés : nombre impair, l'action est annulée ; nombre pair, elle s'applique.",
+              "Il peut viser une combinaison (Paire, Brelan), mais <b>pas</b> un Méga-Pétard ni un Coupe-Mèche.",
+              "<b>En ligne</b> : après chaque carte à effet ou combinaison, une fenêtre de 3 secondes s'ouvre pour poser un Contrordre (voir « Ce qui change en ligne »)."
+            ]
+          },
+          "camelotes": {
+            "name": "Camelotes",
+            "count": "5 modèles, 3 ✦ / 4 sans symbole par modèle",
+            "body": [
+              "<b>Effet</b> : aucun effet seules. Deux Camelotes identiques jouées ensemble forment une <b>Paire</b> (voir les combinaisons) qui te permet de prendre une carte au hasard dans la main d'un autre joueur."
+            ]
+          },
+          "fourre-tout": {
+            "count": "2 ✦ / 4 sans symbole",
+            "body": [
+              "<b>Effet</b> : joker de Camelote. Il remplace n'importe quel modèle de Camelote dans une Paire ou un Brelan. Il ne peut <b>pas</b> remplacer une carte à effet (Grand Chambard, Patate Chaude, etc.) et n'a aucun effet seul.",
+              "Une combinaison doit contenir au moins une vraie Camelote : deux Fourre-Tout seuls ne forment pas une Paire, mais deux Fourre-Tout et une Camelote forment un Brelan valide."
+            ]
+          }
+        }
+      },
+      "combos": {
+        "heading": "Les combinaisons",
+        "body": [
+          "Les combinaisons permettent de voler des cartes. Conseil : lis cette partie après une première partie.",
+          "<b>Règle commune.</b> Une combinaison se forme avec des cartes <b>portant le même nom</b>. Cela vaut pour presque toutes les cartes du paquet, pas seulement les Camelotes : deux Grand Chambard, deux Planques, et même deux Contrordres. Quand tu joues une combinaison, <b>on ignore l'effet écrit sur les cartes</b> : seul l'effet de la combinaison s'applique."
+        ],
+        "table": {
+          "head": ["Combinaison", "Cartes à jouer", "Effet"],
+          "rows": [
+            [
+              "<b>Paire</b>",
+              "2 cartes identiques",
+              "Choisis un autre joueur et prends une carte au hasard dans sa main, sans la voir."
+            ],
+            [
+              "<b>Brelan</b>",
+              "3 cartes identiques",
+              "Choisis un autre joueur et <b>nomme une carte</b> précise (par exemple : « Donne-moi un Coupe-Mèche »). S'il l'a, il doit te la donner. Sinon, tu n'obtiens rien."
+            ]
+          ]
+        },
+        "after": [
+          "Le <b>Coupe-Mèche ne peut jamais entrer dans une Paire ou un Brelan</b>. Toutes les autres cartes peuvent former une combinaison, <b>y compris le Contrordre</b> : une Paire de Contrordres jouée à ton tour vole une carte.",
+          "Le Fourre-Tout ne complète que les combinaisons de Camelotes, à condition qu'elles contiennent au moins une vraie Camelote.",
+          "Un Contrordre peut annuler une combinaison. Les cartes de la combinaison restent alors sur le Tas de cendres.",
+          "En ligne, pour un Brelan, tu nommes la carte dans la liste des sortes de cartes (le Méga-Pétard n'y figure pas : personne n'en a en main)."
+        ]
+      },
+      "online": {
+        "heading": "Ce qui change en ligne",
+        "body": [
+          "Les règles ci-dessus font foi. Pour jouer à distance, le jeu en ligne ajoute ceci :"
+        ],
+        "items": [
+          "<b>Mise en place automatique</b>, selon les tableaux ci-dessus ; le premier joueur est tiré au hasard.",
+          "<b>Fenêtre de Contrordre</b> : après chaque carte à effet ou combinaison jouée, une fenêtre de <b>3 secondes</b> s'ouvre pour tous les joueurs encore en jeu, avec un compte à rebours visible. Sa durée ne dépend jamais de qui détient un Contrordre. Elle se ferme plus tôt seulement si tous ceux qui peuvent réagir ont choisi « Laisser passer ». Un Contrordre posé rouvre une fenêtre de 3 secondes pour un contre-Contrordre, et ainsi de suite. L'effet s'applique (ou non, selon le nombre de Contrordres) quand la dernière fenêtre se ferme.",
+          "<b>Qui peut réagir</b> : tous les joueurs encore en jeu, sauf celui qui vient de poser la carte visée. On n'annule pas sa propre carte, mais on peut contrer, dans la fenêtre suivante, le Contrordre qui la vise.",
+          "<b>Tribut</b> : le joueur visé a <b>15 secondes</b> pour choisir la carte qu'il donne ; passé ce délai, une carte de sa main est tirée au hasard.",
+          "<b>Coupe-Mèche</b> : il se joue automatiquement quand tu pioches un Méga-Pétard. Tu choisis ensuite, <b>en secret</b>, la place du Méga-Pétard dans la Réserve (dessus, 2e, …, dessous), dans le temps de ton minuteur de tour ou en 30 secondes s'il n'y en a pas ; sinon, la place est tirée au hasard. Les autres voient seulement que tu as replacé un Méga-Pétard.",
+          "<b>Minuteur de tour</b> (aucun, 15, 30 ou 60 secondes, au choix de l'hôte) : quand il expire, un bot joue ce tour à ta place. Il est en pause pendant les fenêtres de Contrordre et le choix d'un Tribut. Une partie publique a toujours un minuteur.",
+          "<b>Colis Piégé</b> : il vise toujours un autre joueur, jamais toi-même.",
+          "<b>Informations publiques</b>, affichées en permanence : le nombre de cartes dans la Réserve, le nombre de cartes en main de chaque joueur, les tours qu'il reste à jouer au joueur actif, les joueurs éliminés et leur ordre d'élimination, la dernière carte du Tas de cendres. Les cartes vues avec la Longue-Vue ou la Main Habile, la carte reçue par Tribut ou par Paire et la place choisie pour un Méga-Pétard restent connues du seul joueur concerné.",
+          "<b>Quitter une partie en cours</b> : tu n'es pas éliminé. Ta place est gardée et un bot la joue ; tu peux la reprendre à tout moment avant la fin, depuis le même navigateur, avec le lien ou le code de la partie. Dans le salon d'attente, quitter libère ta place."
+        ]
+      },
+      "end": {
+        "heading": "Fin de partie",
+        "body": [
+          "La partie s'arrête quand il ne reste qu'un joueur : il gagne. Comme le paquet contient un Méga-Pétard de moins que le nombre de joueurs, il y a toujours exactement un survivant. Il n'y a pas de manches : on joue jusqu'au dernier survivant.",
+          "Un joueur éliminé alors qu'il devait encore jouer des tours (Patate Chaude, Colis Piégé) ne joue plus : <b>ses tours restants sont perdus</b>, et le joueur suivant joue un tour normal.",
+          "L'écran de fin montre le vainqueur et l'ordre d'élimination ; « Rejouer » permet d'en relancer une."
+        ]
+      },
+      "tips": {
+        "heading": "Conseils de jeu",
+        "items": [
+          "<b>Économise tes cartes au début.</b> Quand la Réserve est épaisse, le risque de piocher un Méga-Pétard est faible : garde tes Planques et tes Patates Chaudes pour la fin.",
+          "<b>Compte la Réserve.</b> Avec 3 Méga-Pétards dans 12 cartes, tu as 1 chance sur 4 à chaque pioche. Avec 1 dans 40, environ 1 sur 40.",
+          "<b>Observe les Coupe-Mèche.</b> Quand quelqu'un replace un Méga-Pétard, demande-toi où il a pu le glisser : sur le dessus, peut-être, pour le joueur suivant.",
+          "<b>Garde un Contrordre.</b> C'est ta seule défense hors de ton tour."
+        ]
+      },
+      "example": {
+        "heading": "Exemple de tour commenté",
+        "body": [
+          "C'est au tour de Camille. Le joueur précédent a hésité longtemps avant de piocher, et elle soupçonne qu'un Méga-Pétard a été replacé sur le dessus."
+        ],
+        "steps": [
+          "Camille joue une <b>Longue-Vue</b> et regarde les 3 premières cartes : la première est bien un Méga-Pétard.",
+          "Elle joue une <b>Patate Chaude</b> pour ne pas piocher et refiler 2 tours à Hugo, son voisin.",
+          "Hugo réplique aussitôt avec un <b>Contrordre</b> : la Patate Chaude est annulée. C'est toujours le tour de Camille, et elle devra piocher.",
+          "Camille joue un <b>Grand Chambard</b> et mélange la Réserve. Le Méga-Pétard est maintenant à un endroit inconnu.",
+          "Elle pioche la carte du dessus : c'est une Bobine de Fil. Elle respire, et son tour est fini."
+        ]
+      },
+      "special": {
+        "heading": "Cas particuliers",
+        "table": {
+          "head": ["Situation", "Règle"],
+          "rows": [
+            [
+              "Je dois jouer 2 tours et je pioche un Méga-Pétard au premier",
+              "Si je l'éteins avec un Coupe-Mèche, seul ce tour se termine. Je joue encore mon second tour."
+            ],
+            [
+              "Je dois jouer 2 tours et je joue une Planque",
+              "La Planque n'annule qu'un tour. Je joue encore le second."
+            ],
+            [
+              "Je joue un Contrordre sur un Méga-Pétard ou un Coupe-Mèche",
+              "Interdit : ces deux cartes ne peuvent pas être annulées."
+            ],
+            [
+              "Tribut ou Paire contre un joueur sans carte",
+              "Rien ne se passe. La carte jouée est perdue."
+            ],
+            [
+              "Brelan : le joueur visé n'a pas la carte nommée",
+              "Il le dit, et tu n'obtiens rien."
+            ],
+            [
+              "Joueur éliminé",
+              "Toute sa main va sur le Tas de cendres. Il ne peut plus jouer aucune carte, pas même un Contrordre sur l'action en cours, et on ne peut plus le cibler."
+            ],
+            [
+              "Joueur éliminé alors qu'il devait encore jouer des tours",
+              "Ses tours restants sont perdus. Le joueur suivant joue un tour normal."
+            ],
+            [
+              "Combien de cartes un joueur a-t-il en main ?",
+              "C'est une information publique : elle est affichée à côté de chaque joueur."
+            ],
+            [
+              "Deux Fourre-Tout sans Camelote",
+              "Ce n'est pas une Paire valide. En revanche, deux Fourre-Tout et une Camelote forment un Brelan valide."
+            ],
+            [
+              "Un Coupe-Mèche dans une combinaison",
+              "Impossible : le Coupe-Mèche ne sert qu'à éteindre un Méga-Pétard."
+            ],
+            [
+              "Je quitte une partie en cours",
+              "Je ne suis pas éliminé : un bot joue à ma place, et je peux revenir avant la fin avec le lien ou le code de la partie."
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "faq": {
+    "title": "Questions fréquentes sur Boom",
+    "intro": "Tout ce qu'il faut savoir pour jouer à Boom : lancer une partie, les règles, quelques conseils de stratégie, et ce que le site garde de toi.",
+    "categories": {
+      "play": {
+        "heading": "Jouer",
+        "items": [
+          {
+            "q": "Comment commencer une partie de Boom ?",
+            "a": "Ouvre Boom, choisis un pseudo et un avatar, puis clique sur « Jouer seul » pour affronter des bots, sur « Créer une partie privée » pour inviter tes amis, ou sur « Parties publiques » pour rejoindre des joueurs qui attendent."
+          },
+          {
+            "q": "Combien de joueurs peuvent jouer ensemble ?",
+            "a": "De 2 à 10. Une partie en ligne compte 6 places par défaut, que l'hôte peut régler de 2 à 10 ; il peut aussi compléter la table avec des bots. Une partie dure de 10 à 20 minutes environ."
+          },
+          {
+            "q": "Peut-on jouer seul ?",
+            "a": "Oui. En partie solo, tu joues contre 1 à 9 bots, sans attendre personne. Tu choisis leur nombre et le minuteur de tour avant de commencer, ou pas de minuteur du tout pour prendre ton temps."
+          },
+          {
+            "q": "Comment jouer avec des amis à distance ?",
+            "a": "Clique sur « Créer une partie privée » : un code de 6 caractères s'affiche, avec un bouton pour copier le lien. Envoie-le à tes amis ; ils rejoignent la partie depuis leur navigateur, où qu'ils soient. L'hôte lance la partie quand tout le monde est là."
+          },
+          {
+            "q": "Comment rejoindre une partie publique ?",
+            "a": "Ouvre « Parties publiques » : la liste montre les parties qui attendent des joueurs, avec leurs places et leur minuteur. Clique sur « Rejoindre ». Tu peux aussi créer ta propre partie publique : elle a toujours un minuteur de tour."
+          },
+          {
+            "q": "Que se passe-t-il si je quitte une partie en cours ?",
+            "a": "Tu n'es pas éliminé. Ta place est gardée et un bot la joue en attendant. Tu peux la reprendre à tout moment avant la fin, depuis le même navigateur, avec le lien ou le code de la partie ; l'accueil te propose aussi d'y retourner. Dans le salon d'attente, avant le début de la partie, quitter libère ta place."
+          },
+          {
+            "q": "Et si je perds la connexion ?",
+            "a": "Ta place est gardée. Si tu reviens dans la minute, tu reprends là où tu en étais ; sinon, un bot joue à ta place jusqu'à ton retour."
+          },
+          {
+            "q": "Peut-on reprendre une partie solo plus tard ?",
+            "a": "Oui. La partie solo en cours est gardée dans ton navigateur : l'accueil te propose de la reprendre là où tu l'avais laissée."
+          }
+        ]
+      },
+      "rules": {
+        "heading": "Règles",
+        "items": [
+          {
+            "q": "Comment gagne-t-on ?",
+            "a": "En étant le dernier joueur encore en jeu. Il y a toujours un Méga-Pétard de moins que de joueurs : tout le monde finit par sauter, sauf un."
+          },
+          {
+            "q": "Que se passe-t-il quand je pioche un Méga-Pétard ?",
+            "a": "Si tu as un Coupe-Mèche, il se joue tout seul et te sauve : tu choisis alors en secret où replacer le Méga-Pétard dans la Réserve. Sinon, tu es éliminé et toute ta main part sur le Tas de cendres. Chaque joueur commence la partie avec un Coupe-Mèche."
+          },
+          {
+            "q": "Comment marche le Contrordre en ligne ?",
+            "a": "Après chaque carte à effet ou combinaison, une fenêtre de 3 secondes s'ouvre pour tous les joueurs encore en jeu, sauf celui qui vient de jouer. Clique sur « Contrordre » pour annuler l'action, ou sur « Laisser passer ». Un Contrordre rouvre une fenêtre de 3 secondes pour un contre-Contrordre : avec un nombre impair de Contrordres, l'action est annulée ; avec un nombre pair, elle s'applique. On ne peut contrer ni un Méga-Pétard ni un Coupe-Mèche."
+          },
+          {
+            "q": "Quelles cartes peuvent former une Paire ou un Brelan ?",
+            "a": "Deux ou trois cartes du même nom, quelles qu'elles soient, sauf le Coupe-Mèche : deux Camelotes identiques, mais aussi deux Planques ou deux Contrordres. L'effet écrit sur les cartes est alors ignoré : une Paire vole une carte au hasard, un Brelan demande une carte précise. Le Fourre-Tout complète seulement une combinaison de Camelotes qui contient au moins une vraie Camelote."
+          },
+          {
+            "q": "Que se passe-t-il quand je dois jouer plusieurs tours ?",
+            "a": "Après une Patate Chaude ou un Colis Piégé, tu joues 2 tours d'affilée ; le nombre de tours qu'il te reste est affiché. Une Planque n'en évite qu'un. Si tu renvoies une Patate Chaude ou un Colis Piégé, ta cible joue 2 tours, plus ceux qu'il te restait à jouer après celui-ci. Si tu es éliminé avant de les avoir joués, ils sont perdus."
+          },
+          {
+            "q": "Combien de temps ai-je pour donner une carte au Tribut ?",
+            "a": "15 secondes. C'est toi qui choisis la carte que tu donnes ; passé ce délai, une carte de ta main est tirée au hasard."
+          }
+        ]
+      },
+      "strategy": {
+        "heading": "Stratégie",
+        "items": [
+          {
+            "q": "Quand jouer ses Planques et ses Patates Chaudes ?",
+            "a": "Plutôt tard. Au début, la Réserve est épaisse et le risque de piocher un Méga-Pétard est faible. Garde tes cartes d'esquive pour quand la Réserve s'amincit : le risque affiché en haut de l'écran t'aide à décider."
+          },
+          {
+            "q": "Comment savoir si un Méga-Pétard arrive ?",
+            "a": "Compte : le nombre de cartes de la Réserve et de Méga-Pétards restants est toujours affiché. La Longue-Vue et la Main Habile montrent le dessus de la Réserve. Un joueur qui vient de replacer un Méga-Pétard l'a peut-être mis sur le dessus pour son voisin : un Grand Chambard remet alors tout au hasard."
+          },
+          {
+            "q": "Faut-il garder un Contrordre ?",
+            "a": "Oui, si tu peux : c'est ta seule défense hors de ton tour, contre une Patate Chaude, un Colis Piégé ou un vol qui te vise."
+          }
+        ]
+      },
+      "app": {
+        "heading": "Application et données",
+        "items": [
+          {
+            "q": "Mes parties sont-elles enregistrées ?",
+            "a": "Non. Il n'y a ni compte ni base de données : une partie en ligne n'existe que dans la mémoire du serveur et disparaît quand elle se ferme (au plus 5 minutes après le départ du dernier joueur). Aucun historique n'est gardé. Seule ta partie solo en cours est gardée, dans ton navigateur, pour que tu puisses la reprendre."
+          },
+          {
+            "q": "Faut-il créer un compte ou installer quelque chose ?",
+            "a": "Non, rien d'obligatoire. Boom se joue dans le navigateur, sur ordinateur comme sur téléphone, en français, anglais, espagnol et italien. Si tu veux, tu peux l'installer comme une application : sur Android ou ordinateur, utilise le bouton « Installer l'application » de l'accueil (ou le menu de ton navigateur) ; sur iPhone et iPad, touche Partager puis « Sur l'écran d'accueil ». Ton pseudo et ton avatar restent dans ton navigateur."
+          },
+          {
+            "q": "Comment signaler un problème ou un pseudo ?",
+            "a": "Écris à l'adresse de contact indiquée dans les mentions légales, en donnant le code de la partie si besoin."
+          }
+        ]
+      }
+    }
+  },
+  "about": {
+    "title": "À propos de {site}",
+    "sections": {
+      "game": {
+        "heading": "Le jeu",
+        "body": [
+          "{site} est un jeu de cartes d'élimination pour 2 à 10 joueurs. Des apprentis artificiers piochent à tour de rôle dans une Réserve où se cachent des Méga-Pétards : à chacun d'éviter l'explosion, ou de la refiler aux autres. Le dernier encore en jeu gagne."
+        ],
+        "items": [
+          "Gratuit, sans publicité et sans compte.",
+          "<solo>Seul contre des bots</solo>, ou en ligne avec tes amis dans une partie privée (avec un code) ou <lobby>publique</lobby>.",
+          "Dans le navigateur, sur ordinateur comme sur téléphone, en français, anglais, espagnol et italien."
+        ],
+        "after": [
+          "Nouveau ? Commence par les <rules>règles du jeu</rules> ou les <faq>questions fréquentes</faq>."
+        ]
+      },
+      "team": {
+        "heading": "Qui est derrière",
+        "body": [
+          "{site} a été créé par <b>{editor}</b> : il en a écrit les règles, puis a conçu et développé le site.",
+          "Pour le retrouver : <website></website>, <github></github> et <linkedin></linkedin>.",
+          "Une idée, un bug, un retour ? Écris à <contactFeedback></contactFeedback>."
+        ]
+      },
+      "credits": {
+        "heading": "Crédits",
+        "body": [
+          "Merci aux auteurs des ressources libres utilisées par le site :"
+        ],
+        "items": [
+          "<b>Avatars</b> : <dicebear>DiceBear</dicebear> — style Notionists. <avatarsLicence></avatarsLicence>.",
+          "<b>Icônes</b> : <papicons>Papicons</papicons> par l'association Papillon, sous licence MIT.",
+          "<b>Polices</b> : <imFell>IM Fell English</imFell> et IM Fell English SC, par Igino Marini, sous licence <ofl>SIL Open Font License</ofl>."
+        ]
+      }
+    },
+    "credits": {
+      "avatarsLicence": "Visages de Zoish, licence CC0 1.0 (domaine public)"
+    }
+  },
+  "legal": {
+    "title": "Mentions légales",
+    "sections": {
+      "editor": {
+        "heading": "Éditeur du site",
+        "body": [
+          "Le site <b>{site}</b> ({url}) est édité par <b>{editor}</b>, personne physique agissant à titre non professionnel (article 6, III-2 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique).",
+          "Contact : <contact></contact>"
+        ]
+      },
+      "director": {
+        "heading": "Directeur de la publication",
+        "body": ["{editor}"]
+      },
+      "hosting": {
+        "heading": "Hébergement",
+        "body": [
+          "<b>{host}</b>, {location}, tél. {phone} — <hostLink>scaleway.com</hostLink>. Le serveur est situé en {region}."
+        ]
+      },
+      "ip": {
+        "heading": "Propriété intellectuelle",
+        "body": [
+          "Les règles du jeu, le code, les textes, les dessins des cartes et la conception du site sont la propriété de {editor}. Toute reproduction sans autorisation écrite est interdite.",
+          "Les avatars, les icônes et les polices restent la propriété de leurs auteurs et sont utilisés selon leurs licences : voir les <credits>crédits</credits>."
+        ]
+      },
+      "content": {
+        "heading": "Contenus publiés par les joueurs",
+        "body": [
+          "Les pseudos sont choisis par les joueurs eux-mêmes, sans contrôle préalable. L'éditeur n'en est pas l'auteur. Il retire promptement tout contenu manifestement illicite qui lui est signalé.",
+          "Pour signaler un pseudo : <contactReport></contactReport>, en indiquant le code de la partie."
+        ]
+      },
+      "data": {
+        "heading": "Données personnelles",
+        "body": [
+          "Le site n'utilise ni compte, ni cookie de suivi, ni outil de statistiques, ni publicité. Seul un cookie technique retient ta langue. Le détail des données traitées et de tes droits est dans la <privacy>politique de confidentialité</privacy>."
+        ]
+      }
+    }
+  },
+  "privacy": {
+    "title": "Politique de confidentialité",
+    "sections": {
+      "summary": {
+        "heading": "Ce qu'il faut retenir",
+        "items": [
+          "Pas de compte, pas de base de données, pas de cookie de suivi, pas de statistiques, pas de publicité. Le site ne te demande aucun e-mail : écrire à l'adresse de contact reste facultatif.",
+          "Ton pseudo et ton avatar sont gardés <b>dans ton navigateur</b>. Le serveur ne les garde qu'en mémoire, le temps de ta visite et de tes parties en ligne, sans les écrire nulle part.",
+          "Rien n'est vendu ni partagé à des fins commerciales."
+        ]
+      },
+      "controller": {
+        "heading": "Responsable du traitement",
+        "body": [
+          "{editor}, éditeur du site (voir les <legal>mentions légales</legal>). Contact : <contactPrivacy></contactPrivacy>"
+        ]
+      },
+      "data": {
+        "heading": "Quelles données, pourquoi, combien de temps",
+        "table": {
+          "head": ["Données", "Pourquoi", "Où et combien de temps"],
+          "rows": [
+            [
+              "Ton pseudo et ton avatar",
+              "Te retrouver d'une visite à l'autre",
+              "Dans ton navigateur (stockage local, <code>boom:profile</code>), jusqu'à ce que tu l'effaces"
+            ],
+            [
+              "Le thème que tu choisis",
+              "Afficher le site en clair ou en sombre, comme tu l'as choisi",
+              "Dans ton navigateur (stockage local, <code>boom:theme</code>), jusqu'à ce que tu l'effaces"
+            ],
+            [
+              "La langue que tu choisis",
+              "Afficher le site dans ta langue",
+              "Dans ton navigateur : un cookie technique (<code>NEXT_LOCALE</code>) d'un an au plus"
+            ],
+            [
+              "Ta partie solo en cours",
+              "La reprendre plus tard",
+              "Dans ton navigateur (stockage local, <code>boom:solo</code>), jusqu'à la fin de la partie ou ton élimination"
+            ],
+            [
+              "Un jeton de session",
+              "Te rendre ta place si ta connexion coupe ou si tu reviens dans une partie en cours",
+              "Dans ton navigateur (stockage local, <code>boom:token</code>), jusqu'à ce que tu l'effaces"
+            ],
+            [
+              "Ton choix de ne plus voir la proposition d'installer l'application",
+              "Ne pas te la proposer à nouveau",
+              "Dans ton navigateur (stockage local, <code>boom:installDismissed</code>), jusqu'à ce que tu l'effaces"
+            ],
+            [
+              "Les pages que tu as visitées, les fichiers du jeu, les icônes et les avatars (cache du service worker, pour que le jeu démarre plus vite et que la partie solo s'ouvre sans connexion)",
+              "Faire démarrer le jeu plus vite, et ouvrir une page déjà visitée sans connexion",
+              "Dans ton navigateur uniquement, jamais envoyés ailleurs, jusqu'à ce que tu effaces les données du site (réglages du navigateur)"
+            ],
+            [
+              "Pseudo, avatar et jeton de session, puis les coups joués pendant une partie en ligne",
+              "Te reconnaître, faire tourner la partie et l'afficher aux autres joueurs",
+              "Sur le serveur, en mémoire seulement : oubliés une minute après ta déconnexion si tu n'es dans aucune partie, sinon à la fermeture de la partie (au plus 5 minutes après le départ du dernier joueur), et dans tous les cas au redémarrage du serveur"
+            ],
+            [
+              "Adresse IP",
+              "Acheminer les connexions",
+              "Le jeu ne l'enregistre pas. Le serveur web peut la garder dans ses journaux techniques pour une durée limitée."
+            ],
+            [
+              "Ton adresse e-mail et le contenu de ton message, si tu écris à l'adresse de contact",
+              "Te répondre",
+              "Chez le fournisseur de messagerie de l'éditeur, le temps de traiter ta demande, puis un an au plus pour en assurer le suivi"
+            ]
+          ]
+        },
+        "after": [
+          "Choisis un pseudo plutôt que ton nom complet : il est visible des autres joueurs.",
+          "Les polices, les avatars et les dessins des cartes sont servis par le site lui-même : ton navigateur ne contacte aucun service tiers."
+        ]
+      },
+      "basis": {
+        "heading": "Base légale",
+        "items": [
+          "<b>Exécution du service</b> que tu demandes : faire une partie.",
+          "<b>Intérêt légitime</b> à faire fonctionner et protéger le site (journaux techniques du serveur) et à répondre aux messages envoyés à l'adresse de contact."
+        ],
+        "after": [
+          "Le stockage local et le cookie de langue servent uniquement au fonctionnement du site : ils ne demandent donc pas de consentement."
+        ]
+      },
+      "recipients": {
+        "heading": "Qui voit tes données",
+        "items": [
+          "Les autres joueurs de ta partie voient ton pseudo et ton avatar.",
+          "Dans une partie publique, la liste des parties affiche le pseudo et l'avatar de l'hôte.",
+          "L'hébergeur, {host}, fournit le serveur sur lequel tourne le site, situé en {region} : voir aussi sa <hostPrivacy>politique de confidentialité</hostPrivacy>."
+        ]
+      },
+      "rights": {
+        "heading": "Tes droits",
+        "body": [
+          "Tu peux demander l'accès, la rectification ou l'effacement de tes données, t'opposer à leur traitement ou en demander la limitation, en écrivant à <contactPrivacy></contactPrivacy>. Le site n'ayant ni compte ni base de données, il ne garde presque rien sur le serveur : l'essentiel est dans ton navigateur.",
+          "Les données gardées dans ton navigateur s'effacent depuis ses réglages (« effacer les données du site »).",
+          "Si tu estimes que tes droits ne sont pas respectés, tu peux adresser une réclamation à la <cnil>CNIL</cnil>."
+        ]
+      },
+      "minors": {
+        "heading": "Mineurs",
+        "body": [
+          "Le jeu ne demande aucune donnée d'identité. Si tu as moins de {age} ans, joue avec l'accord de tes parents."
+        ]
+      },
+      "security": {
+        "heading": "Sécurité",
+        "body": [
+          "Le site est servi uniquement en HTTPS. Le serveur limite le nombre d'actions par connexion et la taille des messages qu'il accepte."
+        ]
+      }
+    }
+  },
+  "terms": {
+    "title": "Conditions d'utilisation",
+    "sections": {
+      "purpose": {
+        "heading": "1. Objet",
+        "body": [
+          "Ces conditions encadrent l'utilisation du site {site}, édité par {editor} (voir les <legal>mentions légales</legal>). En jouant, tu les acceptes."
+        ]
+      },
+      "access": {
+        "heading": "2. Accès au jeu",
+        "items": [
+          "Le jeu est gratuit, sans publicité et sans compte.",
+          "Si tu as moins de {age} ans, joue avec l'accord de tes parents.",
+          "Le site est fourni « en l'état ». Il peut être interrompu, modifié ou arrêté à tout moment. Une partie en ligne en cours peut être perdue lors d'un redémarrage du serveur."
+        ]
+      },
+      "conduct": {
+        "heading": "3. Règles de conduite",
+        "body": ["Il est interdit :"],
+        "items": [
+          "de choisir un pseudo injurieux, haineux, discriminatoire, à caractère sexuel ou contraire à la loi ;",
+          "de se faire passer pour quelqu'un d'autre ;",
+          "de tricher, d'exploiter un bug ou d'automatiser des parties pour gêner les autres joueurs ;",
+          "de surcharger le service ou de tenter de contourner ses protections."
+        ]
+      },
+      "content": {
+        "heading": "4. Ton pseudo",
+        "body": [
+          "Tu restes responsable du pseudo que tu choisis et tu garantis qu'il respecte la loi et les droits des autres. L'éditeur peut exclure sans préavis un joueur qui ne respecte pas ces conditions."
+        ]
+      },
+      "report": {
+        "heading": "5. Signaler un problème",
+        "body": [
+          "Un pseudo ou un comportement à signaler, un bug à remonter : écris à <contactReport></contactReport> en donnant le code de la partie."
+        ]
+      },
+      "ip": {
+        "heading": "6. Propriété intellectuelle",
+        "body": [
+          "Les règles du jeu, le code, les dessins des cartes et la conception du site appartiennent à {editor}. Les avatars, les icônes et les polices appartiennent à leurs auteurs et sont utilisés selon leurs licences : voir les <credits>crédits</credits>."
+        ]
+      },
+      "liability": {
+        "heading": "7. Responsabilité",
+        "body": [
+          "L'éditeur ne peut être tenu responsable d'une interruption du service, de la perte d'une partie, ni des pseudos choisis par les joueurs, sauf s'il n'a pas retiré promptement un contenu manifestement illicite qui lui a été signalé."
+        ]
+      },
+      "data": {
+        "heading": "8. Données personnelles",
+        "body": ["Voir la <privacy>politique de confidentialité</privacy>."]
+      },
+      "law": {
+        "heading": "9. Modifications et droit applicable",
+        "body": [
+          "Ces conditions peuvent évoluer : la date de mise à jour est indiquée en haut de la page. Elles sont soumises au droit français. En cas de litige, une solution amiable sera recherchée avant toute action devant les tribunaux français compétents."
+        ]
+      }
+    }
+  },
+  "seo": {
+    "title": "Boom — jeu de cartes explosif en ligne et gratuit",
+    "description": "Jeu de cartes d'élimination en ligne, gratuit et sans compte : pioche, évite le Méga-Pétard et sois le dernier debout. De 2 à 10 joueurs, seul ou entre amis.",
+    "keywords": "jeu de cartes en ligne, jeu de cartes gratuit, jeu de cartes explosif, jeu de cartes multijoueur, jeu de cartes entre amis, jeu de cartes sans inscription, jeu d'élimination, jouer aux cartes en ligne, jeu de société en ligne, jeu de cartes contre des bots, Boom",
+    "ogAlt": "Boom : un Méga-Pétard dessiné à l'encre, mèche allumée, à côté du nom du jeu",
+    "breadcrumbHome": "Accueil",
+    "pages": {
+      "solo": "Joue à Boom seul contre 1 à 9 bots, sans compte et sans attendre. Ta partie en cours est gardée dans ton navigateur.",
+      "lobby": "Les parties publiques de Boom en attente de joueurs : rejoins-en une ou crée la tienne.",
+      "rules": "Les règles complètes de Boom : le matériel, la mise en place, un tour de jeu, chaque carte, les combinaisons et ce qui change en ligne.",
+      "faq": "Toutes les réponses sur Boom : lancer une partie seul ou entre amis, les règles, quelques conseils de stratégie et tes données.",
+      "about": "Boom, le jeu de cartes explosif en ligne, gratuit, sans publicité et sans compte : qui le fait, et les crédits.",
+      "legal": "Mentions légales du site Boom.",
+      "privacy": "Comment Boom traite tes données : pas de compte, pas de publicité, pas de traceur.",
+      "terms": "Conditions d'utilisation du jeu Boom."
+    },
+    "titles": {
+      "solo": "Jouer seul",
+      "lobby": "Parties publiques"
+    },
+    "game": {
+      "title": "Rejoins ma partie de {site} — code {code}",
+      "description": "On t'attend ! Clique pour rejoindre la partie : un jeu de cartes explosif en ligne, gratuit et sans compte, dans le navigateur.",
+      "invite": "Rejoins ma partie de {site}",
+      "alt": "Invitation à une partie de Boom, avec le code de la partie"
+    },
+    "home": {
+      "h1Sub": "Jeu de cartes explosif en ligne et gratuit",
+      "aboutTitle": "Boom, le jeu de cartes où le dernier debout gagne",
+      "aboutText": [
+        "Boom est un jeu de cartes d'élimination en ligne, gratuit et sans compte. Dans la Réserve se cachent des Méga-Pétards : à ton tour, tu joues autant de cartes que tu veux, puis tu pioches. Tombe sur un Méga-Pétard sans Coupe-Mèche pour l'éteindre, et tu sautes.",
+        "Pour t'en sortir, regarde le dessus de la Réserve, mélange-la, passe ton tour ou refile le danger à tes voisins. Joue seul contre des bots, crée une partie privée et partage son code avec tes amis, ou rejoins une partie publique, dans le navigateur, sur ordinateur, tablette ou téléphone."
+      ],
+      "featuresTitle": "Pourquoi jouer à Boom",
+      "features": [
+        "Gratuit, sans compte, sans téléchargement et sans publicité",
+        "De 2 à 10 joueurs : seul contre 1 à 9 bots, ou en ligne entre amis",
+        "Des parties rapides, de 10 à 20 minutes",
+        "En français, anglais, espagnol et italien, sur tous les écrans"
+      ],
+      "howTitle": "Comment jouer à Boom",
+      "steps": [
+        "Choisis un pseudo et un avatar.",
+        "Joue seul contre des bots, crée une partie privée et envoie son code à tes amis, ou rejoins une partie publique.",
+        "À ton tour, joue autant de cartes que tu veux pour voir, déplacer ou refiler le danger, puis pioche une carte.",
+        "Si tu pioches un Méga-Pétard, seul un Coupe-Mèche te sauve. Le dernier joueur encore en jeu gagne."
+      ],
+      "rulesLink": "Lire les règles complètes",
+      "faqTitle": "Questions fréquentes",
+      "faq": [
+        {
+          "q": "Qu'est-ce que Boom ?",
+          "a": "Boom est un jeu de cartes d'élimination en ligne et gratuit. Chacun pioche à son tour en évitant les Méga-Pétards cachés dans la Réserve ; celui qui en pioche un sans Coupe-Mèche est éliminé. Le dernier joueur encore en jeu gagne."
+        },
+        {
+          "q": "Faut-il créer un compte ou télécharger une application ?",
+          "a": "Non. Boom se joue directement dans le navigateur, sur ordinateur, tablette ou téléphone, sans compte, sans téléchargement et sans publicité. Il suffit de choisir un pseudo et un avatar."
+        },
+        {
+          "q": "À combien de joueurs peut-on jouer ?",
+          "a": "De 2 à 10 joueurs. Seul, tu joues contre 1 à 9 bots ; en ligne, l'hôte choisit le nombre de places et peut compléter la table avec des bots."
+        },
+        {
+          "q": "Comment jouer avec mes amis ?",
+          "a": "Clique sur « Créer une partie privée », puis envoie le code de 6 caractères ou le lien à tes amis. L'hôte lance la partie quand tout le monde est là."
+        },
+        {
+          "q": "Combien de temps dure une partie ?",
+          "a": "De 10 à 20 minutes environ. Il n'y a pas de manches : on joue jusqu'au dernier survivant."
+        }
+      ],
+      "faqLink": "Toutes les questions"
+    }
+  },
+  "install": {
+    "button": "Installer l'application",
+    "iosTitle": "Installe Boom sur ton écran d'accueil",
+    "iosText": "Joue en plein écran, comme avec une application :",
+    "shareStep": "touche Partager",
+    "homeStep": "puis « Sur l'écran d'accueil ».",
+    "moreMenu": "Sur iOS 26, Partager se trouve dans le menu « ••• » de Safari.",
+    "close": "Fermer"
   }
 }

@@ -15,18 +15,22 @@ describe("ProfileDialog", () => {
     expect(html.match(/type="radio"/g)).toHaveLength(12)
   })
 
-  it("shows the face number on each choice, not a shared initial", () => {
-    const glyphs = [...html.matchAll(/aria-label="Visage \d+"[^>]*>(\d+)</g)]
-    expect(glyphs.map((m) => m[1])).toEqual(
-      Array.from({ length: 12 }, (_, i) => String(i + 1)),
+  it("draws each face as an image named Visage N", () => {
+    const names = [...html.matchAll(/<img[^>]*alt="(Visage \d+)"/g)]
+    expect(names.map((m) => m[1])).toEqual(
+      Array.from({ length: 12 }, (_, i) => `Visage ${i + 1}`),
     )
+    expect(html.match(/src="\/avatars\/face-\d\d\.svg"/g)).toHaveLength(12)
   })
 
   it("limits the name to 20 characters", () => {
     expect(html).toContain('maxLength="20"')
   })
 
-  it("has no avatar credit before the drawn faces exist", () => {
-    expect(html).not.toContain("CC BY")
+  it("credits the faces under the grid, with their licence", () => {
+    expect(html).toContain("Notionists")
+    expect(html).toContain("Zoish")
+    expect(html).toContain("https://creativecommons.org/publicdomain/zero/1.0/")
+    expect(html).toContain("https://www.dicebear.com")
   })
 })

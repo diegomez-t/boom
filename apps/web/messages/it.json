@@ -1,15 +1,16 @@
 {
   "app": {
     "name": "Boom",
-    "description": "Le jeu de cartes où l'on s'élimine à coups de bombes."
+    "description": "Il gioco di carte in cui ci si elimina a colpi di bombe."
   },
   "profile": {
     "title": "Il mio profilo",
-    "name": "Soprannome",
+    "name": "Nickname",
     "avatar": "Avatar",
     "save": "Salva",
     "close": "Chiudi",
-    "setup": "Crea il mio profilo"
+    "setup": "Crea il mio profilo",
+    "avatarCredit": "Volti: <dicebear>DiceBear</dicebear>, stile <source>Notionists</source> di Zoish, licenza <licence>CC0 1.0</licence>."
   },
   "ink": {
     "close": "Chiudi",
@@ -18,457 +19,1319 @@
   },
   "site": {
     "footer": {
-      "play": "Gioca",
-      "home": "Home",
-      "solo": "Gioca da solo",
-      "lobby": "Partite pubbliche",
+      "label": "Pagine del sito",
+      "rules": "Regole",
+      "faq": "Domande frequenti",
+      "about": "Chi siamo",
+      "legal": "Note legali",
+      "privacy": "Privacy",
+      "terms": "Condizioni",
       "copyright": "© {year} {site}"
+    },
+    "prose": {
+      "updated": "Aggiornato il {date}",
+      "contactSoon": "indirizzo di contatto presto disponibile",
+      "mail": {
+        "contact": "Contatto",
+        "feedback": "Commento",
+        "report": "Segnalazione",
+        "privacy": "Dati personali"
+      }
+    },
+    "host": {
+      "location": "8 rue de la Ville l'Évêque, 75008 Parigi, Francia",
+      "phone": "+33 1 84 13 00 00",
+      "region": "Europa (Unione europea)"
     }
   },
   "settings": {
     "theme": {
-      "label": "Thème",
-      "system": "Système",
-      "light": "Clair",
-      "dark": "Sombre"
+      "label": "Tema",
+      "system": "Sistema",
+      "light": "Chiaro",
+      "dark": "Scuro"
     },
     "locale": {
-      "label": "Langue"
+      "label": "Lingua"
     }
   },
   "notFound": {
-    "title": "Page introuvable",
-    "text": "Cette page n'existe pas ou n'existe plus.",
-    "home": "Retour à l'accueil"
+    "title": "Pagina non trovata",
+    "text": "Questa pagina non esiste o non esiste più.",
+    "home": "Torna alla home"
   },
   "errors": {
-    "game-full": "La partie est complète.",
-    "game-started": "La partie a déjà commencé.",
-    "not-playing": "Tu ne participes plus à cette partie.",
-    "not-your-turn": "Ce n'est pas ton tour.",
-    "invalid-turn-state": "Cette action n'est pas possible maintenant.",
-    "too-few-players": "Il faut au moins 2 joueurs pour commencer.",
-    "too-many-players": "Il y a trop de joueurs dans cette partie.",
-    "player-not-found": "Joueur introuvable.",
-    "card-not-in-hand": "Cette carte n'est pas dans ta main.",
-    "invalid-combination": "Cette combinaison de cartes n'est pas valide.",
-    "invalid-target": "Cette cible n'est pas valide.",
-    "nothing-to-counter": "Il n'y a rien à contrer.",
-    "not-eligible": "Tu ne peux pas faire cela.",
-    "invalid-position": "Cette position n'est pas valide.",
-    "invalid-order": "Cet ordre n'est pas valide.",
-    "deadline-not-reached": "Le délai n'est pas encore écoulé.",
-    "invalid-payload": "Demande invalide.",
-    "rate-limited": "Trop de demandes, patiente un instant.",
-    "game-not-found": "Partie introuvable.",
-    "not-host": "Seul l'hôte peut faire cela.",
-    "not-in-game": "Tu n'es pas dans cette partie.",
-    "session-required": "Crée d'abord ton profil.",
-    "server-full": "Le serveur est complet, réessaie plus tard.",
-    "unknown": "Une erreur est survenue."
+    "game-full": "La partita è al completo.",
+    "game-started": "La partita è già cominciata.",
+    "not-playing": "Non partecipi più a questa partita.",
+    "not-your-turn": "Non è il tuo turno.",
+    "invalid-turn-state": "Questa azione non è possibile adesso.",
+    "too-few-players": "Servono almeno 2 giocatori per cominciare.",
+    "too-many-players": "Ci sono troppi giocatori in questa partita.",
+    "player-not-found": "Giocatore non trovato.",
+    "card-not-in-hand": "Questa carta non è nella tua mano.",
+    "invalid-combination": "Questa combinazione di carte non è valida.",
+    "invalid-target": "Questo bersaglio non è valido.",
+    "nothing-to-counter": "Non c'è niente da annullare.",
+    "not-eligible": "Non puoi farlo.",
+    "invalid-position": "Questa posizione non è valida.",
+    "invalid-order": "Questo ordine non è valido.",
+    "deadline-not-reached": "Il tempo non è ancora scaduto.",
+    "invalid-payload": "Richiesta non valida.",
+    "rate-limited": "Troppe richieste, aspetta un attimo.",
+    "game-not-found": "Partita non trovata.",
+    "not-host": "Solo l'host può farlo.",
+    "not-in-game": "Non sei in questa partita.",
+    "session-required": "Prima crea il tuo profilo.",
+    "server-full": "Il server è pieno, riprova più tardi.",
+    "unknown": "Si è verificato un errore."
   },
   "cards": {
-    "back": "Dos de carte",
+    "back": "Dorso della carta",
     "mega-petard": {
-      "name": "Méga-Pétard",
-      "effect": "Celui qui le pioche est éliminé, sauf s'il joue un Coupe-Mèche."
+      "name": "Megabomba",
+      "effect": "Chi la pesca è eliminato, a meno che non giochi un Tagliamiccia."
     },
     "coupe-meche": {
-      "name": "Coupe-Mèche",
-      "effect": "Te sauve d'un Méga-Pétard, que tu replaces en secret dans la Réserve."
+      "name": "Tagliamiccia",
+      "effect": "Ti salva da una Megabomba, che rimetti di nascosto nella Riserva."
     },
     "patate-chaude": {
-      "name": "Patate Chaude",
-      "effect": "Ton tour finit sans piocher et le joueur suivant joue 2 tours."
+      "name": "Patata Bollente",
+      "effect": "Il tuo turno finisce senza pescare e il giocatore successivo gioca 2 turni."
     },
     "colis-piege": {
-      "name": "Colis Piégé",
-      "effect": "Ton tour finit sans piocher et le joueur de ton choix joue 2 tours."
+      "name": "Pacco Bomba",
+      "effect": "Il tuo turno finisce senza pescare e il giocatore che scegli gioca 2 turni."
     },
     "planque": {
-      "name": "Planque",
-      "effect": "Ton tour finit sans piocher."
+      "name": "Nascondiglio",
+      "effect": "Il tuo turno finisce senza pescare."
     },
     "longue-vue": {
-      "name": "Longue-Vue",
-      "effect": "Regarde en secret les 3 premières cartes de la Réserve."
+      "name": "Cannocchiale",
+      "effect": "Guarda di nascosto le prime 3 carte della Riserva."
     },
     "main-habile": {
-      "name": "Main Habile",
-      "effect": "Regarde les 3 premières cartes de la Réserve et remets-les dans l'ordre de ton choix."
+      "name": "Mano Lesta",
+      "effect": "Guarda le prime 3 carte della Riserva e rimettile nell'ordine che preferisci."
     },
     "grand-chambard": {
-      "name": "Grand Chambard",
-      "effect": "Mélange toute la Réserve."
+      "name": "Gran Baraonda",
+      "effect": "Mescola tutta la Riserva."
     },
     "fond-de-caisse": {
-      "name": "Fond de Caisse",
-      "effect": "Finis ton tour en piochant la carte du dessous de la Réserve."
+      "name": "Fondo Cassa",
+      "effect": "Finisci il tuo turno pescando la carta in fondo alla Riserva."
     },
     "tribut": {
-      "name": "Tribut",
-      "effect": "Un joueur de ton choix te donne une carte, qu'il choisit."
+      "name": "Tributo",
+      "effect": "Un giocatore a tua scelta ti dà una carta, scelta da lui."
     },
     "contrordre": {
-      "name": "Contrordre",
-      "effect": "Annule l'action d'une carte ou d'une combinaison, même hors de ton tour."
+      "name": "Annullamento",
+      "effect": "Annulla l'azione di una carta o di una combinazione, anche fuori dal tuo turno."
     },
     "boulon-rouille": {
-      "name": "Boulon Rouillé",
-      "effect": "Aucun effet seul ; deux identiques forment une Paire qui vole une carte au hasard."
+      "name": "Bullone Arrugginito",
+      "effect": "Nessun effetto da solo; due uguali formano una Coppia che ruba una carta a caso."
     },
     "bobine-de-fil": {
-      "name": "Bobine de Fil",
-      "effect": "Aucun effet seule ; deux identiques forment une Paire qui vole une carte au hasard."
+      "name": "Cono di Filo",
+      "effect": "Nessun effetto da solo; due uguali formano una Coppia che ruba una carta a caso."
     },
     "allumette-mouillee": {
-      "name": "Allumette Mouillée",
-      "effect": "Aucun effet seule ; deux identiques forment une Paire qui vole une carte au hasard."
+      "name": "Fiammifero Bagnato",
+      "effect": "Nessun effetto da solo; due uguali formano una Coppia che ruba una carta a caso."
     },
     "bout-de-ficelle": {
-      "name": "Bout de Ficelle",
-      "effect": "Aucun effet seul ; deux identiques forment une Paire qui vole une carte au hasard."
+      "name": "Pezzo di Spago",
+      "effect": "Nessun effetto da solo; due uguali formano una Coppia che ruba una carta a caso."
     },
     "vieux-ressort": {
-      "name": "Vieux Ressort",
-      "effect": "Aucun effet seul ; deux identiques forment une Paire qui vole une carte au hasard."
+      "name": "Molla Vecchia",
+      "effect": "Nessun effetto da sola; due uguali formano una Coppia che ruba una carta a caso."
     },
     "fourre-tout": {
-      "name": "Fourre-Tout",
-      "effect": "Joker de Camelote : remplace n'importe quel modèle dans une Paire ou un Brelan."
+      "name": "Jolly",
+      "effect": "Jolly delle Cianfrusaglie: sostituisce qualsiasi modello in una Coppia o in un Tris."
     }
   },
   "game": {
     "header": {
       "logo": "Boom",
-      "reserve": "Réserve : {count, plural, =0 {aucune carte} one {# carte} other {# cartes}}",
-      "mega": "{count, plural, =0 {aucun Méga-Pétard} one {# Méga-Pétard} other {# Méga-Pétards}}",
-      "certain": "Méga-Pétard assuré",
-      "oneIn": "environ 1 chance sur {n}",
-      "percent": "risque : {p} %",
-      "short": "{count, plural, =0 {aucune carte} one {# carte} other {# cartes}}",
-      "menu": "Menu de la partie",
-      "leave": "Quitter la partie"
+      "reserve": "Riserva: {count, plural, =0 {nessuna carta} one {# carta} other {# carte}}",
+      "mega": "{count, plural, =0 {nessuna Megabomba} one {# Megabomba} other {# Megabombe}}",
+      "certain": "Megabomba sicura",
+      "oneIn": "circa 1 probabilità su {n}",
+      "percent": "rischio: {p}%",
+      "short": "{count, plural, =0 {nessuna carta} one {# carta} other {# carte}}",
+      "menu": "Menu della partita",
+      "leave": "Lascia la partita",
+      "riskLong": "{reserve} · <em>{mega}</em>",
+      "riskLongWith": "{reserve} · <em>{mega}</em> · {risk}",
+      "riskShort": "{short} · <em>{mega}</em>"
     },
     "opponents": {
-      "label": "Adversaires",
-      "cards": "{count, plural, =0 {aucune carte} one {# carte} other {# cartes}}",
-      "playing": "joue…",
-      "away": "absent · un bot joue",
-      "eliminated": "éliminé",
+      "label": "Avversari",
+      "cards": "{count, plural, =0 {nessuna carta} one {# carta} other {# carte}}",
+      "playing": "sta giocando…",
+      "away": "assente · gioca un bot",
+      "eliminated": "eliminato",
       "bot": "bot",
-      "host": "hôte",
-      "turns": "{count} tours"
+      "host": "host",
+      "turns": "{count} turni",
+      "alsoCards": " · {cards}"
     },
     "table": {
-      "label": "Table",
-      "reserve": "Réserve",
-      "ashes": "Tas de cendres",
-      "ashesShort": "Cendres",
-      "ashesEmpty": "Tas de cendres vide"
+      "label": "Tavolo",
+      "reserve": "Riserva",
+      "ashes": "Mucchio di Cenere",
+      "ashesShort": "Cenere",
+      "ashesEmpty": "Mucchio di Cenere vuoto"
     },
     "journal": {
-      "title": "Journal",
-      "empty": "La partie commence."
+      "title": "Diario",
+      "empty": "La partita comincia."
     },
     "hand": {
-      "label": "Ta main",
-      "count": "Ta main · {count, plural, =0 {aucune carte} one {# carte} other {# cartes}}"
+      "label": "La tua mano",
+      "count": "La tua mano · {count, plural, =0 {nessuna carta} one {# carta} other {# carte}}"
     },
     "out": {
-      "label": "Hors jeu",
-      "title": "Tu as sauté !",
-      "line": "Tu regardes la fin de la partie.",
-      "replay": "Rejouer",
-      "home": "Accueil"
+      "label": "Fuori gioco",
+      "title": "Ti è scoppiata in mano!",
+      "line": "Guardi la fine della partita.",
+      "replay": "Gioca ancora",
+      "home": "Home"
     },
     "turn": {
-      "mine": "Ton tour",
-      "mineTimed": "Ton tour · {time}",
-      "other": "Tour de {name}",
-      "over": "Partie terminée",
-      "mineOwed": "Ton tour · {owed} tours",
-      "mineOwedTimed": "Ton tour · {owed} tours · {time}"
+      "mine": "Il tuo turno",
+      "mineTimed": "Il tuo turno · {time}",
+      "other": "Turno di {name}",
+      "over": "Partita finita",
+      "mineOwed": "Il tuo turno · {owed} turni",
+      "mineOwedTimed": "Il tuo turno · {owed} turni · {time}"
     },
     "hint": {
-      "wait": "{name} joue…",
-      "choose": "Choisis des cartes à jouer, ou pioche pour finir ton tour.",
-      "pending": "Une action est en cours.",
-      "needsTarget": "Paire : tu prendras une carte au hasard au joueur de ton choix.",
-      "needsTargetAndName": "Brelan : tu demanderas la carte de ton choix au joueur de ton choix."
+      "wait": "{name} sta giocando…",
+      "choose": "Scegli le carte da giocare, oppure pesca per finire il turno.",
+      "pending": "C'è un'azione in corso.",
+      "needsTarget": "Coppia: prenderai una carta a caso al giocatore che scegli.",
+      "needsTargetAndName": "Tris: chiederai la carta che vuoi al giocatore che scegli."
     },
     "invalid": {
-      "coupe-meche": "Le Coupe-Mèche se joue seul, quand tu pioches un Méga-Pétard.",
-      "no-effect": "Seule, cette carte n'a aucun effet : il en faut deux identiques.",
-      "mixed": "Ces cartes ne forment pas une combinaison.",
-      "lone-contrordre": "Le Contrordre se joue pour annuler l'action d'un autre joueur.",
-      "too-many": "Une combinaison compte trois cartes au plus."
+      "coupe-meche": "Il Tagliamiccia si gioca da solo, quando peschi una Megabomba.",
+      "no-effect": "Da sola, questa carta non ha nessun effetto: ne servono due uguali.",
+      "mixed": "Queste carte non formano una combinazione.",
+      "lone-contrordre": "L'Annullamento si gioca per annullare l'azione di un altro giocatore.",
+      "too-many": "Una combinazione ha al massimo tre carte."
     },
     "actions": {
-      "label": "Actions",
-      "play": "Jouer",
-      "playCard": "Jouer {card}",
-      "playPair": "Jouer la Paire",
-      "playBrelan": "Jouer le Brelan",
-      "draw": "Piocher"
+      "label": "Azioni",
+      "play": "Gioca",
+      "playCard": "Gioca {card}",
+      "playPair": "Gioca la Coppia",
+      "playBrelan": "Gioca il Tris",
+      "draw": "Pesca"
     },
     "log": {
-      "you": "toi",
-      "someone": "quelqu'un",
+      "you": "te",
+      "someone": "qualcuno",
       "combo": {
-        "pair": "Paire",
-        "brelan": "Brelan"
+        "pair": "Coppia",
+        "brelan": "Tris"
       },
       "played": {
-        "other": "{name} joue {card}.",
-        "me": "Tu joues {card}."
+        "other": "{name} gioca {card}.",
+        "me": "Giochi {card}."
       },
       "playedOn": {
-        "other": "{name} joue {card} sur {target}.",
-        "me": "Tu joues {card} sur {target}."
+        "other": "{name} gioca {card} contro {target}.",
+        "me": "Giochi {card} contro {target}."
       },
       "pair": {
-        "other": "{name} joue une {card} sur {target}.",
-        "me": "Tu joues une {card} sur {target}."
+        "other": "{name} gioca una {card} contro {target}.",
+        "me": "Giochi una {card} contro {target}."
       },
       "brelan": {
-        "other": "{name} joue un {card} sur {target} et demande {named}.",
-        "me": "Tu joues un {card} sur {target} et demandes {named}."
+        "other": "{name} gioca un {card} contro {target} e chiede {named}.",
+        "me": "Giochi un {card} contro {target} e chiedi {named}."
       },
       "brelanUnnamed": {
-        "other": "{name} joue un {card} sur {target}.",
-        "me": "Tu joues un {card} sur {target}."
+        "other": "{name} gioca un {card} contro {target}.",
+        "me": "Giochi un {card} contro {target}."
       },
       "countered": {
-        "other": "{card} de {name}.",
-        "me": "Tu joues {card}."
+        "other": "{card} di {name}.",
+        "me": "Giochi {card}."
       },
-      "cancelled": "L'action est annulée.",
+      "cancelled": "L'azione è annullata.",
       "drew": {
-        "other": "{name} pioche une carte.",
-        "me": "Tu pioches une carte."
+        "other": "{name} pesca una carta.",
+        "me": "Peschi una carta."
       },
       "drewBottom": {
-        "other": "{name} pioche la carte du dessous de la Réserve.",
-        "me": "Tu pioches la carte du dessous de la Réserve."
+        "other": "{name} pesca la carta in fondo alla Riserva.",
+        "me": "Peschi la carta in fondo alla Riserva."
       },
       "defused": {
-        "other": "{name} a replacé un {card}.",
-        "me": "Tu as replacé un {card}."
+        "other": "{name} ha rimesso a posto una {card}.",
+        "me": "Hai rimesso a posto una {card}."
       },
       "exploded": {
-        "other": "{name} a sauté sur un {card}.",
-        "me": "Tu as sauté sur un {card}."
+        "other": "{name} salta in aria con una {card}.",
+        "me": "Salti in aria con una {card}."
       },
       "left": {
-        "other": "{name} a quitté la partie.",
-        "me": "Tu as quitté la partie."
+        "other": "{name} ha lasciato la partita.",
+        "me": "Hai lasciato la partita."
       },
       "shuffled": {
-        "other": "{name} mélange la Réserve.",
-        "me": "Tu mélanges la Réserve."
+        "other": "{name} mescola la Riserva.",
+        "me": "Mescoli la Riserva."
       },
       "turns": {
-        "other": "{name} doit jouer {owed} tours.",
-        "me": "Tu dois jouer {owed} tours."
+        "other": "{name} deve giocare {owed} turni.",
+        "me": "Devi giocare {owed} turni."
       },
       "taken": {
-        "other": "{to} prend une carte à {from}.",
-        "toMe": "Tu prends une carte à {from}.",
-        "fromMe": "{to} te prend une carte."
+        "other": "{to} prende una carta a {from}.",
+        "toMe": "Prendi una carta a {from}.",
+        "fromMe": "{to} ti prende una carta."
       },
       "takenCard": {
-        "other": "{to} prend {card} à {from}.",
-        "toMe": "Tu prends {card} à {from}.",
-        "fromMe": "{to} te prend {card}."
+        "other": "{to} prende {card} a {from}.",
+        "toMe": "Prendi {card} a {from}.",
+        "fromMe": "{to} ti prende {card}."
       },
-      "nothing": "Rien à prendre chez {from}.",
+      "nothing": "Niente da prendere a {from}.",
       "won": {
-        "other": "{name} gagne la partie !",
-        "me": "Tu gagnes la partie !"
+        "other": "{name} vince la partita!",
+        "me": "Vinci la partita!"
       }
     },
     "counter": {
-      "label": "Contrordre possible",
+      "label": "Annullamento possibile",
       "play": {
-        "other": "{name} joue {card}",
-        "me": "Tu joues {card}"
+        "other": "{name} gioca {card}",
+        "me": "Giochi {card}"
       },
       "playOn": {
-        "other": "{name} joue {card} sur {target}",
-        "me": "Tu joues {card} sur {target}"
+        "other": "{name} gioca {card} contro {target}",
+        "me": "Giochi {card} contro {target}"
       },
       "pair": {
-        "other": "{name} joue une {card} sur {target}",
-        "me": "Tu joues une {card} sur {target}"
+        "other": "{name} gioca una {card} contro {target}",
+        "me": "Giochi una {card} contro {target}"
       },
       "brelan": {
-        "other": "{name} joue un {card} sur {target} et demande {named}",
-        "me": "Tu joues un {card} sur {target} et demandes {named}"
+        "other": "{name} gioca un {card} contro {target} e chiede {named}",
+        "me": "Giochi un {card} contro {target} e chiedi {named}"
       },
       "sentence": "{play}.",
-      "withConsequence": "{play} : {consequence}.",
+      "withConsequence": "{play}: {consequence}.",
       "consequence": {
-        "turns": "tu devras jouer {owed} tours",
-        "tribut": "tu devras lui donner une carte de ton choix",
-        "pair": "une carte de ta main, prise au hasard, lui ira",
-        "brelan": "tu devras lui donner {named} si tu en as"
+        "turns": "dovrai giocare {owed} turni",
+        "tribut": "dovrai dargli una carta a tua scelta",
+        "pair": "una carta della tua mano, presa a caso, passerà nella sua mano",
+        "brelan": "dovrai dargli {named} se ce l'hai"
       },
       "cancelled": {
-        "other": "Contrordre de {name} : l'action sera annulée.",
-        "me": "Ton Contrordre annulera l'action."
+        "other": "Annullamento di {name}: l'azione non avverrà.",
+        "me": "Il tuo Annullamento fermerà l'azione."
       },
       "restored": {
-        "other": "Contrordre de {name} : l'action aura lieu.",
-        "me": "Ton Contrordre rétablit l'action."
+        "other": "Annullamento di {name}: l'azione avverrà.",
+        "me": "Il tuo Annullamento ripristina l'azione."
       },
-      "counter": "Contrordre",
-      "pass": "Laisser passer"
+      "counter": "Annullamento",
+      "pass": "Lascia passare"
     },
     "pick": {
-      "target": "Sur quel joueur ?",
-      "name": "Quelle carte demandes-tu ?",
-      "cards": "{count, plural, =0 {aucune carte} one {# carte} other {# cartes}}",
-      "cancel": "Annuler"
+      "target": "Contro quale giocatore?",
+      "name": "Quale carta chiedi?",
+      "cards": "{count, plural, =0 {nessuna carta} one {# carta} other {# carte}}",
+      "cancel": "Annulla"
     },
     "tribute": {
-      "title": "Tribut",
-      "prompt": "Choisis la carte à donner à {name}.",
-      "give": "Donner",
-      "waiting": "{from} choisit la carte à donner à {to}…",
-      "waitingMe": "{from} choisit la carte à te donner…"
+      "title": "Tributo",
+      "prompt": "Scegli la carta da dare a {name}.",
+      "give": "Dai",
+      "waiting": "{from} sceglie la carta da dare a {to}…",
+      "waitingMe": "{from} sceglie la carta da darti…"
     },
     "defuse": {
-      "title": "Où remets-tu le Méga-Pétard ?",
-      "position": "Place dans la Réserve",
-      "top": "dessus",
-      "middle": "milieu",
-      "bottom": "dessous",
-      "atTop": "Sur le dessus : ce sera la prochaine carte piochée",
-      "atBottom": "Tout en dessous",
-      "under": "Sous {count, plural, one {# carte} other {# cartes}}",
-      "place": "Replacer ici",
-      "waiting": "{name} choisit où replacer le Méga-Pétard…"
+      "title": "Dove rimetti la Megabomba?",
+      "position": "Posizione nella Riserva",
+      "top": "in cima",
+      "middle": "in mezzo",
+      "bottom": "in fondo",
+      "atTop": "In cima: sarà la prossima carta pescata",
+      "atBottom": "Proprio in fondo",
+      "under": "Sotto {count, plural, one {# carta} other {# carte}}",
+      "place": "Rimettila qui",
+      "waiting": "{name} sceglie dove rimettere la Megabomba…"
     },
     "reorder": {
-      "title": "Remets le dessus de la Réserve dans l'ordre",
-      "hint": "La carte du haut sera piochée la première.",
-      "top": "dessus",
-      "up": "Monter {card}",
-      "down": "Descendre {card}",
-      "confirm": "Valider l'ordre",
-      "waiting": "{name} remet le dessus de la Réserve dans l'ordre…"
+      "title": "Rimetti in ordine la cima della Riserva",
+      "hint": "La carta più in alto sarà pescata per prima.",
+      "top": "in cima",
+      "up": "Sposta su {card}",
+      "down": "Sposta giù {card}",
+      "confirm": "Conferma l'ordine",
+      "waiting": "{name} rimette in ordine la cima della Riserva…"
     },
     "peek": {
-      "title": "Le dessus de la Réserve",
-      "hint": "Toi seul les vois · la première sera piochée en premier"
+      "title": "La cima della Riserva",
+      "hint": "Le vedi solo tu · la prima sarà pescata per prima"
     },
     "timer": {
-      "left": "Encore {seconds, plural, one {# seconde} other {# secondes}}",
-      "turn": "Fin du tour dans {seconds, plural, one {# seconde} other {# secondes}}"
+      "left": "{seconds, plural, one {Ancora # secondo} other {Ancora # secondi}}",
+      "turn": "Fine del turno tra {seconds, plural, one {# secondo} other {# secondi}}"
     },
     "over": {
-      "title": "Partie terminée",
+      "title": "Partita finita",
       "winner": {
-        "other": "{name} gagne la partie !",
-        "me": "Tu gagnes la partie !"
+        "other": "{name} vince la partita!",
+        "me": "Vinci la partita!"
       },
-      "noWinner": "Personne ne gagne cette partie.",
-      "ranking": "Classement",
-      "you": "{name} (toi)",
-      "replay": "Rejouer",
-      "waitingHost": "En attente de l'hôte…",
-      "home": "Retour à l'accueil"
+      "noWinner": "Nessuno vince questa partita.",
+      "ranking": "Classifica",
+      "you": "{name} (tu)",
+      "replay": "Gioca ancora",
+      "waitingHost": "In attesa dell'host…",
+      "home": "Torna alla home"
     },
-    "heading": "Boom — partie en cours"
+    "heading": "Boom — partita in corso"
   },
   "home": {
     "title": "Boom",
-    "tagline": "Pioche, joue tes cartes et évite le Méga-Pétard : le dernier debout l'emporte.",
-    "solo": "Jouer seul",
-    "create": "Créer une partie privée",
-    "lobby": "Parties publiques",
-    "code": "Code de partie",
-    "codePlaceholder": "Ex. : K7MQ2P",
-    "join": "Rejoindre",
-    "codeInvalid": "Code invalide : 6 caractères.",
-    "resume": "Reprendre la partie en cours",
-    "resumeOnline": "En ligne · {code}",
-    "resumeSolo": "Partie solo"
+    "tagline": "Pesca, gioca le tue carte ed evita la Megabomba: l'ultimo rimasto in piedi vince.",
+    "solo": "Gioca da solo",
+    "create": "Crea una partita privata",
+    "lobby": "Partite pubbliche",
+    "code": "Codice della partita",
+    "codePlaceholder": "Es.: K7MQ2P",
+    "join": "Entra",
+    "codeInvalid": "Codice non valido: 6 caratteri.",
+    "resume": "Riprendi la partita in corso",
+    "resumeOnline": "Online · {code}",
+    "resumeSolo": "Partita in solitario",
+    "actions": "Modi di giocare"
   },
   "solo": {
-    "title": "Partie solo",
-    "back": "Retour à l'accueil",
-    "bots": "Nombre de bots",
-    "fewerBots": "Retirer un bot",
-    "moreBots": "Ajouter un bot",
-    "settings": "Réglages",
-    "start": "Commencer",
-    "newGame": "Nouvelle partie",
-    "resume": "Reprendre la partie",
-    "resumeHint": "Une partie solo est en cours."
+    "title": "Partita in solitario",
+    "back": "Torna alla home",
+    "bots": "Numero di bot",
+    "fewerBots": "Togli un bot",
+    "moreBots": "Aggiungi un bot",
+    "settings": "Impostazioni",
+    "start": "Inizia",
+    "newGame": "Nuova partita",
+    "resume": "Riprendi la partita",
+    "resumeHint": "C'è una partita in solitario in corso."
   },
   "lobby": {
-    "title": "Parties publiques",
-    "back": "Retour à l'accueil",
-    "empty": "Aucune partie publique en attente.",
-    "emptyHint": "Crée la tienne : elle apparaîtra ici pour tout le monde.",
-    "create": "Créer une partie publique",
-    "join": "Rejoindre",
-    "list": "Parties publiques en attente",
-    "players": "{count}/{max} joueurs",
-    "turn": "{seconds} s par tour",
-    "noLimit": "Sans minuteur",
-    "loading": "Recherche des parties…"
+    "title": "Partite pubbliche",
+    "back": "Torna alla home",
+    "empty": "Nessuna partita pubblica in attesa.",
+    "emptyHint": "Crea la tua: comparirà qui per tutti.",
+    "create": "Crea una partita pubblica",
+    "join": "Entra",
+    "list": "Partite pubbliche in attesa di giocatori",
+    "players": "{count}/{max} giocatori",
+    "turn": "{seconds} s per turno",
+    "noLimit": "Senza timer",
+    "loading": "Ricerca delle partite…"
   },
   "online": {
-    "reconnecting": "Reconnexion…",
+    "reconnecting": "Riconnessione…",
     "notFound": {
-      "title": "Partie introuvable",
-      "description": "La partie {code} n'existe pas ou a expiré.",
-      "lost": "La connexion à la partie {code} a été perdue.",
-      "home": "Retour à l'accueil"
+      "title": "Partita non trovata",
+      "description": "La partita {code} non esiste o è scaduta.",
+      "lost": "La connessione alla partita {code} si è interrotta.",
+      "home": "Torna alla home"
     },
     "share": {
-      "code": "Code",
-      "copy": "Copier le lien",
-      "copied": "Lien copié",
-      "failed": "Copie impossible"
+      "code": "Codice",
+      "copy": "Copia il link",
+      "copied": "Link copiato",
+      "failed": "Copia non riuscita"
     },
     "waiting": {
-      "title": "Salon",
-      "leave": "Quitter le salon",
-      "players": "Joueurs ({count}/{max})",
-      "host": "Hôte",
+      "title": "Sala d'attesa",
+      "leave": "Lascia la sala d'attesa",
+      "players": "Giocatori ({count}/{max})",
+      "host": "Host",
       "bot": "bot",
-      "addBot": "Ajouter un bot",
-      "removeBot": "Retirer {name}",
-      "settings": "Réglages",
-      "start": "Lancer la partie",
-      "needsTwo": "Il faut au moins 2 joueurs pour lancer la partie.",
-      "waitHost": "En attente de l'hôte…"
-    }
+      "addBot": "Aggiungi un bot",
+      "removeBot": "Togli {name}",
+      "settings": "Impostazioni",
+      "start": "Avvia la partita",
+      "needsTwo": "Servono almeno 2 giocatori per avviare la partita.",
+      "waitHost": "In attesa dell'host…"
+    },
+    "joining": "Connessione alla partita…"
   },
   "gameSettings": {
     "visibility": {
-      "label": "Visibilité",
-      "private": "Privée",
-      "public": "Publique"
+      "label": "Visibilità",
+      "private": "Privata",
+      "public": "Pubblica"
     },
-    "maxPlayers": "Places",
-    "fewerPlayers": "Une place de moins",
-    "morePlayers": "Une place de plus",
+    "maxPlayers": "Posti",
+    "fewerPlayers": "Un posto in meno",
+    "morePlayers": "Un posto in più",
     "turnDuration": {
-      "label": "Minuteur",
-      "none": "Aucun",
+      "label": "Timer",
+      "none": "Nessuno",
       "seconds": "{seconds} s",
-      "publicHint": "Une partie publique a toujours un minuteur."
+      "publicHint": "Una partita pubblica ha sempre un timer."
     }
   },
   "crash": {
-    "title": "Quelque chose a sauté",
-    "text": "La page a rencontré un problème. Tu peux réessayer ou revenir à l'accueil.",
-    "retry": "Réessayer",
-    "home": "Accueil"
+    "title": "Qualcosa è esploso",
+    "text": "La pagina ha avuto un problema. Puoi riprovare o tornare alla home.",
+    "retry": "Riprova",
+    "home": "Home"
+  },
+  "rules": {
+    "title": "Regole di {site}",
+    "intro": "<b>{site}</b> è un gioco di carte a eliminazione per 2-10 giocatori, dagli 8 anni in su, con partite da 10 a 20 minuti. Vince l'ultimo giocatore rimasto in gioco. Ecco le regole del gioco e, dopo, cosa cambia quando si gioca online.",
+    "sections": {
+      "overview": {
+        "heading": "Presentazione",
+        "body": [
+          "I giocatori sono apprendisti artificieri chiusi in un laboratorio di fuochi d'artificio nel caos più totale. Nella Riserva di materiale si nascondono <b>Megabombe</b> pronte a esplodere. Ognuno pesca al suo turno pregando di non trovarne una, e usa i suoi attrezzi e i suoi trucchi per evitare la catastrofe o rifilarla ai vicini.",
+          "Il principio in tre frasi:"
+        ],
+        "steps": [
+          "Al tuo turno, giochi tutte le carte che vuoi (o nessuna), poi peschi una carta.",
+          "Se peschi una Megabomba senza un Tagliamiccia per spegnerla, sei eliminato.",
+          "Tutte le altre carte servono a vedere, spostare, evitare o rifilare il pericolo."
+        ]
+      },
+      "vocabulary": {
+        "heading": "Vocabolario di base",
+        "table": {
+          "head": ["Termine", "Significato"],
+          "rows": [
+            [
+              "Riserva",
+              "Il mazzo comune da cui si pesca, coperto, al centro del tavolo"
+            ],
+            ["Mucchio di Cenere", "Gli scarti, scoperti, accanto alla Riserva"],
+            ["Megabomba", "La carta che elimina"],
+            ["Tagliamiccia", "L'unica carta che salva da una Megabomba"],
+            [
+              "Scintilla ✦",
+              "Piccolo simbolo stampato nell'angolo di alcune carte: serve solo a dividere il mazzo in base al numero di giocatori"
+            ],
+            [
+              "Cianfrusaglia",
+              "Carta senza effetto proprio, utile solo in combinazione"
+            ]
+          ]
+        }
+      },
+      "material": {
+        "heading": "Il materiale: 120 carte",
+        "body": [
+          "Il mazzo ha 120 carte: 9 Megabombe e altre 111 carte divise in due serie. La serie <b>✦ Scintilla</b> (44 carte) serve per le partite a 2 o 3 giocatori; la serie <b>senza simbolo</b> (67 carte) serve per le partite da 4 a 7 giocatori; da 8 a 10 giocatori, si mescolano le due."
+        ],
+        "table": {
+          "head": [
+            "Carta",
+            "Serie ✦ (2-3 giocatori)",
+            "Serie senza simbolo (4-7 giocatori)",
+            "Totale (8-10 giocatori)"
+          ],
+          "rows": [
+            ["Megabomba", "—", "—", "9 (nessun simbolo)"],
+            ["Tagliamiccia", "3", "7", "10"],
+            ["Patata Bollente", "2", "3", "5"],
+            ["Pacco Bomba", "2", "3", "5"],
+            ["Nascondiglio", "4", "6", "10"],
+            ["Cannocchiale", "3", "3", "6"],
+            ["Mano Lesta", "2", "4", "6"],
+            ["Gran Baraonda", "2", "4", "6"],
+            ["Fondo Cassa", "3", "4", "7"],
+            ["Tributo", "2", "4", "6"],
+            ["Annullamento", "4", "5", "9"],
+            [
+              "Cianfrusaglie (5 modelli)",
+              "3 per modello = 15",
+              "4 per modello = 20",
+              "35"
+            ],
+            ["Jolly", "2", "4", "6"],
+            [
+              "<b>Totale senza Megabombe</b>",
+              "<b>44</b>",
+              "<b>67</b>",
+              "<b>111</b>"
+            ],
+            ["<b>Totale del mazzo completo</b>", "—", "—", "<b>120</b>"]
+          ]
+        },
+        "after": [
+          "<b>Le Megabombe</b> non hanno nessun simbolo e non appartengono a nessuna serie. Qualunque sia il numero di giocatori, se ne mettono sempre <b>numero di giocatori − 1</b> (da 1 a 9) nella partita.",
+          "<b>I 5 modelli di Cianfrusaglie</b>: Bullone Arrugginito, Cono di Filo, Fiammifero Bagnato, Pezzo di Spago e Molla Vecchia. Ogni modello esiste in 3 copie ✦ e in 4 copie senza simbolo."
+        ]
+      },
+      "players": {
+        "heading": "In base al numero di giocatori",
+        "body": [
+          "Il numero di carte nella Riserva all'inizio della partita si calcola così: carte della serie usata, meno un Tagliamiccia per giocatore, meno 7 carte distribuite per giocatore, più le Megabombe aggiunte."
+        ],
+        "table": {
+          "head": [
+            "Giocatori",
+            "Serie usata",
+            "Megabombe aggiunte",
+            "Tagliamiccia rimasti nella Riserva",
+            "Carte nella Riserva all'inizio"
+          ],
+          "rows": [
+            ["2", "✦ (44)", "1", "1", "29"],
+            ["3", "✦ (44)", "2", "0", "22"],
+            ["4", "Senza simbolo (67)", "3", "3", "38"],
+            ["5", "Senza simbolo (67)", "4", "2", "31"],
+            ["6", "Senza simbolo (67)", "5", "1", "24"],
+            ["7", "Senza simbolo (67)", "6", "0", "17"],
+            ["8", "Entrambe (111)", "7", "2", "54"],
+            ["9", "Entrambe (111)", "8", "1", "47"],
+            ["10", "Entrambe (111)", "9", "0", "40"]
+          ]
+        }
+      },
+      "setup": {
+        "heading": "Preparazione",
+        "body": [
+          "Online, la preparazione è <b>automatica</b>. Segue questi passaggi:"
+        ],
+        "steps": [
+          "Le 9 Megabombe vengono messe da parte.",
+          "Si tiene la serie adatta al numero di giocatori: le carte ✦ con 2 o 3 giocatori, le carte senza simbolo da 4 a 7 giocatori, tutte le carte da 8 a 10 giocatori.",
+          "Ogni giocatore riceve un Tagliamiccia. Quelli che avanzano tornano nel mazzo.",
+          "Il mazzo viene mescolato e ogni giocatore riceve 7 carte, che tiene segrete. Così ognuno ha 8 carte in mano, tra cui un Tagliamiccia.",
+          "Si infilano nel mazzo tante Megabombe quanti sono i giocatori meno uno (5 giocatori: 4 Megabombe). Così tutti i giocatori tranne uno finiranno per saltare in aria.",
+          "Il mazzo viene mescolato e forma la Riserva, coperta. Il Mucchio di Cenere si forma accanto.",
+          "Il primo giocatore viene estratto a sorte, poi ognuno gioca al suo turno, sempre nello stesso ordine."
+        ],
+        "after": [
+          "Le mani vengono distribuite <b>prima</b> di aggiungere le Megabombe: nessuno comincia la partita con una Megabomba in mano.",
+          "Attorno a un tavolo vero, comincia il giocatore che ha acceso una candela più di recente (nel dubbio, il più giovane); online, decide il caso."
+        ]
+      },
+      "turn": {
+        "heading": "Un turno di gioco",
+        "body": [
+          "Un turno si riassume così: giocare carte o non giocare niente, poi pescare. Il turno finisce appena hai pescato."
+        ],
+        "steps": [
+          "<b>Agire (facoltativo).</b> Metti una carta della tua mano sul Mucchio di Cenere e applica il suo effetto. Una volta risolto l'effetto, puoi giocarne un'altra, e poi un'altra ancora, senza limiti. Puoi anche non giocare niente.",
+          "<b>Pescare (obbligatorio).</b> Finisci il turno prendendo la carta in cima alla Riserva. Se non è una Megabomba, il tuo turno è finito e tocca al giocatore successivo. Se è una Megabomba, la vedono tutti (vedi la carta Megabomba più sotto)."
+        ],
+        "after": [
+          "Alcune carte (Nascondiglio, Patata Bollente, Pacco Bomba) fanno finire il tuo turno <b>senza</b> che tu peschi. Il Fondo Cassa ti fa pescare la carta in fondo invece di quella in cima."
+        ]
+      },
+      "general": {
+        "heading": "Regole generali",
+        "items": [
+          "<b>Nessun limite di carte in mano</b>: puoi averne quante vuoi, o nessuna. Con la mano vuota, peschi alla fine del turno come al solito.",
+          "<b>La Riserva non si esaurisce mai</b>: ci sono sempre abbastanza Megabombe per eliminare tutti tranne uno prima della fine del mazzo.",
+          "<b>Contare è permesso</b>: il numero di carte della Riserva è sempre visibile, per valutare il rischio.",
+          "<b>Le carte giocate restano giocate</b>: una carta messa sul Mucchio di Cenere non torna mai in mano, anche se il suo effetto viene annullato."
+        ]
+      },
+      "cards": {
+        "heading": "Le carte una per una",
+        "body": [
+          "Ci sono 13 tipi di carte, tra cui le Cianfrusaglie in 5 modelli. Per ognuna: il numero di copie (serie ✦ / senza simbolo), quando si gioca e il suo effetto esatto."
+        ],
+        "entries": {
+          "mega-petard": {
+            "count": "9 carte, senza simbolo",
+            "body": [
+              "<b>Quando</b>: non si gioca mai di proposito; si rivela quando la si pesca.",
+              "<b>Effetto</b>: appena la peschi, la vedono tutti. Se hai un Tagliamiccia in mano, ti salva (vedi sotto). Altrimenti sei <b>eliminato</b>: tutta la tua mano e la Megabomba finiscono sul Mucchio di Cenere, e non giochi più in questa partita."
+            ]
+          },
+          "coupe-meche": {
+            "count": "3 ✦ / 7 senza simbolo",
+            "body": [
+              "<b>Quando</b>: solo subito dopo aver pescato una Megabomba.",
+              "<b>Effetto</b>: sfuggi all'eliminazione. Il Tagliamiccia finisce sul Mucchio di Cenere, poi rimetti la Megabomba <b>di nascosto</b> nella Riserva, dove vuoi: in cima, seconda, in mezzo, proprio in fondo… Non puoi guardare né riordinare le altre carte. Poi il tuo turno finisce.",
+              "<b>Online</b>: il Tagliamiccia si gioca da solo. Scegli la posizione della Megabomba entro il tempo del timer del tuo turno (30 secondi se non c'è); altrimenti viene estratta a sorte. Gli altri vedono solo che hai rimesso a posto una Megabomba.",
+              "È la carta più preziosa del gioco: tienila stretta, e cerca di procurartene altre."
+            ]
+          },
+          "patate-chaude": {
+            "count": "2 ✦ / 3 senza simbolo",
+            "body": [
+              "<b>Quando</b>: durante il tuo turno.",
+              "<b>Effetto</b>: il tuo turno finisce subito <b>senza pescare</b>, e il giocatore successivo deve giocare <b>2 turni di fila</b>. In ciascuno di questi turni gioca normalmente (carte o niente, poi pesca)."
+            ]
+          },
+          "colis-piege": {
+            "count": "2 ✦ / 3 senza simbolo",
+            "body": [
+              "<b>Quando</b>: durante il tuo turno.",
+              "<b>Effetto</b>: come la Patata Bollente, ma scegli <b>un qualsiasi altro giocatore</b>: è lui a giocare 2 turni di fila. Poi il gioco riprende da lui, nel senso abituale. I giocatori seduti tra voi due saltano il turno.",
+              "<b>Accumulo (Patata Bollente e Pacco Bomba)</b>: se il bersaglio gioca a sua volta una Patata Bollente o un Pacco Bomba durante uno dei suoi turni, il suo turno in corso si ferma. Il nuovo bersaglio deve giocare 2 turni, <b>più</b> i turni che il precedente non aveva ancora giocato. Esempio: devo giocare 2 turni e rifilo il pericolo già al primo; il mio bersaglio giocherà 3 turni (2 nuovi + 1 che mi restava). Se l'avessi rifilato al secondo turno, ne giocherebbe solo 2. Il carico può così salire a 4 turni o più."
+            ]
+          },
+          "planque": {
+            "count": "4 ✦ / 6 senza simbolo",
+            "body": [
+              "<b>Quando</b>: durante il tuo turno.",
+              "<b>Effetto</b>: il tuo turno finisce subito <b>senza pescare</b>. Se devi giocare più turni (Patata Bollente, Pacco Bomba), un Nascondiglio ne annulla <b>uno solo</b>: servono due Nascondigli per evitarli entrambi."
+            ]
+          },
+          "longue-vue": {
+            "count": "3 ✦ / 3 senza simbolo",
+            "body": [
+              "<b>Quando</b>: durante il tuo turno.",
+              "<b>Effetto</b>: guarda di nascosto le prime 3 carte della Riserva, senza cambiarne l'ordine né mostrarle. Il tuo turno continua."
+            ]
+          },
+          "main-habile": {
+            "count": "2 ✦ / 4 senza simbolo",
+            "body": [
+              "<b>Quando</b>: durante il tuo turno.",
+              "<b>Effetto</b>: guarda di nascosto le prime 3 carte della Riserva e rimettile coperte sulla Riserva <b>nell'ordine che vuoi</b>. Il tuo turno continua."
+            ]
+          },
+          "grand-chambard": {
+            "count": "2 ✦ / 4 senza simbolo",
+            "body": [
+              "<b>Quando</b>: durante il tuo turno.",
+              "<b>Effetto</b>: mescola tutta la Riserva. È l'ideale quando sai (o temi) che c'è una Megabomba in cima. Il tuo turno continua."
+            ]
+          },
+          "fond-de-caisse": {
+            "count": "3 ✦ / 4 senza simbolo",
+            "body": [
+              "<b>Quando</b>: durante il tuo turno.",
+              "<b>Effetto</b>: finisci il turno pescando la carta <b>in fondo</b> alla Riserva invece di quella in cima. Se è una Megabomba, valgono le regole normali."
+            ]
+          },
+          "tribut": {
+            "count": "2 ✦ / 4 senza simbolo",
+            "body": [
+              "<b>Quando</b>: durante il tuo turno.",
+              "<b>Effetto</b>: scegli un altro giocatore. Deve darti 1 carta della sua mano, <b>scelta da chi la dà</b>. Se non ha carte, non succede niente.",
+              "<b>Online</b>: il giocatore preso di mira ha 15 secondi per scegliere la carta da dare; scaduto il tempo, viene estratta a sorte una carta della sua mano."
+            ]
+          },
+          "contrordre": {
+            "count": "4 ✦ / 5 senza simbolo",
+            "body": [
+              "<b>Quando</b>: in qualsiasi momento, <b>anche fuori dal tuo turno</b>, finché l'effetto preso di mira non è ancora stato applicato.",
+              "<b>Effetto</b>: annulla l'azione di un'altra carta o di una combinazione, come se non fosse mai stata giocata. Le carte annullate restano sul Mucchio di Cenere.",
+              "Un Annullamento può essere annullato da un altro Annullamento, che a sua volta può essere annullato, e così via. Si contano gli Annullamenti giocati: se sono dispari, l'azione è annullata; se sono pari, si applica.",
+              "Può colpire una combinazione (Coppia, Tris), ma <b>non</b> una Megabomba né un Tagliamiccia.",
+              "<b>Online</b>: dopo ogni carta con effetto o combinazione, si apre una finestra di 3 secondi per giocare un Annullamento (vedi «Cosa cambia online»)."
+            ]
+          },
+          "camelotes": {
+            "name": "Cianfrusaglie",
+            "count": "5 modelli, 3 ✦ / 4 senza simbolo per modello",
+            "body": [
+              "<b>Effetto</b>: nessun effetto da sole. Due Cianfrusaglie uguali giocate insieme formano una <b>Coppia</b> (vedi le combinazioni), che ti permette di prendere una carta a caso dalla mano di un altro giocatore."
+            ]
+          },
+          "fourre-tout": {
+            "count": "2 ✦ / 4 senza simbolo",
+            "body": [
+              "<b>Effetto</b>: jolly delle Cianfrusaglie. Sostituisce qualsiasi modello di Cianfrusaglia in una Coppia o in un Tris. <b>Non</b> può sostituire una carta con effetto (Gran Baraonda, Patata Bollente, ecc.) e da solo non ha nessun effetto.",
+              "Una combinazione deve contenere almeno una vera Cianfrusaglia: due Jolly da soli non formano una Coppia, ma due Jolly e una Cianfrusaglia formano un Tris valido."
+            ]
+          }
+        }
+      },
+      "combos": {
+        "heading": "Le combinazioni",
+        "body": [
+          "Le combinazioni permettono di rubare carte. Consiglio: leggi questa parte dopo una prima partita.",
+          "<b>Regola comune.</b> Una combinazione si forma con carte <b>che hanno lo stesso nome</b>. Vale per quasi tutte le carte del mazzo, non solo per le Cianfrusaglie: due Gran Baraonda, due Nascondigli e persino due Annullamenti. Quando giochi una combinazione, <b>l'effetto scritto sulle carte viene ignorato</b>: si applica solo l'effetto della combinazione."
+        ],
+        "table": {
+          "head": ["Combinazione", "Carte da giocare", "Effetto"],
+          "rows": [
+            [
+              "<b>Coppia</b>",
+              "2 carte uguali",
+              "Scegli un altro giocatore e prendi una carta a caso dalla sua mano, senza guardarla."
+            ],
+            [
+              "<b>Tris</b>",
+              "3 carte uguali",
+              "Scegli un altro giocatore e <b>nomina una carta</b> precisa (per esempio: «Dammi un Tagliamiccia»). Se ce l'ha, deve dartela. Altrimenti non ottieni niente."
+            ]
+          ]
+        },
+        "after": [
+          "Il <b>Tagliamiccia non può mai entrare in una Coppia o in un Tris</b>. Tutte le altre carte possono formare una combinazione, <b>compreso l'Annullamento</b>: una Coppia di Annullamenti giocata al tuo turno ruba una carta.",
+          "Il Jolly completa solo le combinazioni di Cianfrusaglie, a patto che contengano almeno una vera Cianfrusaglia.",
+          "Un Annullamento può annullare una combinazione. Le carte della combinazione restano allora sul Mucchio di Cenere.",
+          "Online, per un Tris, nomini la carta dall'elenco dei tipi di carte (la Megabomba non c'è: nessuno ne ha una in mano)."
+        ]
+      },
+      "online": {
+        "heading": "Cosa cambia online",
+        "body": [
+          "Fanno fede le regole qui sopra. Per giocare a distanza, il gioco online aggiunge quanto segue:"
+        ],
+        "items": [
+          "<b>Preparazione automatica</b>, secondo le tabelle qui sopra; il primo giocatore viene estratto a sorte.",
+          "<b>Finestra di Annullamento</b>: dopo ogni carta con effetto o combinazione giocata, si apre una finestra di <b>3 secondi</b> per tutti i giocatori ancora in gioco, con un conto alla rovescia visibile. La sua durata non dipende mai da chi ha in mano un Annullamento. Si chiude prima solo se tutti quelli che possono reagire hanno scelto «Lascia passare». Un Annullamento giocato riapre una finestra di 3 secondi per un contro-Annullamento, e così via. L'effetto si applica (o no, a seconda del numero di Annullamenti) quando si chiude l'ultima finestra.",
+          "<b>Chi può reagire</b>: tutti i giocatori ancora in gioco, tranne chi ha appena giocato la carta presa di mira. Non si annulla la propria carta, ma si può contrastare, nella finestra successiva, l'Annullamento che la colpisce.",
+          "<b>Tributo</b>: il giocatore preso di mira ha <b>15 secondi</b> per scegliere la carta da dare; scaduto il tempo, viene estratta a sorte una carta della sua mano.",
+          "<b>Tagliamiccia</b>: si gioca automaticamente quando peschi una Megabomba. Poi scegli, <b>di nascosto</b>, la posizione della Megabomba nella Riserva (in cima, 2ª, …, in fondo), entro il tempo del timer del tuo turno o in 30 secondi se non c'è; altrimenti la posizione viene estratta a sorte. Gli altri vedono solo che hai rimesso a posto una Megabomba.",
+          "<b>Timer del turno</b> (nessuno, 15, 30 o 60 secondi, a scelta dell'host): quando scade, un bot gioca quel turno al posto tuo. Resta in pausa durante le finestre di Annullamento e la scelta di un Tributo. Una partita pubblica ha sempre un timer.",
+          "<b>Pacco Bomba</b>: colpisce sempre un altro giocatore, mai te stesso.",
+          "<b>Informazioni pubbliche</b>, sempre visibili: il numero di carte nella Riserva, il numero di carte in mano a ogni giocatore, i turni che restano da giocare al giocatore attivo, i giocatori eliminati e il loro ordine di eliminazione, l'ultima carta del Mucchio di Cenere. Le carte viste con il Cannocchiale o la Mano Lesta, la carta ricevuta con un Tributo o una Coppia e la posizione scelta per una Megabomba restano note solo al giocatore interessato.",
+          "<b>Lasciare una partita in corso</b>: non sei eliminato. Il tuo posto viene tenuto e lo gioca un bot; puoi riprenderlo in qualsiasi momento prima della fine, dallo stesso browser, con il link o il codice della partita. Nella sala d'attesa, uscire libera il tuo posto."
+        ]
+      },
+      "end": {
+        "heading": "Fine della partita",
+        "body": [
+          "La partita finisce quando resta un solo giocatore: è lui a vincere. Siccome il mazzo contiene una Megabomba in meno del numero di giocatori, c'è sempre esattamente un sopravvissuto. Non ci sono manche: si gioca fino all'ultimo sopravvissuto.",
+          "Un giocatore eliminato quando doveva ancora giocare dei turni (Patata Bollente, Pacco Bomba) non gioca più: <b>i suoi turni rimanenti sono persi</b>, e il giocatore successivo gioca un turno normale.",
+          "La schermata finale mostra il vincitore e l'ordine di eliminazione; «Gioca ancora» permette di ricominciare."
+        ]
+      },
+      "tips": {
+        "heading": "Consigli di gioco",
+        "items": [
+          "<b>Risparmia le carte all'inizio.</b> Quando la Riserva è alta, il rischio di pescare una Megabomba è basso: tieni i Nascondigli e le Patate Bollenti per la fine.",
+          "<b>Conta la Riserva.</b> Con 3 Megabombe in 12 carte, hai 1 probabilità su 4 a ogni pescata. Con 1 su 40, circa 1 su 40.",
+          "<b>Osserva i Tagliamiccia.</b> Quando qualcuno rimette a posto una Megabomba, chiediti dove può averla infilata: in cima, forse, per il giocatore successivo.",
+          "<b>Tieni un Annullamento.</b> È la tua unica difesa fuori dal tuo turno."
+        ]
+      },
+      "example": {
+        "heading": "Esempio di turno commentato",
+        "body": [
+          "È il turno di Camille. Il giocatore precedente ha esitato a lungo prima di pescare, e lei sospetta che abbia rimesso una Megabomba in cima."
+        ],
+        "steps": [
+          "Camille gioca un <b>Cannocchiale</b> e guarda le prime 3 carte: la prima è proprio una Megabomba.",
+          "Gioca una <b>Patata Bollente</b> per non pescare e rifilare 2 turni a Hugo, il suo vicino.",
+          "Hugo risponde subito con un <b>Annullamento</b>: la Patata Bollente è annullata. È ancora il turno di Camille, e dovrà pescare.",
+          "Camille gioca una <b>Gran Baraonda</b> e mescola la Riserva. Ora la Megabomba è in un punto sconosciuto.",
+          "Pesca la carta in cima: è un Cono di Filo. Tira un sospiro di sollievo, e il suo turno è finito."
+        ]
+      },
+      "special": {
+        "heading": "Casi particolari",
+        "table": {
+          "head": ["Situazione", "Regola"],
+          "rows": [
+            [
+              "Devo giocare 2 turni e pesco una Megabomba al primo",
+              "Se la spengo con un Tagliamiccia, finisce solo quel turno. Gioco ancora il secondo turno."
+            ],
+            [
+              "Devo giocare 2 turni e gioco un Nascondiglio",
+              "Il Nascondiglio annulla un solo turno. Gioco ancora il secondo."
+            ],
+            [
+              "Gioco un Annullamento contro una Megabomba o un Tagliamiccia",
+              "Vietato: queste due carte non possono essere annullate."
+            ],
+            [
+              "Tributo o Coppia contro un giocatore senza carte",
+              "Non succede niente. La carta giocata è persa."
+            ],
+            [
+              "Tris: il giocatore preso di mira non ha la carta nominata",
+              "Lo dice, e non ottieni niente."
+            ],
+            [
+              "Giocatore eliminato",
+              "Tutta la sua mano va sul Mucchio di Cenere. Non può più giocare nessuna carta, nemmeno un Annullamento contro l'azione in corso, e non può più essere preso di mira."
+            ],
+            [
+              "Giocatore eliminato quando doveva ancora giocare dei turni",
+              "I suoi turni rimanenti sono persi. Il giocatore successivo gioca un turno normale."
+            ],
+            [
+              "Quante carte ha in mano un giocatore?",
+              "È un'informazione pubblica: è mostrata accanto a ogni giocatore."
+            ],
+            [
+              "Due Jolly senza Cianfrusaglie",
+              "Non è una Coppia valida. Invece due Jolly e una Cianfrusaglia formano un Tris valido."
+            ],
+            [
+              "Un Tagliamiccia in una combinazione",
+              "Impossibile: il Tagliamiccia serve solo a spegnere una Megabomba."
+            ],
+            [
+              "Lascio una partita in corso",
+              "Non sono eliminato: un bot gioca al posto mio, e posso tornare prima della fine con il link o il codice della partita."
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "faq": {
+    "title": "Domande frequenti su Boom",
+    "intro": "Tutto quello che c'è da sapere per giocare a Boom: avviare una partita, le regole, qualche consiglio di strategia e cosa il sito conserva di te.",
+    "categories": {
+      "play": {
+        "heading": "Giocare",
+        "items": [
+          {
+            "q": "Come si comincia una partita di Boom?",
+            "a": "Apri Boom, scegli un nickname e un avatar, poi clicca su «Gioca da solo» per sfidare i bot, su «Crea una partita privata» per invitare i tuoi amici, o su «Partite pubbliche» per unirti a giocatori che aspettano."
+          },
+          {
+            "q": "Quanti giocatori possono giocare insieme?",
+            "a": "Da 2 a 10. Una partita online ha 6 posti di default, che l'host può regolare da 2 a 10; può anche completare il tavolo con dei bot. Una partita dura circa da 10 a 20 minuti."
+          },
+          {
+            "q": "Si può giocare da soli?",
+            "a": "Sì. In una partita in solitario, giochi contro 1-9 bot, senza aspettare nessuno. Prima di cominciare scegli quanti sono e il timer del turno, oppure nessun timer per prenderti il tuo tempo."
+          },
+          {
+            "q": "Come si gioca con gli amici a distanza?",
+            "a": "Clicca su «Crea una partita privata»: compare un codice di 6 caratteri, con un pulsante per copiare il link. Mandalo ai tuoi amici; entrano nella partita dal loro browser, ovunque siano. L'host avvia la partita quando ci sono tutti."
+          },
+          {
+            "q": "Come si entra in una partita pubblica?",
+            "a": "Apri «Partite pubbliche»: l'elenco mostra le partite in attesa di giocatori, con i loro posti e il loro timer. Clicca su «Entra». Puoi anche creare una tua partita pubblica: ha sempre un timer del turno."
+          },
+          {
+            "q": "Cosa succede se lascio una partita in corso?",
+            "a": "Non sei eliminato. Il tuo posto viene tenuto e nel frattempo lo gioca un bot. Puoi riprenderlo in qualsiasi momento prima della fine, dallo stesso browser, con il link o il codice della partita; anche la home ti propone di tornarci. Nella sala d'attesa, prima che la partita cominci, uscire libera il tuo posto."
+          },
+          {
+            "q": "E se perdo la connessione?",
+            "a": "Il tuo posto viene tenuto. Se torni entro un minuto, riprendi da dove eri rimasto; altrimenti un bot gioca al posto tuo finché non torni."
+          },
+          {
+            "q": "Si può riprendere una partita in solitario più tardi?",
+            "a": "Sì. La partita in solitario in corso viene conservata nel tuo browser: la home ti propone di riprenderla da dove l'avevi lasciata."
+          }
+        ]
+      },
+      "rules": {
+        "heading": "Regole",
+        "items": [
+          {
+            "q": "Come si vince?",
+            "a": "Restando l'ultimo giocatore ancora in gioco. C'è sempre una Megabomba in meno rispetto ai giocatori: tutti finiscono per saltare in aria, tranne uno."
+          },
+          {
+            "q": "Cosa succede quando pesco una Megabomba?",
+            "a": "Se hai un Tagliamiccia, si gioca da solo e ti salva: scegli allora di nascosto dove rimettere la Megabomba nella Riserva. Altrimenti sei eliminato e tutta la tua mano finisce sul Mucchio di Cenere. Ogni giocatore comincia la partita con un Tagliamiccia."
+          },
+          {
+            "q": "Come funziona l'Annullamento online?",
+            "a": "Dopo ogni carta con effetto o combinazione, si apre una finestra di 3 secondi per tutti i giocatori ancora in gioco, tranne chi ha appena giocato. Clicca su «Annullamento» per annullare l'azione, o su «Lascia passare». Un Annullamento riapre una finestra di 3 secondi per un contro-Annullamento: con un numero dispari di Annullamenti, l'azione è annullata; con un numero pari, si applica. Non si possono annullare né una Megabomba né un Tagliamiccia."
+          },
+          {
+            "q": "Quali carte possono formare una Coppia o un Tris?",
+            "a": "Due o tre carte con lo stesso nome, qualunque esse siano, tranne il Tagliamiccia: due Cianfrusaglie uguali, ma anche due Nascondigli o due Annullamenti. L'effetto scritto sulle carte viene allora ignorato: una Coppia ruba una carta a caso, un Tris chiede una carta precisa. Il Jolly completa solo una combinazione di Cianfrusaglie che contiene almeno una vera Cianfrusaglia."
+          },
+          {
+            "q": "Cosa succede quando devo giocare più turni?",
+            "a": "Dopo una Patata Bollente o un Pacco Bomba, giochi 2 turni di fila; il numero di turni che ti restano è mostrato. Un Nascondiglio ne evita solo uno. Se rifili a tua volta una Patata Bollente o un Pacco Bomba, il tuo bersaglio gioca 2 turni, più quelli che ti restavano da giocare dopo questo. Se vieni eliminato prima di averli giocati, sono persi."
+          },
+          {
+            "q": "Quanto tempo ho per dare una carta con il Tributo?",
+            "a": "15 secondi. Sei tu a scegliere la carta che dai; scaduto il tempo, viene estratta a sorte una carta della tua mano."
+          }
+        ]
+      },
+      "strategy": {
+        "heading": "Strategia",
+        "items": [
+          {
+            "q": "Quando giocare i Nascondigli e le Patate Bollenti?",
+            "a": "Meglio tardi. All'inizio la Riserva è alta e il rischio di pescare una Megabomba è basso. Tieni le carte per schivare per quando la Riserva si assottiglia: il rischio mostrato in cima allo schermo ti aiuta a decidere."
+          },
+          {
+            "q": "Come capire se sta arrivando una Megabomba?",
+            "a": "Conta: il numero di carte della Riserva e di Megabombe rimaste è sempre visibile. Il Cannocchiale e la Mano Lesta mostrano la cima della Riserva. Un giocatore che ha appena rimesso a posto una Megabomba forse l'ha messa in cima per il suo vicino: una Gran Baraonda rimette allora tutto al caso."
+          },
+          {
+            "q": "Conviene tenere un Annullamento?",
+            "a": "Sì, se puoi: è la tua unica difesa fuori dal tuo turno, contro una Patata Bollente, un Pacco Bomba o un furto che ti prende di mira."
+          }
+        ]
+      },
+      "app": {
+        "heading": "App e dati",
+        "items": [
+          {
+            "q": "Le mie partite vengono salvate?",
+            "a": "No. Non ci sono né account né database: una partita online esiste solo nella memoria del server e scompare quando si chiude (al massimo 5 minuti dopo l'uscita dell'ultimo giocatore). Non viene conservato nessuno storico. Solo la tua partita in solitario in corso viene conservata, nel tuo browser, perché tu possa riprenderla."
+          },
+          {
+            "q": "Bisogna creare un account o installare qualcosa?",
+            "a": "No, niente di obbligatorio. Boom si gioca nel browser, sia sul computer sia sul telefono, in francese, inglese, spagnolo e italiano. Se vuoi, puoi installarlo come un'app: su Android o sul computer, usa il pulsante «Installa l'app» della home (o il menu del tuo browser); su iPhone e iPad, tocca Condividi e poi «Aggiungi alla schermata Home». Il tuo nickname e il tuo avatar restano nel tuo browser."
+          },
+          {
+            "q": "Come segnalo un problema o un nickname?",
+            "a": "Scrivi all'indirizzo di contatto indicato nelle note legali, indicando il codice della partita se serve."
+          }
+        ]
+      }
+    }
+  },
+  "about": {
+    "title": "Informazioni su {site}",
+    "sections": {
+      "game": {
+        "heading": "Il gioco",
+        "body": [
+          "{site} è un gioco di carte a eliminazione per 2-10 giocatori. Degli apprendisti artificieri pescano a turno da una Riserva in cui si nascondono delle Megabombe: tocca a ognuno evitare l'esplosione, o rifilarla agli altri. Vince l'ultimo rimasto in gioco."
+        ],
+        "items": [
+          "Gratis, senza pubblicità e senza account.",
+          "<solo>Da solo contro i bot</solo>, oppure online con i tuoi amici in una partita privata (con un codice) o <lobby>pubblica</lobby>.",
+          "Nel browser, sia sul computer sia sul telefono, in francese, inglese, spagnolo e italiano."
+        ],
+        "after": [
+          "Sei nuovo? Comincia dalle <rules>regole del gioco</rules> o dalle <faq>domande frequenti</faq>."
+        ]
+      },
+      "team": {
+        "heading": "Chi c'è dietro",
+        "body": [
+          "{site} è stato creato da <b>{editor}</b>: ne ha scritto le regole, poi ha progettato e sviluppato il sito.",
+          "Per trovarlo: <website></website>, <github></github> e <linkedin></linkedin>.",
+          "Un'idea, un bug, un parere? Scrivi a <contactFeedback></contactFeedback>."
+        ]
+      },
+      "credits": {
+        "heading": "Crediti",
+        "body": ["Grazie agli autori delle risorse libere usate dal sito:"],
+        "items": [
+          "<b>Avatar</b>: <dicebear>DiceBear</dicebear> — stile Notionists. <avatarsLicence></avatarsLicence>.",
+          "<b>Icone</b>: <papicons>Papicons</papicons> dell'associazione Papillon, con licenza MIT.",
+          "<b>Font</b>: <imFell>IM Fell English</imFell> e IM Fell English SC, di Igino Marini, con licenza <ofl>SIL Open Font License</ofl>."
+        ]
+      }
+    },
+    "credits": {
+      "avatarsLicence": "Volti di Zoish, licenza CC0 1.0 (pubblico dominio)"
+    }
+  },
+  "legal": {
+    "title": "Note legali",
+    "sections": {
+      "editor": {
+        "heading": "Editore del sito",
+        "body": [
+          "Il sito <b>{site}</b> ({url}) è pubblicato da <b>{editor}</b>, persona fisica che agisce a titolo non professionale (articolo 6, III-2 della legge francese n. 2004-575 del 21 giugno 2004 per la fiducia nell'economia digitale).",
+          "Contatto: <contact></contact>"
+        ]
+      },
+      "director": {
+        "heading": "Direttore della pubblicazione",
+        "body": ["{editor}"]
+      },
+      "hosting": {
+        "heading": "Hosting",
+        "body": [
+          "<b>{host}</b>, {location}, tel. {phone} — <hostLink>scaleway.com</hostLink>. Il server si trova in {region}."
+        ]
+      },
+      "ip": {
+        "heading": "Proprietà intellettuale",
+        "body": [
+          "Le regole del gioco, il codice, i testi, i disegni delle carte e la progettazione del sito sono di proprietà di {editor}. È vietata qualsiasi riproduzione senza autorizzazione scritta.",
+          "Gli avatar, le icone e i font restano di proprietà dei rispettivi autori e sono usati secondo le loro licenze: vedi i <credits>crediti</credits>."
+        ]
+      },
+      "content": {
+        "heading": "Contenuti pubblicati dai giocatori",
+        "body": [
+          "I nickname sono scelti dai giocatori stessi, senza controllo preventivo. L'editore non ne è l'autore. Rimuove tempestivamente qualsiasi contenuto manifestamente illecito che gli venga segnalato.",
+          "Per segnalare un nickname: <contactReport></contactReport>, indicando il codice della partita."
+        ]
+      },
+      "data": {
+        "heading": "Dati personali",
+        "body": [
+          "Il sito non usa né account, né cookie di tracciamento, né strumenti di statistica, né pubblicità. Solo un cookie tecnico ricorda la tua lingua. Il dettaglio dei dati trattati e dei tuoi diritti si trova nella pagina <privacy>Informativa sulla privacy</privacy>."
+        ]
+      }
+    }
+  },
+  "privacy": {
+    "title": "Informativa sulla privacy",
+    "sections": {
+      "summary": {
+        "heading": "In breve",
+        "items": [
+          "Niente account, niente database, niente cookie di tracciamento, niente statistiche, niente pubblicità. Il sito non ti chiede nessun indirizzo e-mail: scrivere all'indirizzo di contatto è facoltativo.",
+          "Il tuo nickname e il tuo avatar sono conservati <b>nel tuo browser</b>. Il server li tiene solo in memoria, per la durata della tua visita e delle tue partite online, senza scriverli da nessuna parte.",
+          "Niente viene venduto né condiviso a fini commerciali."
+        ]
+      },
+      "controller": {
+        "heading": "Titolare del trattamento",
+        "body": [
+          "{editor}, editore del sito (vedi le <legal>note legali</legal>). Contatto: <contactPrivacy></contactPrivacy>"
+        ]
+      },
+      "data": {
+        "heading": "Quali dati, perché, per quanto tempo",
+        "table": {
+          "head": ["Dati", "Perché", "Dove e per quanto tempo"],
+          "rows": [
+            [
+              "Il tuo nickname e il tuo avatar",
+              "Riconoscerti da una visita all'altra",
+              "Nel tuo browser (archiviazione locale, <code>boom:profile</code>), finché non lo cancelli"
+            ],
+            [
+              "Il tema che scegli",
+              "Mostrare il sito chiaro o scuro, come hai scelto",
+              "Nel tuo browser (archiviazione locale, <code>boom:theme</code>), finché non lo cancelli"
+            ],
+            [
+              "La lingua che scegli",
+              "Mostrare il sito nella tua lingua",
+              "Nel tuo browser: un cookie tecnico (<code>NEXT_LOCALE</code>) di un anno al massimo"
+            ],
+            [
+              "La tua partita in solitario in corso",
+              "Riprenderla più tardi",
+              "Nel tuo browser (archiviazione locale, <code>boom:solo</code>), fino alla fine della partita o alla tua eliminazione"
+            ],
+            [
+              "Un token di sessione",
+              "Ridarti il tuo posto se la connessione cade o se torni in una partita in corso",
+              "Nel tuo browser (archiviazione locale, <code>boom:token</code>), finché non lo cancelli"
+            ],
+            [
+              "La tua scelta di non vedere più la proposta di installare l'app",
+              "Non proportela di nuovo",
+              "Nel tuo browser (archiviazione locale, <code>boom:installDismissed</code>), finché non lo cancelli"
+            ],
+            [
+              "Le pagine che hai visitato, i file del gioco, le icone e gli avatar (cache del service worker, perché il gioco si avvii più in fretta e la partita in solitario si apra senza connessione)",
+              "Far avviare il gioco più in fretta e aprire senza connessione una pagina già visitata",
+              "Solo nel tuo browser, mai inviati altrove, finché non cancelli i dati del sito (impostazioni del browser)"
+            ],
+            [
+              "Nickname, avatar e token di sessione, poi le mosse giocate durante una partita online",
+              "Riconoscerti, far funzionare la partita e mostrarla agli altri giocatori",
+              "Sul server, solo in memoria: dimenticati un minuto dopo la tua disconnessione se non sei in nessuna partita, altrimenti alla chiusura della partita (al massimo 5 minuti dopo l'uscita dell'ultimo giocatore), e in ogni caso al riavvio del server"
+            ],
+            [
+              "Indirizzo IP",
+              "Instradare le connessioni",
+              "Il gioco non lo registra. Il server web può conservarlo nei suoi log tecnici per un periodo limitato."
+            ],
+            [
+              "Il tuo indirizzo e-mail e il contenuto del tuo messaggio, se scrivi all'indirizzo di contatto",
+              "Risponderti",
+              "Presso il fornitore di posta dell'editore, finché la tua richiesta non è stata gestita, poi per un anno al massimo per il seguito"
+            ]
+          ]
+        },
+        "after": [
+          "Scegli un nickname invece del tuo nome completo: è visibile agli altri giocatori.",
+          "I font, gli avatar e i disegni delle carte sono serviti dal sito stesso: il tuo browser non contatta nessun servizio di terzi."
+        ]
+      },
+      "basis": {
+        "heading": "Base giuridica",
+        "items": [
+          "<b>Esecuzione del servizio</b> che richiedi: giocare una partita.",
+          "<b>Legittimo interesse</b> a far funzionare e proteggere il sito (log tecnici del server) e a rispondere ai messaggi inviati all'indirizzo di contatto."
+        ],
+        "after": [
+          "L'archiviazione locale e il cookie della lingua servono solo al funzionamento del sito: per questo non richiedono il consenso."
+        ]
+      },
+      "recipients": {
+        "heading": "Chi vede i tuoi dati",
+        "items": [
+          "Gli altri giocatori della tua partita vedono il tuo nickname e il tuo avatar.",
+          "In una partita pubblica, l'elenco delle partite mostra il nickname e l'avatar dell'host.",
+          "Il fornitore di hosting, {host}, fornisce il server su cui gira il sito, situato in {region}: vedi anche la sua <hostPrivacy>informativa sulla privacy</hostPrivacy>."
+        ]
+      },
+      "rights": {
+        "heading": "I tuoi diritti",
+        "body": [
+          "Puoi chiedere l'accesso, la rettifica o la cancellazione dei tuoi dati, opporti al loro trattamento o chiederne la limitazione, scrivendo a <contactPrivacy></contactPrivacy>. Poiché il sito non ha né account né database, non conserva quasi niente sul server: l'essenziale è nel tuo browser.",
+          "I dati conservati nel tuo browser si cancellano dalle sue impostazioni («cancella i dati del sito»).",
+          "Se ritieni che i tuoi diritti non siano rispettati, puoi presentare un reclamo alla <cnil>CNIL</cnil> (l'autorità francese per la protezione dei dati)."
+        ]
+      },
+      "minors": {
+        "heading": "Minori",
+        "body": [
+          "Il gioco non chiede nessun dato identificativo. Se hai meno di {age} anni, gioca con il permesso dei tuoi genitori."
+        ]
+      },
+      "security": {
+        "heading": "Sicurezza",
+        "body": [
+          "Il sito è servito solo in HTTPS. Il server limita il numero di azioni per connessione e la dimensione dei messaggi che accetta."
+        ]
+      }
+    }
+  },
+  "terms": {
+    "title": "Condizioni d'uso",
+    "sections": {
+      "purpose": {
+        "heading": "1. Oggetto",
+        "body": [
+          "Queste condizioni regolano l'uso del sito {site}, pubblicato da {editor} (vedi le <legal>note legali</legal>). Giocando, le accetti."
+        ]
+      },
+      "access": {
+        "heading": "2. Accesso al gioco",
+        "items": [
+          "Il gioco è gratuito, senza pubblicità e senza account.",
+          "Se hai meno di {age} anni, gioca con il permesso dei tuoi genitori.",
+          "Il sito è fornito «così com'è». Può essere interrotto, modificato o chiuso in qualsiasi momento. Una partita online in corso può andare persa durante un riavvio del server."
+        ]
+      },
+      "conduct": {
+        "heading": "3. Regole di comportamento",
+        "body": ["È vietato:"],
+        "items": [
+          "scegliere un nickname offensivo, che inciti all'odio, discriminatorio, a sfondo sessuale o contrario alla legge;",
+          "spacciarsi per qualcun altro;",
+          "barare, sfruttare un bug o automatizzare partite per disturbare gli altri giocatori;",
+          "sovraccaricare il servizio o tentare di aggirarne le protezioni."
+        ]
+      },
+      "content": {
+        "heading": "4. Il tuo nickname",
+        "body": [
+          "Resti responsabile del nickname che scegli e garantisci che rispetti la legge e i diritti degli altri. L'editore può escludere senza preavviso un giocatore che non rispetta queste condizioni."
+        ]
+      },
+      "report": {
+        "heading": "5. Segnalare un problema",
+        "body": [
+          "Un nickname o un comportamento da segnalare, un bug da comunicare: scrivi a <contactReport></contactReport> indicando il codice della partita."
+        ]
+      },
+      "ip": {
+        "heading": "6. Proprietà intellettuale",
+        "body": [
+          "Le regole del gioco, il codice, i disegni delle carte e la progettazione del sito appartengono a {editor}. Gli avatar, le icone e i font appartengono ai rispettivi autori e sono usati secondo le loro licenze: vedi i <credits>crediti</credits>."
+        ]
+      },
+      "liability": {
+        "heading": "7. Responsabilità",
+        "body": [
+          "L'editore non può essere ritenuto responsabile di un'interruzione del servizio, della perdita di una partita, né dei nickname scelti dai giocatori, salvo se non ha rimosso tempestivamente un contenuto manifestamente illecito che gli è stato segnalato."
+        ]
+      },
+      "data": {
+        "heading": "8. Dati personali",
+        "body": ["Vedi la pagina <privacy>Informativa sulla privacy</privacy>."]
+      },
+      "law": {
+        "heading": "9. Modifiche e legge applicabile",
+        "body": [
+          "Queste condizioni possono cambiare: la data di aggiornamento è indicata in cima alla pagina. Sono regolate dalla legge francese. In caso di controversia, si cercherà una soluzione amichevole prima di qualsiasi azione davanti ai tribunali francesi competenti."
+        ]
+      }
+    }
+  },
+  "seo": {
+    "title": "Boom — gioco di carte esplosivo online e gratis",
+    "description": "Gioco di carte a eliminazione online, gratis e senza account: pesca, evita la Megabomba e resta l'ultimo in piedi. Da 2 a 10 giocatori, da solo o con gli amici.",
+    "keywords": "gioco di carte online, gioco di carte gratis, gioco di carte esplosivo, gioco di carte multigiocatore, gioco di carte con amici, gioco di carte senza registrazione, gioco a eliminazione, giocare a carte online, gioco da tavolo online, gioco di carte contro bot, Boom",
+    "ogAlt": "Boom: una Megabomba disegnata a inchiostro, con la miccia accesa, accanto al nome del gioco",
+    "breadcrumbHome": "Home",
+    "pages": {
+      "solo": "Gioca a Boom da solo contro 1-9 bot, senza account e senza attese. La tua partita in corso viene conservata nel tuo browser.",
+      "lobby": "Le partite pubbliche di Boom in attesa di giocatori: entra in una o crea la tua.",
+      "rules": "Le regole complete di Boom: il materiale, la preparazione, un turno di gioco, ogni carta, le combinazioni e cosa cambia online.",
+      "faq": "Tutte le risposte su Boom: avviare una partita da solo o con gli amici, le regole, qualche consiglio di strategia e i tuoi dati.",
+      "about": "Boom, il gioco di carte esplosivo online, gratis, senza pubblicità e senza account: chi lo fa, e i crediti.",
+      "legal": "Note legali del sito Boom.",
+      "privacy": "Come Boom tratta i tuoi dati: niente account, niente pubblicità, niente tracker.",
+      "terms": "Condizioni d'uso del gioco Boom."
+    },
+    "titles": {
+      "solo": "Gioca da solo",
+      "lobby": "Partite pubbliche"
+    },
+    "game": {
+      "title": "Unisciti alla mia partita di {site} — codice {code}",
+      "description": "Ti aspettiamo! Clicca per entrare nella partita: un gioco di carte esplosivo online, gratis e senza account, nel browser.",
+      "invite": "Unisciti alla mia partita di {site}",
+      "alt": "Invito a una partita di Boom, con il codice della partita"
+    },
+    "home": {
+      "h1Sub": "Gioco di carte esplosivo online e gratis",
+      "aboutTitle": "Boom, il gioco di carte in cui vince l'ultimo in piedi",
+      "aboutText": [
+        "Boom è un gioco di carte a eliminazione online, gratis e senza account. Nella Riserva si nascondono delle Megabombe: al tuo turno giochi tutte le carte che vuoi, poi peschi. Se ti capita una Megabomba senza un Tagliamiccia per spegnerla, salti in aria.",
+        "Per cavartela, sbircia la cima della Riserva, mescolala, salta il turno o rifila il pericolo ai tuoi vicini. Gioca da solo contro i bot, crea una partita privata e condividi il codice con i tuoi amici, oppure entra in una partita pubblica, nel browser, su computer, tablet o telefono."
+      ],
+      "featuresTitle": "Perché giocare a Boom",
+      "features": [
+        "Gratis, senza account, senza download e senza pubblicità",
+        "Da 2 a 10 giocatori: da solo contro 1-9 bot, o online con gli amici",
+        "Partite veloci, da 10 a 20 minuti",
+        "In francese, inglese, spagnolo e italiano, su tutti gli schermi"
+      ],
+      "howTitle": "Come si gioca a Boom",
+      "steps": [
+        "Scegli un nickname e un avatar.",
+        "Gioca da solo contro i bot, crea una partita privata e manda il codice ai tuoi amici, oppure entra in una partita pubblica.",
+        "Al tuo turno, gioca tutte le carte che vuoi per vedere, spostare o rifilare il pericolo, poi pesca una carta.",
+        "Se peschi una Megabomba, solo un Tagliamiccia ti salva. Vince l'ultimo giocatore rimasto in gioco."
+      ],
+      "rulesLink": "Leggi le regole complete",
+      "faqTitle": "Domande frequenti",
+      "faq": [
+        {
+          "q": "Che cos'è Boom?",
+          "a": "Boom è un gioco di carte a eliminazione online e gratis. Ognuno pesca al suo turno evitando le Megabombe nascoste nella Riserva; chi ne pesca una senza Tagliamiccia è eliminato. Vince l'ultimo giocatore rimasto in gioco."
+        },
+        {
+          "q": "Bisogna creare un account o scaricare un'app?",
+          "a": "No. Boom si gioca direttamente nel browser, su computer, tablet o telefono, senza account, senza download e senza pubblicità. Basta scegliere un nickname e un avatar."
+        },
+        {
+          "q": "In quanti si può giocare?",
+          "a": "Da 2 a 10 giocatori. Da solo, giochi contro 1-9 bot; online, l'host sceglie il numero di posti e può completare il tavolo con dei bot."
+        },
+        {
+          "q": "Come gioco con i miei amici?",
+          "a": "Clicca su «Crea una partita privata», poi manda ai tuoi amici il codice di 6 caratteri o il link. L'host avvia la partita quando ci sono tutti."
+        },
+        {
+          "q": "Quanto dura una partita?",
+          "a": "Circa da 10 a 20 minuti. Non ci sono manche: si gioca fino all'ultimo sopravvissuto."
+        }
+      ],
+      "faqLink": "Tutte le domande"
+    }
+  },
+  "install": {
+    "button": "Installa l'app",
+    "iosTitle": "Installa Boom sulla schermata Home",
+    "iosText": "Gioca a schermo intero, come con un'app:",
+    "shareStep": "tocca Condividi",
+    "homeStep": "poi «Aggiungi alla schermata Home».",
+    "moreMenu": "Su iOS 26, Condividi si trova nel menu «•••» di Safari.",
+    "close": "Chiudi"
   }
 }

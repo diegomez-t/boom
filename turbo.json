@@ -6,7 +6,10 @@
       "env": [
         "NEXT_PUBLIC_SERVER_URL",
         "NEXT_PUBLIC_SITE_URL",
-        "NEXT_PUBLIC_CONTACT_EMAIL"
+        "NEXT_PUBLIC_CONTACT_EMAIL",
+        "GOOGLE_SITE_VERIFICATION",
+        "BING_SITE_VERIFICATION",
+        "INDEXNOW_KEY"
       ],
       "outputs": ["dist/**", ".next/**"]
     },
