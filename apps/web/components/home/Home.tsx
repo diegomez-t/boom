@@ -10,6 +10,7 @@ import { InkPanel } from "@/components/ink/InkPanel"
 import { Toast } from "@/components/ink/Toast"
 import { AppShell } from "@/components/layout/AppShell"
 import { ProfileDialog } from "@/components/profile/ProfileDialog"
+import { InstallPrompt } from "@/components/pwa/InstallPrompt"
 import { useRouter } from "@/i18n/navigation"
 import { hasSoloSave } from "@/lib/connection/local"
 import { createOnlineGame } from "@/lib/connection/online"
@@ -18,8 +19,10 @@ import { loadProfile, type Profile, saveProfile } from "@/lib/profile"
 import { ensureSession } from "@/lib/socket"
 import styles from "./Home.module.css"
 
-export function Home() {
+/** `children`: content shown under the card (the indexable home text). */
+export function Home({ children }: { children?: React.ReactNode }) {
   const t = useTranslations("home")
+  const tSeo = useTranslations("seo.home")
   const tErrors = useTranslations("errors")
   const router = useRouter()
   const [profile, setProfile] = useState<Profile | null>(null)
@@ -95,7 +98,10 @@ export function Home() {
   return (
     <AppShell profile={profile} onEditProfile={() => setDialogOpen(true)}>
       <InkPanel level="raised" className={styles.card}>
-        <h1 className={styles.title}>{t("title")}</h1>
+        {/* The name, then what the game is: one h1 for search engines. */}
+        <h1 className={styles.title}>
+          {t("title")} <span className={styles.subtitle}>{tSeo("h1Sub")}</span>
+        </h1>
         <p className={styles.tagline}>{t("tagline")}</p>
 
         {resumes.length > 0 && (
@@ -117,7 +123,7 @@ export function Home() {
           </div>
         )}
 
-        <nav className={styles.actions}>
+        <div role="group" aria-label={t("actions")} className={styles.actions}>
           <InkButton
             variant={resumes.length > 0 ? "secondary" : "primary"}
             icon={<Play size={20} color="currentColor" />}
@@ -138,7 +144,7 @@ export function Home() {
           >
             {t("lobby")}
           </InkButton>
-        </nav>
+        </div>
 
         <form className={styles.join} onSubmit={join}>
           <InkField
@@ -170,6 +176,10 @@ export function Home() {
           )}
         </form>
       </InkPanel>
+
+      <InstallPrompt />
+
+      {children}
 
       <Toast message={error} onDismiss={() => setError(null)} />
       <ProfileDialog

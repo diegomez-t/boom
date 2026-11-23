@@ -1,0 +1,75 @@
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: var(--control-width);
+  margin-inline: auto;
+}
+
+.install {
+  flex: 1;
+}
+
+.hint {
+  position: relative;
+  width: 100%;
+  max-width: var(--card-width);
+  margin-inline: auto;
+  padding: var(--space-4) calc(var(--space-4) + 36px) var(--space-4)
+    var(--space-4);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  font-family: var(--font-text);
+}
+
+.title {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-title);
+  font-size: 1.125rem;
+}
+
+.text,
+.note {
+  margin: 0;
+}
+
+.note {
+  margin-top: var(--space-1);
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.shareIcon {
+  vertical-align: -3px;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.hint .close {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+}
+
+.close:hover {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  color: var(--ink);
+}
+
+.close:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}

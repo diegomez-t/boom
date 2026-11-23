@@ -3,8 +3,10 @@
 import { GAME_STATUS } from "@boom/engine"
 import type { ErrorCode } from "@boom/protocol"
 import { useParams } from "next/navigation"
+import { useTranslations } from "next-intl"
 import { useEffect, useState } from "react"
 import { GameScreen } from "@/components/game/GameScreen"
+import { AppShell } from "@/components/layout/AppShell"
 import { GameNotFound } from "@/components/online/GameNotFound"
 import { ReconnectBanner } from "@/components/online/ReconnectBanner"
 import { WaitingRoom } from "@/components/online/WaitingRoom"
@@ -18,6 +20,7 @@ import { useConnection } from "@/lib/useConnection"
 
 /** An online game by its link: profile, join, then the lobby or the table. */
 export default function OnlineGamePage() {
+  const t = useTranslations("online")
   const code = useParams<{ code: string }>().code.toUpperCase()
   const router = useRouter()
   const [profile, setProfile] = useState<Profile | null>(null)
@@ -89,6 +92,11 @@ export default function OnlineGamePage() {
             onGone={setFailure}
           />
         </main>
+      )}
+      {profile && !connection && (
+        <AppShell profile={profile}>
+          <p role="status">{t("joining")}</p>
+        </AppShell>
       )}
       {reconnecting && <ReconnectBanner />}
     </>

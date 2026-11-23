@@ -53,6 +53,36 @@ describe("findStyleViolations", () => {
     expect(findStyleViolations(root)).toEqual([])
   })
 
+  it("lets the PNG image files use style=: they never reach the DOM", () => {
+    const style = "export const I = () => <div style={{}} />"
+    const root = fixture({
+      "components/og/images.tsx": style,
+      "app/icon.tsx": style,
+      "app/apple-icon.tsx": style,
+      "app/[locale]/opengraph-image.tsx": style,
+      "app/[locale]/game/[code]/opengraph-image.tsx": style,
+    })
+    expect(findStyleViolations(root)).toEqual([])
+  })
+
+  it("still flags style= next to them, and the framework word in them", () => {
+    const style = "export const I = () => <div style={{}} />"
+    const root = fixture({
+      "components/home/Home.tsx": style,
+      "components/ogre/Ogre.tsx": style,
+      "app/[locale]/icons.tsx": style,
+      "app/[locale]/page.tsx": style,
+      "components/og/images.tsx": "// tailwind",
+    })
+    expect(findStyleViolations(root).sort()).toEqual([
+      "app/[locale]/icons.tsx:1: inline style attribute",
+      "app/[locale]/page.tsx:1: inline style attribute",
+      "components/home/Home.tsx:1: inline style attribute",
+      "components/og/images.tsx:1: Tailwind reference",
+      "components/ogre/Ogre.tsx:1: inline style attribute",
+    ])
+  })
+
   it("finds no violation in the real apps/web", () => {
     expect(findStyleViolations(resolve(import.meta.dirname, ".."))).toEqual([])
   })

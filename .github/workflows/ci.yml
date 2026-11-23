@@ -1,0 +1,42 @@
+# Checks every PR and every push on main: lint, CSS rules, build, tests, and
+# both Docker images (so the Dockerfile can't go stale).
+# Deployment is done by Dokploy itself on every push on main (DEPLOIEMENT.md).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, build et tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEFTHOOK: 0
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm biome:check
+      - run: pnpm check:styles
+      - run: pnpm build
+      - run: pnpm test
+
+  docker:
+    name: Images Docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build --target server .
+      - run: docker build --target web --build-arg NEXT_PUBLIC_SERVER_URL=http://localhost:3001 .

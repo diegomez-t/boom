@@ -57,3 +57,15 @@
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
+
+.credit {
+  margin: var(--space-2) 0 0;
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+}
+
+.creditLink {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

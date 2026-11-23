@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "Boom",
-    "description": "Le jeu de cartes où l'on s'élimine à coups de bombes."
+    "description": "The card game where you knock each other out with bombs."
   },
   "profile": {
     "title": "My profile",
@@ -9,7 +9,8 @@
     "avatar": "Avatar",
     "save": "Save",
     "close": "Close",
-    "setup": "Create my profile"
+    "setup": "Create my profile",
+    "avatarCredit": "Faces: <dicebear>DiceBear</dicebear>, <source>Notionists</source> style by Zoish, <licence>CC0 1.0</licence> licence."
   },
   "ink": {
     "close": "Close",
@@ -18,457 +19,1314 @@
   },
   "site": {
     "footer": {
-      "play": "Play",
-      "home": "Home",
-      "solo": "Play solo",
-      "lobby": "Public games",
+      "label": "Site pages",
+      "rules": "Rules",
+      "faq": "FAQ",
+      "about": "About",
+      "legal": "Legal notice",
+      "privacy": "Privacy",
+      "terms": "Terms",
       "copyright": "© {year} {site}"
+    },
+    "prose": {
+      "updated": "Updated on {date}",
+      "contactSoon": "contact address coming soon",
+      "mail": {
+        "contact": "Contact",
+        "feedback": "Feedback",
+        "report": "Report",
+        "privacy": "Personal data"
+      }
+    },
+    "host": {
+      "location": "8 rue de la Ville l'Évêque, 75008 Paris, France",
+      "phone": "+33 1 84 13 00 00",
+      "region": "Europe (European Union)"
     }
   },
   "settings": {
     "theme": {
-      "label": "Thème",
-      "system": "Système",
-      "light": "Clair",
-      "dark": "Sombre"
+      "label": "Theme",
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
     },
     "locale": {
-      "label": "Langue"
+      "label": "Language"
     }
   },
   "notFound": {
-    "title": "Page introuvable",
-    "text": "Cette page n'existe pas ou n'existe plus.",
-    "home": "Retour à l'accueil"
+    "title": "Page not found",
+    "text": "This page doesn't exist, or no longer does.",
+    "home": "Back to home"
   },
   "errors": {
-    "game-full": "La partie est complète.",
-    "game-started": "La partie a déjà commencé.",
-    "not-playing": "Tu ne participes plus à cette partie.",
-    "not-your-turn": "Ce n'est pas ton tour.",
-    "invalid-turn-state": "Cette action n'est pas possible maintenant.",
-    "too-few-players": "Il faut au moins 2 joueurs pour commencer.",
-    "too-many-players": "Il y a trop de joueurs dans cette partie.",
-    "player-not-found": "Joueur introuvable.",
-    "card-not-in-hand": "Cette carte n'est pas dans ta main.",
-    "invalid-combination": "Cette combinaison de cartes n'est pas valide.",
-    "invalid-target": "Cette cible n'est pas valide.",
-    "nothing-to-counter": "Il n'y a rien à contrer.",
-    "not-eligible": "Tu ne peux pas faire cela.",
-    "invalid-position": "Cette position n'est pas valide.",
-    "invalid-order": "Cet ordre n'est pas valide.",
-    "deadline-not-reached": "Le délai n'est pas encore écoulé.",
-    "invalid-payload": "Demande invalide.",
-    "rate-limited": "Trop de demandes, patiente un instant.",
-    "game-not-found": "Partie introuvable.",
-    "not-host": "Seul l'hôte peut faire cela.",
-    "not-in-game": "Tu n'es pas dans cette partie.",
-    "session-required": "Crée d'abord ton profil.",
-    "server-full": "Le serveur est complet, réessaie plus tard.",
-    "unknown": "Une erreur est survenue."
+    "game-full": "The game is full.",
+    "game-started": "The game has already started.",
+    "not-playing": "You're no longer playing in this game.",
+    "not-your-turn": "It's not your turn.",
+    "invalid-turn-state": "You can't do that right now.",
+    "too-few-players": "You need at least 2 players to start.",
+    "too-many-players": "There are too many players in this game.",
+    "player-not-found": "Player not found.",
+    "card-not-in-hand": "That card isn't in your hand.",
+    "invalid-combination": "That combination of cards isn't valid.",
+    "invalid-target": "That target isn't valid.",
+    "nothing-to-counter": "There's nothing to cancel.",
+    "not-eligible": "You can't do that.",
+    "invalid-position": "That position isn't valid.",
+    "invalid-order": "That order isn't valid.",
+    "deadline-not-reached": "Time isn't up yet.",
+    "invalid-payload": "Invalid request.",
+    "rate-limited": "Too many requests, hang on a moment.",
+    "game-not-found": "Game not found.",
+    "not-host": "Only the host can do that.",
+    "not-in-game": "You're not in this game.",
+    "session-required": "Create your profile first.",
+    "server-full": "The server is full, try again later.",
+    "unknown": "Something went wrong."
   },
   "cards": {
-    "back": "Dos de carte",
+    "back": "Card back",
     "mega-petard": {
-      "name": "Méga-Pétard",
-      "effect": "Celui qui le pioche est éliminé, sauf s'il joue un Coupe-Mèche."
+      "name": "Mega Banger",
+      "effect": "Whoever draws it is out, unless they play a Fuse Cutter."
     },
     "coupe-meche": {
-      "name": "Coupe-Mèche",
-      "effect": "Te sauve d'un Méga-Pétard, que tu replaces en secret dans la Réserve."
+      "name": "Fuse Cutter",
+      "effect": "Saves you from a Mega Banger, which you secretly put back in the Stockpile."
     },
     "patate-chaude": {
-      "name": "Patate Chaude",
-      "effect": "Ton tour finit sans piocher et le joueur suivant joue 2 tours."
+      "name": "Hot Potato",
+      "effect": "Your turn ends without drawing and the next player takes 2 turns."
     },
     "colis-piege": {
-      "name": "Colis Piégé",
-      "effect": "Ton tour finit sans piocher et le joueur de ton choix joue 2 tours."
+      "name": "Parcel Bomb",
+      "effect": "Your turn ends without drawing and the player of your choice takes 2 turns."
     },
     "planque": {
-      "name": "Planque",
-      "effect": "Ton tour finit sans piocher."
+      "name": "Hideout",
+      "effect": "Your turn ends without drawing."
     },
     "longue-vue": {
-      "name": "Longue-Vue",
-      "effect": "Regarde en secret les 3 premières cartes de la Réserve."
+      "name": "Spyglass",
+      "effect": "Secretly look at the top 3 cards of the Stockpile."
     },
     "main-habile": {
-      "name": "Main Habile",
-      "effect": "Regarde les 3 premières cartes de la Réserve et remets-les dans l'ordre de ton choix."
+      "name": "Sleight of Hand",
+      "effect": "Look at the top 3 cards of the Stockpile and put them back in any order you like."
     },
     "grand-chambard": {
-      "name": "Grand Chambard",
-      "effect": "Mélange toute la Réserve."
+      "name": "Big Shake-Up",
+      "effect": "Shuffle the whole Stockpile."
     },
     "fond-de-caisse": {
-      "name": "Fond de Caisse",
-      "effect": "Finis ton tour en piochant la carte du dessous de la Réserve."
+      "name": "Bottom of the Crate",
+      "effect": "End your turn by drawing the bottom card of the Stockpile."
     },
     "tribut": {
-      "name": "Tribut",
-      "effect": "Un joueur de ton choix te donne une carte, qu'il choisit."
+      "name": "Tribute",
+      "effect": "A player of your choice gives you a card of their choosing."
     },
     "contrordre": {
-      "name": "Contrordre",
-      "effect": "Annule l'action d'une carte ou d'une combinaison, même hors de ton tour."
+      "name": "Cancel",
+      "effect": "Cancels the action of a card or a combination, even outside your turn."
     },
     "boulon-rouille": {
-      "name": "Boulon Rouillé",
-      "effect": "Aucun effet seul ; deux identiques forment une Paire qui vole une carte au hasard."
+      "name": "Rusty Bolt",
+      "effect": "No effect on its own; two of a kind make a Pair that steals a random card."
     },
     "bobine-de-fil": {
-      "name": "Bobine de Fil",
-      "effect": "Aucun effet seule ; deux identiques forment une Paire qui vole une carte au hasard."
+      "name": "Spool of Wire",
+      "effect": "No effect on its own; two of a kind make a Pair that steals a random card."
     },
     "allumette-mouillee": {
-      "name": "Allumette Mouillée",
-      "effect": "Aucun effet seule ; deux identiques forment une Paire qui vole une carte au hasard."
+      "name": "Damp Match",
+      "effect": "No effect on its own; two of a kind make a Pair that steals a random card."
     },
     "bout-de-ficelle": {
-      "name": "Bout de Ficelle",
-      "effect": "Aucun effet seul ; deux identiques forment une Paire qui vole une carte au hasard."
+      "name": "Bit of String",
+      "effect": "No effect on its own; two of a kind make a Pair that steals a random card."
     },
     "vieux-ressort": {
-      "name": "Vieux Ressort",
-      "effect": "Aucun effet seul ; deux identiques forment une Paire qui vole une carte au hasard."
+      "name": "Old Spring",
+      "effect": "No effect on its own; two of a kind make a Pair that steals a random card."
     },
     "fourre-tout": {
-      "name": "Fourre-Tout",
-      "effect": "Joker de Camelote : remplace n'importe quel modèle dans une Paire ou un Brelan."
+      "name": "Catch-All",
+      "effect": "Junk wildcard: stands in for any model in a Pair or a Three of a Kind."
     }
   },
   "game": {
     "header": {
       "logo": "Boom",
-      "reserve": "Réserve : {count, plural, =0 {aucune carte} one {# carte} other {# cartes}}",
-      "mega": "{count, plural, =0 {aucun Méga-Pétard} one {# Méga-Pétard} other {# Méga-Pétards}}",
-      "certain": "Méga-Pétard assuré",
-      "oneIn": "environ 1 chance sur {n}",
-      "percent": "risque : {p} %",
-      "short": "{count, plural, =0 {aucune carte} one {# carte} other {# cartes}}",
-      "menu": "Menu de la partie",
-      "leave": "Quitter la partie"
+      "reserve": "Stockpile: {count, plural, =0 {no cards} one {# card} other {# cards}}",
+      "mega": "{count, plural, =0 {no Mega Bangers} one {# Mega Banger} other {# Mega Bangers}}",
+      "certain": "Mega Banger for sure",
+      "oneIn": "about 1 chance in {n}",
+      "percent": "risk: {p}%",
+      "short": "{count, plural, =0 {no cards} one {# card} other {# cards}}",
+      "menu": "Game menu",
+      "leave": "Leave the game",
+      "riskLong": "{reserve} · <em>{mega}</em>",
+      "riskLongWith": "{reserve} · <em>{mega}</em> · {risk}",
+      "riskShort": "{short} · <em>{mega}</em>"
     },
     "opponents": {
-      "label": "Adversaires",
-      "cards": "{count, plural, =0 {aucune carte} one {# carte} other {# cartes}}",
-      "playing": "joue…",
-      "away": "absent · un bot joue",
-      "eliminated": "éliminé",
+      "label": "Opponents",
+      "cards": "{count, plural, =0 {no cards} one {# card} other {# cards}}",
+      "playing": "playing…",
+      "away": "away · a bot is playing",
+      "eliminated": "out",
       "bot": "bot",
-      "host": "hôte",
-      "turns": "{count} tours"
+      "host": "host",
+      "turns": "{count} turns",
+      "alsoCards": " · {cards}"
     },
     "table": {
       "label": "Table",
-      "reserve": "Réserve",
-      "ashes": "Tas de cendres",
-      "ashesShort": "Cendres",
-      "ashesEmpty": "Tas de cendres vide"
+      "reserve": "Stockpile",
+      "ashes": "Ash Heap",
+      "ashesShort": "Ashes",
+      "ashesEmpty": "Empty Ash Heap"
     },
     "journal": {
-      "title": "Journal",
-      "empty": "La partie commence."
+      "title": "Log",
+      "empty": "The game begins."
     },
     "hand": {
-      "label": "Ta main",
-      "count": "Ta main · {count, plural, =0 {aucune carte} one {# carte} other {# cartes}}"
+      "label": "Your hand",
+      "count": "Your hand · {count, plural, =0 {no cards} one {# card} other {# cards}}"
     },
     "out": {
-      "label": "Hors jeu",
-      "title": "Tu as sauté !",
-      "line": "Tu regardes la fin de la partie.",
-      "replay": "Rejouer",
-      "home": "Accueil"
+      "label": "Out of the game",
+      "title": "You blew up!",
+      "line": "You're watching the end of the game.",
+      "replay": "Play again",
+      "home": "Home"
     },
     "turn": {
-      "mine": "Ton tour",
-      "mineTimed": "Ton tour · {time}",
-      "other": "Tour de {name}",
-      "over": "Partie terminée",
-      "mineOwed": "Ton tour · {owed} tours",
-      "mineOwedTimed": "Ton tour · {owed} tours · {time}"
+      "mine": "Your turn",
+      "mineTimed": "Your turn · {time}",
+      "other": "{name}'s turn",
+      "over": "Game over",
+      "mineOwed": "Your turn · {owed} turns",
+      "mineOwedTimed": "Your turn · {owed} turns · {time}"
     },
     "hint": {
-      "wait": "{name} joue…",
-      "choose": "Choisis des cartes à jouer, ou pioche pour finir ton tour.",
-      "pending": "Une action est en cours.",
-      "needsTarget": "Paire : tu prendras une carte au hasard au joueur de ton choix.",
-      "needsTargetAndName": "Brelan : tu demanderas la carte de ton choix au joueur de ton choix."
+      "wait": "{name} is playing…",
+      "choose": "Pick cards to play, or draw to end your turn.",
+      "pending": "An action is in progress.",
+      "needsTarget": "Pair: you'll take a random card from the player of your choice.",
+      "needsTargetAndName": "Three of a Kind: you'll ask the player of your choice for the card of your choice."
     },
     "invalid": {
-      "coupe-meche": "Le Coupe-Mèche se joue seul, quand tu pioches un Méga-Pétard.",
-      "no-effect": "Seule, cette carte n'a aucun effet : il en faut deux identiques.",
-      "mixed": "Ces cartes ne forment pas une combinaison.",
-      "lone-contrordre": "Le Contrordre se joue pour annuler l'action d'un autre joueur.",
-      "too-many": "Une combinaison compte trois cartes au plus."
+      "coupe-meche": "The Fuse Cutter plays on its own, when you draw a Mega Banger.",
+      "no-effect": "On its own, this card has no effect: you need two of a kind.",
+      "mixed": "These cards don't make a combination.",
+      "lone-contrordre": "Cancel is played to cancel another player's action.",
+      "too-many": "A combination has three cards at most."
     },
     "actions": {
       "label": "Actions",
-      "play": "Jouer",
-      "playCard": "Jouer {card}",
-      "playPair": "Jouer la Paire",
-      "playBrelan": "Jouer le Brelan",
-      "draw": "Piocher"
+      "play": "Play",
+      "playCard": "Play {card}",
+      "playPair": "Play the Pair",
+      "playBrelan": "Play the Three of a Kind",
+      "draw": "Draw"
     },
     "log": {
-      "you": "toi",
-      "someone": "quelqu'un",
+      "you": "you",
+      "someone": "someone",
       "combo": {
-        "pair": "Paire",
-        "brelan": "Brelan"
+        "pair": "Pair",
+        "brelan": "Three of a Kind"
       },
       "played": {
-        "other": "{name} joue {card}.",
-        "me": "Tu joues {card}."
+        "other": "{name} plays {card}.",
+        "me": "You play {card}."
       },
       "playedOn": {
-        "other": "{name} joue {card} sur {target}.",
-        "me": "Tu joues {card} sur {target}."
+        "other": "{name} plays {card} on {target}.",
+        "me": "You play {card} on {target}."
       },
       "pair": {
-        "other": "{name} joue une {card} sur {target}.",
-        "me": "Tu joues une {card} sur {target}."
+        "other": "{name} plays a {card} on {target}.",
+        "me": "You play a {card} on {target}."
       },
       "brelan": {
-        "other": "{name} joue un {card} sur {target} et demande {named}.",
-        "me": "Tu joues un {card} sur {target} et demandes {named}."
+        "other": "{name} plays a {card} on {target} and asks for {named}.",
+        "me": "You play a {card} on {target} and ask for {named}."
       },
       "brelanUnnamed": {
-        "other": "{name} joue un {card} sur {target}.",
-        "me": "Tu joues un {card} sur {target}."
+        "other": "{name} plays a {card} on {target}.",
+        "me": "You play a {card} on {target}."
       },
       "countered": {
-        "other": "{card} de {name}.",
-        "me": "Tu joues {card}."
+        "other": "{card} from {name}.",
+        "me": "You play {card}."
       },
-      "cancelled": "L'action est annulée.",
+      "cancelled": "The action is cancelled.",
       "drew": {
-        "other": "{name} pioche une carte.",
-        "me": "Tu pioches une carte."
+        "other": "{name} draws a card.",
+        "me": "You draw a card."
       },
       "drewBottom": {
-        "other": "{name} pioche la carte du dessous de la Réserve.",
-        "me": "Tu pioches la carte du dessous de la Réserve."
+        "other": "{name} draws the bottom card of the Stockpile.",
+        "me": "You draw the bottom card of the Stockpile."
       },
       "defused": {
-        "other": "{name} a replacé un {card}.",
-        "me": "Tu as replacé un {card}."
+        "other": "{name} put back a {card}.",
+        "me": "You put back a {card}."
       },
       "exploded": {
-        "other": "{name} a sauté sur un {card}.",
-        "me": "Tu as sauté sur un {card}."
+        "other": "{name} blew up on a {card}.",
+        "me": "You blew up on a {card}."
       },
       "left": {
-        "other": "{name} a quitté la partie.",
-        "me": "Tu as quitté la partie."
+        "other": "{name} left the game.",
+        "me": "You left the game."
       },
       "shuffled": {
-        "other": "{name} mélange la Réserve.",
-        "me": "Tu mélanges la Réserve."
+        "other": "{name} shuffles the Stockpile.",
+        "me": "You shuffle the Stockpile."
       },
       "turns": {
-        "other": "{name} doit jouer {owed} tours.",
-        "me": "Tu dois jouer {owed} tours."
+        "other": "{name} has to take {owed} turns.",
+        "me": "You have to take {owed} turns."
       },
       "taken": {
-        "other": "{to} prend une carte à {from}.",
-        "toMe": "Tu prends une carte à {from}.",
-        "fromMe": "{to} te prend une carte."
+        "other": "{to} takes a card from {from}.",
+        "toMe": "You take a card from {from}.",
+        "fromMe": "{to} takes a card from you."
       },
       "takenCard": {
-        "other": "{to} prend {card} à {from}.",
-        "toMe": "Tu prends {card} à {from}.",
-        "fromMe": "{to} te prend {card}."
+        "other": "{to} takes {card} from {from}.",
+        "toMe": "You take {card} from {from}.",
+        "fromMe": "{to} takes {card} from you."
       },
-      "nothing": "Rien à prendre chez {from}.",
+      "nothing": "Nothing to take from {from}.",
       "won": {
-        "other": "{name} gagne la partie !",
-        "me": "Tu gagnes la partie !"
+        "other": "{name} wins the game!",
+        "me": "You win the game!"
       }
     },
     "counter": {
-      "label": "Contrordre possible",
+      "label": "Cancel window",
       "play": {
-        "other": "{name} joue {card}",
-        "me": "Tu joues {card}"
+        "other": "{name} plays {card}",
+        "me": "You play {card}"
       },
       "playOn": {
-        "other": "{name} joue {card} sur {target}",
-        "me": "Tu joues {card} sur {target}"
+        "other": "{name} plays {card} on {target}",
+        "me": "You play {card} on {target}"
       },
       "pair": {
-        "other": "{name} joue une {card} sur {target}",
-        "me": "Tu joues une {card} sur {target}"
+        "other": "{name} plays a {card} on {target}",
+        "me": "You play a {card} on {target}"
       },
       "brelan": {
-        "other": "{name} joue un {card} sur {target} et demande {named}",
-        "me": "Tu joues un {card} sur {target} et demandes {named}"
+        "other": "{name} plays a {card} on {target} and asks for {named}",
+        "me": "You play a {card} on {target} and ask for {named}"
       },
       "sentence": "{play}.",
-      "withConsequence": "{play} : {consequence}.",
+      "withConsequence": "{play}: {consequence}.",
       "consequence": {
-        "turns": "tu devras jouer {owed} tours",
-        "tribut": "tu devras lui donner une carte de ton choix",
-        "pair": "une carte de ta main, prise au hasard, lui ira",
-        "brelan": "tu devras lui donner {named} si tu en as"
+        "turns": "you'll have to take {owed} turns",
+        "tribut": "you'll have to give them a card of your choice",
+        "pair": "a random card from your hand will go to them",
+        "brelan": "you'll have to give them {named} if you have one"
       },
       "cancelled": {
-        "other": "Contrordre de {name} : l'action sera annulée.",
-        "me": "Ton Contrordre annulera l'action."
+        "other": "Cancel from {name}: the action won't happen.",
+        "me": "Your Cancel will stop the action."
       },
       "restored": {
-        "other": "Contrordre de {name} : l'action aura lieu.",
-        "me": "Ton Contrordre rétablit l'action."
+        "other": "Cancel from {name}: the action will happen.",
+        "me": "Your Cancel brings the action back."
       },
-      "counter": "Contrordre",
-      "pass": "Laisser passer"
+      "counter": "Cancel",
+      "pass": "Let it pass"
     },
     "pick": {
-      "target": "Sur quel joueur ?",
-      "name": "Quelle carte demandes-tu ?",
-      "cards": "{count, plural, =0 {aucune carte} one {# carte} other {# cartes}}",
-      "cancel": "Annuler"
+      "target": "Which player?",
+      "name": "Which card are you asking for?",
+      "cards": "{count, plural, =0 {no cards} one {# card} other {# cards}}",
+      "cancel": "Back"
     },
     "tribute": {
-      "title": "Tribut",
-      "prompt": "Choisis la carte à donner à {name}.",
-      "give": "Donner",
-      "waiting": "{from} choisit la carte à donner à {to}…",
-      "waitingMe": "{from} choisit la carte à te donner…"
+      "title": "Tribute",
+      "prompt": "Choose the card to give to {name}.",
+      "give": "Give",
+      "waiting": "{from} is choosing the card to give to {to}…",
+      "waitingMe": "{from} is choosing the card to give you…"
     },
     "defuse": {
-      "title": "Où remets-tu le Méga-Pétard ?",
-      "position": "Place dans la Réserve",
-      "top": "dessus",
-      "middle": "milieu",
-      "bottom": "dessous",
-      "atTop": "Sur le dessus : ce sera la prochaine carte piochée",
-      "atBottom": "Tout en dessous",
-      "under": "Sous {count, plural, one {# carte} other {# cartes}}",
-      "place": "Replacer ici",
-      "waiting": "{name} choisit où replacer le Méga-Pétard…"
+      "title": "Where do you put the Mega Banger back?",
+      "position": "Place in the Stockpile",
+      "top": "top",
+      "middle": "middle",
+      "bottom": "bottom",
+      "atTop": "On top: it will be the next card drawn",
+      "atBottom": "At the very bottom",
+      "under": "Under {count, plural, one {# card} other {# cards}}",
+      "place": "Put it here",
+      "waiting": "{name} is choosing where to put the Mega Banger back…"
     },
     "reorder": {
-      "title": "Remets le dessus de la Réserve dans l'ordre",
-      "hint": "La carte du haut sera piochée la première.",
-      "top": "dessus",
-      "up": "Monter {card}",
-      "down": "Descendre {card}",
-      "confirm": "Valider l'ordre",
-      "waiting": "{name} remet le dessus de la Réserve dans l'ordre…"
+      "title": "Put the top of the Stockpile back in order",
+      "hint": "The top card will be drawn first.",
+      "top": "top",
+      "up": "Move {card} up",
+      "down": "Move {card} down",
+      "confirm": "Confirm the order",
+      "waiting": "{name} is putting the top of the Stockpile back in order…"
     },
     "peek": {
-      "title": "Le dessus de la Réserve",
-      "hint": "Toi seul les vois · la première sera piochée en premier"
+      "title": "The top of the Stockpile",
+      "hint": "Only you can see them · the first one will be drawn first"
     },
     "timer": {
-      "left": "Encore {seconds, plural, one {# seconde} other {# secondes}}",
-      "turn": "Fin du tour dans {seconds, plural, one {# seconde} other {# secondes}}"
+      "left": "{seconds, plural, one {# second} other {# seconds}} left",
+      "turn": "Turn ends in {seconds, plural, one {# second} other {# seconds}}"
     },
     "over": {
-      "title": "Partie terminée",
+      "title": "Game over",
       "winner": {
-        "other": "{name} gagne la partie !",
-        "me": "Tu gagnes la partie !"
+        "other": "{name} wins the game!",
+        "me": "You win the game!"
       },
-      "noWinner": "Personne ne gagne cette partie.",
-      "ranking": "Classement",
-      "you": "{name} (toi)",
-      "replay": "Rejouer",
-      "waitingHost": "En attente de l'hôte…",
-      "home": "Retour à l'accueil"
+      "noWinner": "Nobody wins this game.",
+      "ranking": "Ranking",
+      "you": "{name} (you)",
+      "replay": "Play again",
+      "waitingHost": "Waiting for the host…",
+      "home": "Back to home"
     },
-    "heading": "Boom — partie en cours"
+    "heading": "Boom — game in progress"
   },
   "home": {
     "title": "Boom",
-    "tagline": "Pioche, joue tes cartes et évite le Méga-Pétard : le dernier debout l'emporte.",
-    "solo": "Jouer seul",
-    "create": "Créer une partie privée",
-    "lobby": "Parties publiques",
-    "code": "Code de partie",
-    "codePlaceholder": "Ex. : K7MQ2P",
-    "join": "Rejoindre",
-    "codeInvalid": "Code invalide : 6 caractères.",
-    "resume": "Reprendre la partie en cours",
-    "resumeOnline": "En ligne · {code}",
-    "resumeSolo": "Partie solo"
+    "tagline": "Draw, play your cards and dodge the Mega Banger: the last one standing wins.",
+    "solo": "Play solo",
+    "create": "Create a private game",
+    "lobby": "Public games",
+    "code": "Game code",
+    "codePlaceholder": "e.g. K7MQ2P",
+    "join": "Join",
+    "codeInvalid": "Invalid code: 6 characters.",
+    "resume": "Resume the current game",
+    "resumeOnline": "Online · {code}",
+    "resumeSolo": "Solo game",
+    "actions": "Ways to play"
   },
   "solo": {
-    "title": "Partie solo",
-    "back": "Retour à l'accueil",
-    "bots": "Nombre de bots",
-    "fewerBots": "Retirer un bot",
-    "moreBots": "Ajouter un bot",
-    "settings": "Réglages",
-    "start": "Commencer",
-    "newGame": "Nouvelle partie",
-    "resume": "Reprendre la partie",
-    "resumeHint": "Une partie solo est en cours."
+    "title": "Solo game",
+    "back": "Back to home",
+    "bots": "Number of bots",
+    "fewerBots": "Remove a bot",
+    "moreBots": "Add a bot",
+    "settings": "Settings",
+    "start": "Start",
+    "newGame": "New game",
+    "resume": "Resume the game",
+    "resumeHint": "A solo game is in progress."
   },
   "lobby": {
-    "title": "Parties publiques",
-    "back": "Retour à l'accueil",
-    "empty": "Aucune partie publique en attente.",
-    "emptyHint": "Crée la tienne : elle apparaîtra ici pour tout le monde.",
-    "create": "Créer une partie publique",
-    "join": "Rejoindre",
-    "list": "Parties publiques en attente",
-    "players": "{count}/{max} joueurs",
-    "turn": "{seconds} s par tour",
-    "noLimit": "Sans minuteur",
-    "loading": "Recherche des parties…"
+    "title": "Public games",
+    "back": "Back to home",
+    "empty": "No public games waiting.",
+    "emptyHint": "Create your own: it will show up here for everyone.",
+    "create": "Create a public game",
+    "join": "Join",
+    "list": "Public games waiting for players",
+    "players": "{count}/{max} players",
+    "turn": "{seconds} s per turn",
+    "noLimit": "No timer",
+    "loading": "Looking for games…"
   },
   "online": {
-    "reconnecting": "Reconnexion…",
+    "reconnecting": "Reconnecting…",
     "notFound": {
-      "title": "Partie introuvable",
-      "description": "La partie {code} n'existe pas ou a expiré.",
-      "lost": "La connexion à la partie {code} a été perdue.",
-      "home": "Retour à l'accueil"
+      "title": "Game not found",
+      "description": "Game {code} doesn't exist or has expired.",
+      "lost": "The connection to game {code} was lost.",
+      "home": "Back to home"
     },
     "share": {
       "code": "Code",
-      "copy": "Copier le lien",
-      "copied": "Lien copié",
-      "failed": "Copie impossible"
+      "copy": "Copy the link",
+      "copied": "Link copied",
+      "failed": "Couldn't copy"
     },
     "waiting": {
-      "title": "Salon",
-      "leave": "Quitter le salon",
-      "players": "Joueurs ({count}/{max})",
-      "host": "Hôte",
+      "title": "Waiting room",
+      "leave": "Leave the waiting room",
+      "players": "Players ({count}/{max})",
+      "host": "Host",
       "bot": "bot",
-      "addBot": "Ajouter un bot",
-      "removeBot": "Retirer {name}",
-      "settings": "Réglages",
-      "start": "Lancer la partie",
-      "needsTwo": "Il faut au moins 2 joueurs pour lancer la partie.",
-      "waitHost": "En attente de l'hôte…"
-    }
+      "addBot": "Add a bot",
+      "removeBot": "Remove {name}",
+      "settings": "Settings",
+      "start": "Start the game",
+      "needsTwo": "You need at least 2 players to start the game.",
+      "waitHost": "Waiting for the host…"
+    },
+    "joining": "Joining the game…"
   },
   "gameSettings": {
     "visibility": {
-      "label": "Visibilité",
-      "private": "Privée",
-      "public": "Publique"
+      "label": "Visibility",
+      "private": "Private",
+      "public": "Public"
     },
-    "maxPlayers": "Places",
-    "fewerPlayers": "Une place de moins",
-    "morePlayers": "Une place de plus",
+    "maxPlayers": "Seats",
+    "fewerPlayers": "One seat fewer",
+    "morePlayers": "One seat more",
     "turnDuration": {
-      "label": "Minuteur",
-      "none": "Aucun",
+      "label": "Timer",
+      "none": "None",
       "seconds": "{seconds} s",
-      "publicHint": "Une partie publique a toujours un minuteur."
+      "publicHint": "A public game always has a timer."
     }
   },
   "crash": {
-    "title": "Quelque chose a sauté",
-    "text": "La page a rencontré un problème. Tu peux réessayer ou revenir à l'accueil.",
-    "retry": "Réessayer",
-    "home": "Accueil"
+    "title": "Something blew up",
+    "text": "The page ran into a problem. You can try again or go back home.",
+    "retry": "Try again",
+    "home": "Home"
+  },
+  "rules": {
+    "title": "{site} rules",
+    "intro": "<b>{site}</b> is an elimination card game for 2 to 10 players, ages 8 and up, with games lasting 10 to 20 minutes. The last player still in the game wins. Here are the rules of the game, followed by what changes when you play online.",
+    "sections": {
+      "overview": {
+        "heading": "Overview",
+        "body": [
+          "The players are apprentice pyrotechnicians locked in a fireworks workshop in total chaos. Hidden in the Stockpile of supplies are <b>Mega Bangers</b>, ready to blow. Everyone draws in turn, praying not to land on one, and uses their tools and tricks to avoid disaster or pass it on to the neighbours.",
+          "The idea in three sentences:"
+        ],
+        "steps": [
+          "On your turn, you play as many cards as you like (or none), then you draw a card.",
+          "If you draw a Mega Banger without a Fuse Cutter to put it out, you're out.",
+          "All the other cards let you see, move, dodge or pass on the danger."
+        ]
+      },
+      "vocabulary": {
+        "heading": "Basic vocabulary",
+        "table": {
+          "head": ["Term", "Meaning"],
+          "rows": [
+            [
+              "Stockpile",
+              "The shared draw pile, face down, in the middle of the table"
+            ],
+            ["Ash Heap", "The discard pile, face up, next to the Stockpile"],
+            ["Mega Banger", "The card that knocks you out"],
+            ["Fuse Cutter", "The only card that saves you from a Mega Banger"],
+            [
+              "Spark ✦",
+              "A small symbol printed in the corner of some cards: it's only used to sort the deck by number of players"
+            ],
+            [
+              "Junk",
+              "A card with no effect of its own, only useful in a combination"
+            ]
+          ]
+        }
+      },
+      "material": {
+        "heading": "What's in the box: 120 cards",
+        "body": [
+          "The deck has 120 cards: 9 Mega Bangers and 111 other cards split into two sets. The <b>✦ Spark</b> set (44 cards) is for games with 2 or 3 players; the <b>no-symbol</b> set (67 cards) is for games with 4 to 7 players; with 8 to 10 players, you mix both."
+        ],
+        "table": {
+          "head": [
+            "Card",
+            "✦ set (2-3 players)",
+            "No-symbol set (4-7 players)",
+            "Total (8-10 players)"
+          ],
+          "rows": [
+            ["Mega Banger", "—", "—", "9 (no symbol)"],
+            ["Fuse Cutter", "3", "7", "10"],
+            ["Hot Potato", "2", "3", "5"],
+            ["Parcel Bomb", "2", "3", "5"],
+            ["Hideout", "4", "6", "10"],
+            ["Spyglass", "3", "3", "6"],
+            ["Sleight of Hand", "2", "4", "6"],
+            ["Big Shake-Up", "2", "4", "6"],
+            ["Bottom of the Crate", "3", "4", "7"],
+            ["Tribute", "2", "4", "6"],
+            ["Cancel", "4", "5", "9"],
+            ["Junk (5 models)", "3 per model = 15", "4 per model = 20", "35"],
+            ["Catch-All", "2", "4", "6"],
+            [
+              "<b>Total without Mega Bangers</b>",
+              "<b>44</b>",
+              "<b>67</b>",
+              "<b>111</b>"
+            ],
+            ["<b>Total for the full deck</b>", "—", "—", "<b>120</b>"]
+          ]
+        },
+        "after": [
+          "<b>Mega Bangers</b> carry no symbol and don't belong to either set. Whatever the number of players, you always put <b>number of players − 1</b> (from 1 to 9) into the game.",
+          "<b>The 5 Junk models</b>: Rusty Bolt, Spool of Wire, Damp Match, Bit of String and Old Spring. Each model comes in 3 ✦ copies and 4 no-symbol copies."
+        ]
+      },
+      "players": {
+        "heading": "By number of players",
+        "body": [
+          "The number of cards in the Stockpile at the start of the game is worked out like this: cards in the set used, minus one Fuse Cutter per player, minus 7 cards dealt per player, plus the Mega Bangers added."
+        ],
+        "table": {
+          "head": [
+            "Players",
+            "Set used",
+            "Mega Bangers added",
+            "Fuse Cutters left in the Stockpile",
+            "Cards in the Stockpile at the start"
+          ],
+          "rows": [
+            ["2", "✦ (44)", "1", "1", "29"],
+            ["3", "✦ (44)", "2", "0", "22"],
+            ["4", "No symbol (67)", "3", "3", "38"],
+            ["5", "No symbol (67)", "4", "2", "31"],
+            ["6", "No symbol (67)", "5", "1", "24"],
+            ["7", "No symbol (67)", "6", "0", "17"],
+            ["8", "Both (111)", "7", "2", "54"],
+            ["9", "Both (111)", "8", "1", "47"],
+            ["10", "Both (111)", "9", "0", "40"]
+          ]
+        }
+      },
+      "setup": {
+        "heading": "Setup",
+        "body": ["Online, setup is <b>automatic</b>. It follows these steps:"],
+        "steps": [
+          "The 9 Mega Bangers are set aside.",
+          "Keep the set that matches the number of players: the ✦ cards for 2 or 3 players, the no-symbol cards for 4 to 7 players, all the cards for 8 to 10 players.",
+          "Each player gets a Fuse Cutter. The rest go back into the deck.",
+          "The deck is shuffled and each player gets 7 cards, which they keep secret. So everyone has 8 cards in hand, including one Fuse Cutter.",
+          "Slip as many Mega Bangers into the deck as the number of players minus one (5 players: 4 Mega Bangers). That way, every player but one will end up blowing up.",
+          "The deck is shuffled and becomes the Stockpile, face down. The Ash Heap forms next to it.",
+          "The first player is drawn at random, then everyone plays in turn, always in the same order."
+        ],
+        "after": [
+          "Hands are dealt <b>before</b> the Mega Bangers are added: nobody starts the game with a Mega Banger in hand.",
+          "Around a real table, the player who most recently lit a candle goes first (if in doubt, the youngest); online, chance decides."
+        ]
+      },
+      "turn": {
+        "heading": "A turn",
+        "body": [
+          "A turn boils down to: play cards or play nothing, then draw. Your turn stops as soon as you've drawn."
+        ],
+        "steps": [
+          "<b>Act (optional).</b> Put a card from your hand on the Ash Heap and apply its effect. Once the effect is resolved, you can play another one, then another, with no limit. You can also play nothing.",
+          "<b>Draw (required).</b> You end your turn by taking the top card of the Stockpile. If it isn't a Mega Banger, your turn is over and it's the next player's go. If it's a Mega Banger, everyone sees it (see the Mega Banger card below)."
+        ],
+        "after": [
+          "Some cards (Hideout, Hot Potato, Parcel Bomb) end your turn <b>without</b> you drawing. Bottom of the Crate makes you draw the bottom card instead of the top one."
+        ]
+      },
+      "general": {
+        "heading": "General rules",
+        "items": [
+          "<b>No hand limit</b>: you can hold as many cards as you like, or none. With an empty hand, you draw at the end of your turn as usual.",
+          "<b>The Stockpile never runs out</b>: there are always enough Mega Bangers to knock out everyone but one before the deck ends.",
+          "<b>Counting is allowed</b>: the number of cards in the Stockpile is always shown, so you can estimate the risk.",
+          "<b>Played cards stay played</b>: a card put on the Ash Heap never comes back to your hand, even if its effect is cancelled."
+        ]
+      },
+      "cards": {
+        "heading": "The cards one by one",
+        "body": [
+          "There are 13 kinds of cards, including Junk in 5 models. For each one: the number of copies (✦ set / no symbol), when you play it and exactly what it does."
+        ],
+        "entries": {
+          "mega-petard": {
+            "count": "9 cards, no symbol",
+            "body": [
+              "<b>When</b>: never played on purpose; it's revealed when someone draws it.",
+              "<b>Effect</b>: as soon as you draw it, everyone sees it. If you have a Fuse Cutter in hand, it saves you (see below). Otherwise, you're <b>out</b>: your whole hand and the Mega Banger go on the Ash Heap, and you no longer play in the game."
+            ]
+          },
+          "coupe-meche": {
+            "count": "3 ✦ / 7 no symbol",
+            "body": [
+              "<b>When</b>: only right after drawing a Mega Banger.",
+              "<b>Effect</b>: you escape elimination. The Fuse Cutter goes on the Ash Heap, then you put the Mega Banger back <b>in secret</b> into the Stockpile, wherever you like: on top, second, in the middle, at the very bottom… You can't look at or rearrange the other cards. Your turn then ends.",
+              "<b>Online</b>: the Fuse Cutter plays itself. You choose where the Mega Banger goes within your turn timer (30 seconds if there isn't one); otherwise, the spot is picked at random. The others only see that you put a Mega Banger back.",
+              "It's the most precious card in the game: hold on to it, and try to get more."
+            ]
+          },
+          "patate-chaude": {
+            "count": "2 ✦ / 3 no symbol",
+            "body": [
+              "<b>When</b>: during your turn.",
+              "<b>Effect</b>: your turn ends immediately <b>without drawing</b>, and the next player must take <b>2 turns in a row</b>. On each of those turns, they play normally (cards or nothing, then they draw)."
+            ]
+          },
+          "colis-piege": {
+            "count": "2 ✦ / 3 no symbol",
+            "body": [
+              "<b>When</b>: during your turn.",
+              "<b>Effect</b>: like the Hot Potato, but you choose <b>any other player</b>: they're the one who takes 2 turns in a row. Play then carries on from them, in the usual direction. The players sitting between you two skip their turn.",
+              "<b>Stacking (Hot Potato and Parcel Bomb)</b>: if the target plays a Hot Potato or a Parcel Bomb themselves during one of their turns, their current turn stops. The new target must take 2 turns, <b>plus</b> the turns the previous one hadn't played yet. Example: I have to take 2 turns and I send the danger on during my first turn; my target will take 3 turns (2 new ones + the 1 I had left). If I'd sent it on during my second turn, they'd only take 2. The load can climb to 4 turns or more this way."
+            ]
+          },
+          "planque": {
+            "count": "4 ✦ / 6 no symbol",
+            "body": [
+              "<b>When</b>: during your turn.",
+              "<b>Effect</b>: your turn ends immediately <b>without drawing</b>. If you have to take several turns (Hot Potato, Parcel Bomb), a Hideout only cancels <b>one</b> of them: you need two Hideouts to skip both."
+            ]
+          },
+          "longue-vue": {
+            "count": "3 ✦ / 3 no symbol",
+            "body": [
+              "<b>When</b>: during your turn.",
+              "<b>Effect</b>: secretly look at the top 3 cards of the Stockpile, without changing their order or showing them. Your turn goes on."
+            ]
+          },
+          "main-habile": {
+            "count": "2 ✦ / 4 no symbol",
+            "body": [
+              "<b>When</b>: during your turn.",
+              "<b>Effect</b>: secretly look at the top 3 cards of the Stockpile and put them back face down on the Stockpile <b>in any order you like</b>. Your turn goes on."
+            ]
+          },
+          "grand-chambard": {
+            "count": "2 ✦ / 4 no symbol",
+            "body": [
+              "<b>When</b>: during your turn.",
+              "<b>Effect</b>: shuffle the whole Stockpile. Perfect when you know (or fear) that a Mega Banger is on top. Your turn goes on."
+            ]
+          },
+          "fond-de-caisse": {
+            "count": "3 ✦ / 4 no symbol",
+            "body": [
+              "<b>When</b>: during your turn.",
+              "<b>Effect</b>: end your turn by drawing the <b>bottom</b> card of the Stockpile instead of the top one. If it's a Mega Banger, the normal rules apply."
+            ]
+          },
+          "tribut": {
+            "count": "2 ✦ / 4 no symbol",
+            "body": [
+              "<b>When</b>: during your turn.",
+              "<b>Effect</b>: choose another player. They must give you 1 card from their hand, <b>chosen by the giver</b>. If they have no cards, nothing happens.",
+              "<b>Online</b>: the targeted player has 15 seconds to choose the card they give; after that, a card from their hand is picked at random."
+            ]
+          },
+          "contrordre": {
+            "count": "4 ✦ / 5 no symbol",
+            "body": [
+              "<b>When</b>: at any time, <b>even outside your turn</b>, as long as the effect it targets hasn't been applied yet.",
+              "<b>Effect</b>: cancels the action of another card or a combination, as if it had never been played. The cancelled cards stay on the Ash Heap.",
+              "A Cancel can be cancelled by another Cancel, which can be cancelled in turn, and so on. Count the Cancels played: an odd number, the action is cancelled; an even number, it goes ahead.",
+              "It can target a combination (Pair, Three of a Kind), but <b>not</b> a Mega Banger or a Fuse Cutter.",
+              "<b>Online</b>: after each card with an effect or combination, a 3-second window opens to play a Cancel (see “What changes online”)."
+            ]
+          },
+          "camelotes": {
+            "name": "Junk",
+            "count": "5 models, 3 ✦ / 4 no symbol per model",
+            "body": [
+              "<b>Effect</b>: no effect on their own. Two identical Junk cards played together make a <b>Pair</b> (see combinations), which lets you take a random card from another player's hand."
+            ]
+          },
+          "fourre-tout": {
+            "count": "2 ✦ / 4 no symbol",
+            "body": [
+              "<b>Effect</b>: Junk wildcard. It stands in for any Junk model in a Pair or a Three of a Kind. It can <b>not</b> stand in for a card with an effect (Big Shake-Up, Hot Potato, etc.) and has no effect on its own.",
+              "A combination must contain at least one real Junk card: two Catch-Alls on their own don't make a Pair, but two Catch-Alls and one Junk card make a valid Three of a Kind."
+            ]
+          }
+        }
+      },
+      "combos": {
+        "heading": "Combinations",
+        "body": [
+          "Combinations let you steal cards. Tip: read this part after your first game.",
+          "<b>The common rule.</b> A combination is made of cards <b>with the same name</b>. This works for almost every card in the deck, not just Junk: two Big Shake-Ups, two Hideouts, even two Cancels. When you play a combination, <b>the effect written on the cards is ignored</b>: only the combination's effect applies."
+        ],
+        "table": {
+          "head": ["Combination", "Cards to play", "Effect"],
+          "rows": [
+            [
+              "<b>Pair</b>",
+              "2 identical cards",
+              "Choose another player and take a random card from their hand, without looking."
+            ],
+            [
+              "<b>Three of a Kind</b>",
+              "3 identical cards",
+              "Choose another player and <b>name a specific card</b> (for example: “Give me a Fuse Cutter”). If they have it, they must give it to you. Otherwise, you get nothing."
+            ]
+          ]
+        },
+        "after": [
+          "The <b>Fuse Cutter can never be part of a Pair or a Three of a Kind</b>. Every other card can make a combination, <b>including Cancel</b>: a Pair of Cancels played on your turn steals a card.",
+          "The Catch-All only completes Junk combinations, as long as they contain at least one real Junk card.",
+          "A Cancel can cancel a combination. The combination's cards then stay on the Ash Heap.",
+          "Online, for a Three of a Kind, you name the card from the list of card kinds (the Mega Banger isn't in it: nobody has one in hand)."
+        ]
+      },
+      "online": {
+        "heading": "What changes online",
+        "body": [
+          "The rules above are the reference. To play remotely, the online game adds the following:"
+        ],
+        "items": [
+          "<b>Automatic setup</b>, following the tables above; the first player is drawn at random.",
+          "<b>Cancel window</b>: after each card with an effect or combination is played, a <b>3-second</b> window opens for every player still in the game, with a visible countdown. Its length never depends on who holds a Cancel. It only closes early if everyone who can react has chosen “Let it pass”. A Cancel reopens a 3-second window for a counter-Cancel, and so on. The effect applies (or not, depending on the number of Cancels) when the last window closes.",
+          "<b>Who can react</b>: every player still in the game, except the one who just played the targeted card. You can't cancel your own card, but you can counter, in the next window, the Cancel aimed at it.",
+          "<b>Tribute</b>: the targeted player has <b>15 seconds</b> to choose the card they give; after that, a card from their hand is picked at random.",
+          "<b>Fuse Cutter</b>: it plays automatically when you draw a Mega Banger. You then choose, <b>in secret</b>, where the Mega Banger goes in the Stockpile (top, 2nd, …, bottom), within your turn timer or in 30 seconds if there isn't one; otherwise, the spot is picked at random. The others only see that you put a Mega Banger back.",
+          "<b>Turn timer</b> (none, 15, 30 or 60 seconds, chosen by the host): when it runs out, a bot plays that turn for you. It's paused during Cancel windows and while a Tribute is being chosen. A public game always has a timer.",
+          "<b>Parcel Bomb</b>: it always targets another player, never yourself.",
+          "<b>Public information</b>, always on display: the number of cards in the Stockpile, the number of cards in each player's hand, the turns the active player still has to take, the players who are out and the order they went out in, the top card of the Ash Heap. Cards seen with the Spyglass or Sleight of Hand, the card received through a Tribute or a Pair, and the spot chosen for a Mega Banger stay known only to the player concerned.",
+          "<b>Leaving a game in progress</b>: you're not knocked out. Your seat is kept and a bot plays it; you can take it back at any time before the end, from the same browser, with the game's link or code. In the waiting room, leaving frees up your seat."
+        ]
+      },
+      "end": {
+        "heading": "End of the game",
+        "body": [
+          "The game ends when only one player is left: they win. Since the deck holds one Mega Banger fewer than the number of players, there's always exactly one survivor. There are no rounds: you play until the last survivor.",
+          "A player knocked out while they still had turns to take (Hot Potato, Parcel Bomb) no longer plays: <b>their remaining turns are lost</b>, and the next player takes a normal turn.",
+          "The end screen shows the winner and the order of elimination; “Play again” starts a new game."
+        ]
+      },
+      "tips": {
+        "heading": "Tips",
+        "items": [
+          "<b>Save your cards early on.</b> While the Stockpile is thick, the risk of drawing a Mega Banger is low: keep your Hideouts and Hot Potatoes for the end.",
+          "<b>Count the Stockpile.</b> With 3 Mega Bangers in 12 cards, you have a 1 in 4 chance on each draw. With 1 in 40, about 1 in 40.",
+          "<b>Watch the Fuse Cutters.</b> When someone puts a Mega Banger back, ask yourself where they might have slipped it: on top, maybe, for the next player.",
+          "<b>Keep a Cancel.</b> It's your only defence outside your turn."
+        ]
+      },
+      "example": {
+        "heading": "A turn, step by step",
+        "body": [
+          "It's Camille's turn. The previous player hesitated a long time before drawing, and she suspects a Mega Banger was put back on top."
+        ],
+        "steps": [
+          "Camille plays a <b>Spyglass</b> and looks at the top 3 cards: the first one is indeed a Mega Banger.",
+          "She plays a <b>Hot Potato</b> so she doesn't have to draw and passes 2 turns to Hugo, her neighbour.",
+          "Hugo hits back straight away with a <b>Cancel</b>: the Hot Potato is cancelled. It's still Camille's turn, and she'll have to draw.",
+          "Camille plays a <b>Big Shake-Up</b> and shuffles the Stockpile. The Mega Banger is now somewhere unknown.",
+          "She draws the top card: it's a Spool of Wire. She breathes again, and her turn is over."
+        ]
+      },
+      "special": {
+        "heading": "Special cases",
+        "table": {
+          "head": ["Situation", "Rule"],
+          "rows": [
+            [
+              "I have to take 2 turns and I draw a Mega Banger on the first",
+              "If I put it out with a Fuse Cutter, only that turn ends. I still take my second turn."
+            ],
+            [
+              "I have to take 2 turns and I play a Hideout",
+              "The Hideout only cancels one turn. I still take the second."
+            ],
+            [
+              "I play a Cancel on a Mega Banger or a Fuse Cutter",
+              "Not allowed: those two cards can't be cancelled."
+            ],
+            [
+              "Tribute or Pair against a player with no cards",
+              "Nothing happens. The card played is lost."
+            ],
+            [
+              "Three of a Kind: the targeted player doesn't have the named card",
+              "They say so, and you get nothing."
+            ],
+            [
+              "A player is knocked out",
+              "Their whole hand goes on the Ash Heap. They can't play any card any more, not even a Cancel on the current action, and nobody can target them."
+            ],
+            [
+              "A player is knocked out while they still had turns to take",
+              "Their remaining turns are lost. The next player takes a normal turn."
+            ],
+            [
+              "How many cards does a player have in hand?",
+              "It's public information: it's shown next to each player."
+            ],
+            [
+              "Two Catch-Alls without Junk",
+              "That isn't a valid Pair. However, two Catch-Alls and one Junk card make a valid Three of a Kind."
+            ],
+            [
+              "A Fuse Cutter in a combination",
+              "Impossible: the Fuse Cutter is only for putting out a Mega Banger."
+            ],
+            [
+              "I leave a game in progress",
+              "I'm not knocked out: a bot plays in my place, and I can come back before the end with the game's link or code."
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "faq": {
+    "title": "Boom FAQ",
+    "intro": "Everything you need to know to play Boom: starting a game, the rules, a few strategy tips, and what the site keeps about you.",
+    "categories": {
+      "play": {
+        "heading": "Playing",
+        "items": [
+          {
+            "q": "How do I start a game of Boom?",
+            "a": "Open Boom, choose a nickname and an avatar, then click “Play solo” to take on bots, “Create a private game” to invite your friends, or “Public games” to join players who are waiting."
+          },
+          {
+            "q": "How many players can play together?",
+            "a": "From 2 to 10. An online game has 6 seats by default, which the host can set anywhere from 2 to 10; they can also fill the table with bots. A game lasts about 10 to 20 minutes."
+          },
+          {
+            "q": "Can I play on my own?",
+            "a": "Yes. In a solo game, you play against 1 to 9 bots, without waiting for anyone. You choose how many and the turn timer before you start, or no timer at all to take your time."
+          },
+          {
+            "q": "How do I play with friends remotely?",
+            "a": "Click “Create a private game”: a 6-character code appears, with a button to copy the link. Send it to your friends; they join the game from their browser, wherever they are. The host starts the game when everyone's there."
+          },
+          {
+            "q": "How do I join a public game?",
+            "a": "Open “Public games”: the list shows the games waiting for players, with their seats and timer. Click “Join”. You can also create your own public game: it always has a turn timer."
+          },
+          {
+            "q": "What happens if I leave a game in progress?",
+            "a": "You're not knocked out. Your seat is kept and a bot plays it in the meantime. You can take it back at any time before the end, from the same browser, with the game's link or code; the home page also offers to take you back. In the waiting room, before the game starts, leaving frees up your seat."
+          },
+          {
+            "q": "What if I lose my connection?",
+            "a": "Your seat is kept. If you come back within a minute, you pick up where you left off; otherwise, a bot plays in your place until you return."
+          },
+          {
+            "q": "Can I finish a solo game later?",
+            "a": "Yes. Your current solo game is kept in your browser: the home page offers to resume it where you left off."
+          }
+        ]
+      },
+      "rules": {
+        "heading": "Rules",
+        "items": [
+          {
+            "q": "How do you win?",
+            "a": "By being the last player still in the game. There's always one Mega Banger fewer than there are players: everyone ends up blowing up, except one."
+          },
+          {
+            "q": "What happens when I draw a Mega Banger?",
+            "a": "If you have a Fuse Cutter, it plays itself and saves you: you then secretly choose where to put the Mega Banger back in the Stockpile. Otherwise, you're out and your whole hand goes on the Ash Heap. Every player starts the game with a Fuse Cutter."
+          },
+          {
+            "q": "How does Cancel work online?",
+            "a": "After each card with an effect or combination, a 3-second window opens for every player still in the game, except the one who just played. Click “Cancel” to cancel the action, or “Let it pass”. A Cancel reopens a 3-second window for a counter-Cancel: with an odd number of Cancels, the action is cancelled; with an even number, it goes ahead. You can't cancel a Mega Banger or a Fuse Cutter."
+          },
+          {
+            "q": "Which cards can make a Pair or a Three of a Kind?",
+            "a": "Two or three cards with the same name, whatever they are, except the Fuse Cutter: two identical Junk cards, but also two Hideouts or two Cancels. The effect written on the cards is then ignored: a Pair steals a random card, a Three of a Kind asks for a specific card. The Catch-All only completes a Junk combination that contains at least one real Junk card."
+          },
+          {
+            "q": "What happens when I have to take several turns?",
+            "a": "After a Hot Potato or a Parcel Bomb, you take 2 turns in a row; the number of turns you have left is shown. A Hideout only gets you out of one. If you send a Hot Potato or a Parcel Bomb on, your target takes 2 turns, plus the ones you still had to take after this one. If you're knocked out before taking them, they're lost."
+          },
+          {
+            "q": "How long do I have to give a card for a Tribute?",
+            "a": "15 seconds. You choose the card you give; after that, a card from your hand is picked at random."
+          }
+        ]
+      },
+      "strategy": {
+        "heading": "Strategy",
+        "items": [
+          {
+            "q": "When should I play my Hideouts and Hot Potatoes?",
+            "a": "Late, ideally. At the start, the Stockpile is thick and the risk of drawing a Mega Banger is low. Keep your dodging cards for when the Stockpile gets thin: the risk shown at the top of the screen helps you decide."
+          },
+          {
+            "q": "How can I tell if a Mega Banger is coming?",
+            "a": "Count: the number of cards in the Stockpile and of Mega Bangers left is always shown. The Spyglass and Sleight of Hand show the top of the Stockpile. A player who has just put a Mega Banger back may have put it on top for their neighbour: a Big Shake-Up then puts everything back to chance."
+          },
+          {
+            "q": "Should I keep a Cancel?",
+            "a": "Yes, if you can: it's your only defence outside your turn, against a Hot Potato, a Parcel Bomb or a steal aimed at you."
+          }
+        ]
+      },
+      "app": {
+        "heading": "App and data",
+        "items": [
+          {
+            "q": "Are my games saved?",
+            "a": "No. There's no account and no database: an online game only exists in the server's memory and disappears when it closes (at most 5 minutes after the last player leaves). No history is kept. Only your current solo game is kept, in your browser, so you can resume it."
+          },
+          {
+            "q": "Do I need an account or to install anything?",
+            "a": "No, nothing is required. Boom plays in the browser, on computer and phone alike, in French, English, Spanish and Italian. If you like, you can install it as an app: on Android or a computer, use the “Install the app” button on the home page (or your browser's menu); on iPhone and iPad, tap Share then “Add to Home Screen”. Your nickname and avatar stay in your browser."
+          },
+          {
+            "q": "How do I report a problem or a nickname?",
+            "a": "Write to the contact address given in the legal notice, including the game code if needed."
+          }
+        ]
+      }
+    }
+  },
+  "about": {
+    "title": "About {site}",
+    "sections": {
+      "game": {
+        "heading": "The game",
+        "body": [
+          "{site} is an elimination card game for 2 to 10 players. Apprentice pyrotechnicians take turns drawing from a Stockpile where Mega Bangers are hiding: it's up to each of them to avoid the explosion, or pass it on to the others. The last one still in the game wins."
+        ],
+        "items": [
+          "Free, with no ads and no account.",
+          "<solo>Solo against bots</solo>, or online with your friends in a private game (with a code) or a <lobby>public</lobby> one.",
+          "In the browser, on computer and phone alike, in French, English, Spanish and Italian."
+        ],
+        "after": [
+          "New here? Start with the <rules>rules of the game</rules> or the <faq>frequently asked questions</faq>."
+        ]
+      },
+      "team": {
+        "heading": "Who's behind it",
+        "body": [
+          "{site} was created by <b>{editor}</b>: he wrote the rules, then designed and built the site.",
+          "Find him at <website></website>, <github></github> and <linkedin></linkedin>.",
+          "An idea, a bug, some feedback? Write to <contactFeedback></contactFeedback>."
+        ]
+      },
+      "credits": {
+        "heading": "Credits",
+        "body": [
+          "Thanks to the authors of the free resources used by the site:"
+        ],
+        "items": [
+          "<b>Avatars</b>: <dicebear>DiceBear</dicebear> — Notionists style. <avatarsLicence></avatarsLicence>.",
+          "<b>Icons</b>: <papicons>Papicons</papicons> by the Papillon association, under the MIT licence.",
+          "<b>Fonts</b>: <imFell>IM Fell English</imFell> and IM Fell English SC, by Igino Marini, under the <ofl>SIL Open Font License</ofl>."
+        ]
+      }
+    },
+    "credits": {
+      "avatarsLicence": "Faces by Zoish, CC0 1.0 licence (public domain)"
+    }
+  },
+  "legal": {
+    "title": "Legal notice",
+    "sections": {
+      "editor": {
+        "heading": "Site publisher",
+        "body": [
+          "The <b>{site}</b> website ({url}) is published by <b>{editor}</b>, a private individual acting in a non-professional capacity (Article 6, III-2 of French Law No. 2004-575 of 21 June 2004 on confidence in the digital economy).",
+          "Contact: <contact></contact>"
+        ]
+      },
+      "director": {
+        "heading": "Publication director",
+        "body": ["{editor}"]
+      },
+      "hosting": {
+        "heading": "Hosting",
+        "body": [
+          "<b>{host}</b>, {location}, phone {phone} — <hostLink>scaleway.com</hostLink>. The server is located in {region}."
+        ]
+      },
+      "ip": {
+        "heading": "Intellectual property",
+        "body": [
+          "The rules of the game, the code, the texts, the card drawings and the design of the site are the property of {editor}. Any reproduction without written permission is prohibited.",
+          "The avatars, icons and fonts remain the property of their authors and are used under their licences: see the <credits>credits</credits>."
+        ]
+      },
+      "content": {
+        "heading": "Content published by players",
+        "body": [
+          "Nicknames are chosen by the players themselves, without prior review. The publisher is not their author. He promptly removes any manifestly unlawful content reported to him.",
+          "To report a nickname: <contactReport></contactReport>, stating the game code."
+        ]
+      },
+      "data": {
+        "heading": "Personal data",
+        "body": [
+          "The site uses no account, no tracking cookie, no analytics tool and no advertising. Only a technical cookie remembers your language. Details of the data processed and of your rights are in the <privacy>privacy policy</privacy>."
+        ]
+      }
+    }
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "sections": {
+      "summary": {
+        "heading": "The short version",
+        "items": [
+          "No account, no database, no tracking cookie, no analytics, no advertising. The site never asks for your email: writing to the contact address is optional.",
+          "Your nickname and avatar are kept <b>in your browser</b>. The server only holds them in memory, for the length of your visit and your online games, without writing them anywhere.",
+          "Nothing is sold or shared for commercial purposes."
+        ]
+      },
+      "controller": {
+        "heading": "Data controller",
+        "body": [
+          "{editor}, publisher of the site (see the <legal>legal notice</legal>). Contact: <contactPrivacy></contactPrivacy>"
+        ]
+      },
+      "data": {
+        "heading": "What data, why, and for how long",
+        "table": {
+          "head": ["Data", "Why", "Where and for how long"],
+          "rows": [
+            [
+              "Your nickname and avatar",
+              "To recognise you from one visit to the next",
+              "In your browser (local storage, <code>boom:profile</code>), until you delete it"
+            ],
+            [
+              "The theme you choose",
+              "To show the site in light or dark mode, as you chose",
+              "In your browser (local storage, <code>boom:theme</code>), until you delete it"
+            ],
+            [
+              "The language you choose",
+              "To show the site in your language",
+              "In your browser: a technical cookie (<code>NEXT_LOCALE</code>) lasting one year at most"
+            ],
+            [
+              "Your current solo game",
+              "To resume it later",
+              "In your browser (local storage, <code>boom:solo</code>), until the game ends or you're knocked out"
+            ],
+            [
+              "A session token",
+              "To give you your seat back if your connection drops or if you come back to a game in progress",
+              "In your browser (local storage, <code>boom:token</code>), until you delete it"
+            ],
+            [
+              "Your choice not to see the offer to install the app again",
+              "So it isn't offered to you again",
+              "In your browser (local storage, <code>boom:installDismissed</code>), until you delete it"
+            ],
+            [
+              "The pages you've visited, the game files, icons and avatars (service worker cache, so the game starts faster and the solo game opens offline)",
+              "To make the game start faster, and open a page you've already visited without a connection",
+              "In your browser only, never sent anywhere else, until you clear the site's data (browser settings)"
+            ],
+            [
+              "Nickname, avatar and session token, then the moves played during an online game",
+              "To recognise you, run the game and show it to the other players",
+              "On the server, in memory only: forgotten one minute after you disconnect if you're not in any game, otherwise when the game closes (at most 5 minutes after the last player leaves), and in any case when the server restarts"
+            ],
+            [
+              "IP address",
+              "To route connections",
+              "The game doesn't record it. The web server may keep it in its technical logs for a limited time."
+            ],
+            [
+              "Your email address and the content of your message, if you write to the contact address",
+              "To answer you",
+              "With the publisher's email provider, until your request is handled, then for one year at most for follow-up"
+            ]
+          ]
+        },
+        "after": [
+          "Choose a nickname rather than your full name: other players can see it.",
+          "The fonts, avatars and card drawings are served by the site itself: your browser doesn't contact any third-party service."
+        ]
+      },
+      "basis": {
+        "heading": "Legal basis",
+        "items": [
+          "<b>Performance of the service</b> you request: playing a game.",
+          "<b>Legitimate interest</b> in running and protecting the site (the server's technical logs) and in answering messages sent to the contact address."
+        ],
+        "after": [
+          "Local storage and the language cookie are used only to make the site work: so they don't require consent."
+        ]
+      },
+      "recipients": {
+        "heading": "Who sees your data",
+        "items": [
+          "The other players in your game see your nickname and avatar.",
+          "In a public game, the list of games shows the host's nickname and avatar.",
+          "The host, {host}, provides the server the site runs on, located in {region}: see also its <hostPrivacy>privacy policy</hostPrivacy>."
+        ]
+      },
+      "rights": {
+        "heading": "Your rights",
+        "body": [
+          "You can ask for access to, correction or erasure of your data, object to its processing or ask for it to be restricted, by writing to <contactPrivacy></contactPrivacy>. Since the site has no account and no database, it keeps almost nothing on the server: most of it is in your browser.",
+          "Data kept in your browser can be deleted from its settings (“clear site data”).",
+          "If you believe your rights are not being respected, you can lodge a complaint with the <cnil>CNIL</cnil> (the French data protection authority)."
+        ]
+      },
+      "minors": {
+        "heading": "Minors",
+        "body": [
+          "The game asks for no identity data. If you're under {age}, play with your parents' permission."
+        ]
+      },
+      "security": {
+        "heading": "Security",
+        "body": [
+          "The site is served over HTTPS only. The server limits the number of actions per connection and the size of the messages it accepts."
+        ]
+      }
+    }
+  },
+  "terms": {
+    "title": "Terms of use",
+    "sections": {
+      "purpose": {
+        "heading": "1. Purpose",
+        "body": [
+          "These terms govern the use of the {site} website, published by {editor} (see the <legal>legal notice</legal>). By playing, you accept them."
+        ]
+      },
+      "access": {
+        "heading": "2. Access to the game",
+        "items": [
+          "The game is free, with no ads and no account.",
+          "If you're under {age}, play with your parents' permission.",
+          "The site is provided “as is”. It may be interrupted, changed or shut down at any time. An online game in progress may be lost when the server restarts."
+        ]
+      },
+      "conduct": {
+        "heading": "3. Code of conduct",
+        "body": ["It is forbidden:"],
+        "items": [
+          "to choose a nickname that is insulting, hateful, discriminatory, sexual in nature or against the law;",
+          "to impersonate someone else;",
+          "to cheat, exploit a bug or automate games to disrupt other players;",
+          "to overload the service or try to get around its protections."
+        ]
+      },
+      "content": {
+        "heading": "4. Your nickname",
+        "body": [
+          "You remain responsible for the nickname you choose and you guarantee that it respects the law and the rights of others. The publisher may exclude, without notice, a player who doesn't respect these terms."
+        ]
+      },
+      "report": {
+        "heading": "5. Reporting a problem",
+        "body": [
+          "A nickname or behaviour to report, a bug to flag: write to <contactReport></contactReport>, giving the game code."
+        ]
+      },
+      "ip": {
+        "heading": "6. Intellectual property",
+        "body": [
+          "The rules of the game, the code, the card drawings and the design of the site belong to {editor}. The avatars, icons and fonts belong to their authors and are used under their licences: see the <credits>credits</credits>."
+        ]
+      },
+      "liability": {
+        "heading": "7. Liability",
+        "body": [
+          "The publisher cannot be held liable for an interruption of the service, the loss of a game, or the nicknames chosen by players, unless he failed to promptly remove manifestly unlawful content that was reported to him."
+        ]
+      },
+      "data": {
+        "heading": "8. Personal data",
+        "body": ["See the <privacy>privacy policy</privacy>."]
+      },
+      "law": {
+        "heading": "9. Changes and governing law",
+        "body": [
+          "These terms may change: the date of the last update is shown at the top of the page. They are governed by French law. In the event of a dispute, an amicable solution will be sought before any action before the competent French courts."
+        ]
+      }
+    }
+  },
+  "seo": {
+    "title": "Boom — free explosive card game online",
+    "description": "Free online elimination card game, no account needed: draw, dodge the Mega Banger and be the last one standing. 2 to 10 players, solo or with friends.",
+    "keywords": "online card game, free card game, explosive card game, multiplayer card game, card game with friends, card game no sign-up, elimination game, play cards online, online board game, card game against bots, Boom",
+    "ogAlt": "Boom: a Mega Banger drawn in ink, fuse lit, next to the name of the game",
+    "breadcrumbHome": "Home",
+    "pages": {
+      "solo": "Play Boom solo against 1 to 9 bots, no account and no waiting. Your current game is kept in your browser.",
+      "lobby": "Public Boom games waiting for players: join one or create your own.",
+      "rules": "The complete rules of Boom: what's in the box, setup, a turn, every card, combinations and what changes online.",
+      "faq": "All the answers about Boom: starting a game solo or with friends, the rules, a few strategy tips and your data.",
+      "about": "Boom, the explosive online card game, free, with no ads and no account: who makes it, and the credits.",
+      "legal": "Legal notice for the Boom website.",
+      "privacy": "How Boom handles your data: no account, no ads, no trackers.",
+      "terms": "Terms of use for the Boom game."
+    },
+    "titles": {
+      "solo": "Play solo",
+      "lobby": "Public games"
+    },
+    "game": {
+      "title": "Join my {site} game — code {code}",
+      "description": "We're waiting for you! Click to join the game: an explosive online card game, free and with no account, right in your browser.",
+      "invite": "Join my {site} game",
+      "alt": "Invitation to a game of Boom, with the game code"
+    },
+    "home": {
+      "h1Sub": "Free explosive card game online",
+      "aboutTitle": "Boom, the card game where the last one standing wins",
+      "aboutText": [
+        "Boom is a free online elimination card game, no account needed. Mega Bangers are hiding in the Stockpile: on your turn, you play as many cards as you like, then you draw. Land on a Mega Banger without a Fuse Cutter to put it out, and you blow up.",
+        "To get out of it, peek at the top of the Stockpile, shuffle it, skip your turn or pass the danger on to your neighbours. Play solo against bots, create a private game and share its code with your friends, or join a public game, in the browser, on computer, tablet or phone."
+      ],
+      "featuresTitle": "Why play Boom",
+      "features": [
+        "Free, no account, no download and no ads",
+        "2 to 10 players: solo against 1 to 9 bots, or online with friends",
+        "Quick games, 10 to 20 minutes",
+        "In French, English, Spanish and Italian, on every screen"
+      ],
+      "howTitle": "How to play Boom",
+      "steps": [
+        "Choose a nickname and an avatar.",
+        "Play solo against bots, create a private game and send its code to your friends, or join a public game.",
+        "On your turn, play as many cards as you like to see, move or pass on the danger, then draw a card.",
+        "If you draw a Mega Banger, only a Fuse Cutter can save you. The last player still in the game wins."
+      ],
+      "rulesLink": "Read the full rules",
+      "faqTitle": "Frequently asked questions",
+      "faq": [
+        {
+          "q": "What is Boom?",
+          "a": "Boom is a free online elimination card game. Everyone draws in turn, avoiding the Mega Bangers hidden in the Stockpile; whoever draws one without a Fuse Cutter is out. The last player still in the game wins."
+        },
+        {
+          "q": "Do I need to create an account or download an app?",
+          "a": "No. Boom plays right in the browser, on computer, tablet or phone, with no account, no download and no ads. Just choose a nickname and an avatar."
+        },
+        {
+          "q": "How many players can play?",
+          "a": "From 2 to 10 players. Solo, you play against 1 to 9 bots; online, the host chooses the number of seats and can fill the table with bots."
+        },
+        {
+          "q": "How do I play with my friends?",
+          "a": "Click “Create a private game”, then send the 6-character code or the link to your friends. The host starts the game when everyone's there."
+        },
+        {
+          "q": "How long does a game last?",
+          "a": "About 10 to 20 minutes. There are no rounds: you play until the last survivor."
+        }
+      ],
+      "faqLink": "All the questions"
+    }
+  },
+  "install": {
+    "button": "Install the app",
+    "iosTitle": "Install Boom on your home screen",
+    "iosText": "Play full screen, just like an app:",
+    "shareStep": "tap Share",
+    "homeStep": "then “Add to Home Screen”.",
+    "moreMenu": "On iOS 26, Share is in Safari's “•••” menu.",
+    "close": "Close"
   }
 }
