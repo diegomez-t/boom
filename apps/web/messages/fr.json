@@ -27,7 +27,8 @@
       "legal": "Mentions légales",
       "privacy": "Confidentialité",
       "terms": "Conditions",
-      "copyright": "© {year} {site}"
+      "copyright": "© {year} {site}",
+      "developedBy": "Développé par"
     },
     "prose": {
       "updated": "Mis à jour le {date}",
