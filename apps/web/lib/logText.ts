@@ -18,6 +18,8 @@ export type LogLine = {
   text: string
   /** Family of the card named in the line. */
   family?: CardFamily
+  /** The card named, when it is one card (not a Paire or a Brelan). */
+  kind?: CardKind
   /** `text` cut around the card's name, to colour the name alone. */
   parts?: { before: string; card: string; after: string }
 }
@@ -30,10 +32,16 @@ function naming(
   card: string,
   family: CardFamily,
   sentence: (card: string) => string,
+  kind?: CardKind,
 ): LogLine {
   const [before = "", ...rest] = sentence(MARK).split(MARK)
   const after = rest.join(card)
-  return { text: before + card + after, family, parts: { before, card, after } }
+  return {
+    text: before + card + after,
+    family,
+    ...(kind && { kind }),
+    parts: { before, card, after },
+  }
 }
 
 /**
@@ -58,7 +66,7 @@ export function logLine(
     values: Record<string, string | number> = {},
   ) => t(`game.log.${key}.${who(id)}`, { name: name(id), ...values })
   const withCard = (kind: CardKind, sentence: (card: string) => string) =>
-    naming(t(cardNameKey(kind)), CARD_FAMILY[kind], sentence)
+    naming(t(cardNameKey(kind)), CARD_FAMILY[kind], sentence, kind)
   const event: LogEvent = entry.event
 
   switch (event.type) {
@@ -130,7 +138,10 @@ function played(
   }
   const kind = event.effect
   const key = event.targetId ? "playedOn" : "played"
-  return naming(t(cardNameKey(kind)), CARD_FAMILY[kind], (mark) =>
-    t(`game.log.${key}.${by}`, { ...values, card: mark }),
+  return naming(
+    t(cardNameKey(kind)),
+    CARD_FAMILY[kind],
+    (mark) => t(`game.log.${key}.${by}`, { ...values, card: mark }),
+    kind,
   )
 }

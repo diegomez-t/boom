@@ -146,12 +146,23 @@ describe("logLine", () => {
       }),
     ).toMatchObject({
       family: "esquive",
+      kind: "colis-piege",
       parts: { before: "Lina joue ", card: "Colis Piégé", after: " sur toi." },
     })
     expect(line({ type: "defused", by: "max" })).toMatchObject({
       family: "danger",
       parts: { before: "Max a replacé un ", card: "Méga-Pétard", after: "." },
     })
+    // A Paire names no single card: its colour is the family's.
+    expect(
+      line({
+        type: "played",
+        by: "lina",
+        kinds: ["planque", "planque"],
+        effect: "pair",
+        targetId: "me",
+      }).kind,
+    ).toBeUndefined()
     expect(line({ type: "drew", by: "hugo", from: "top" })).toEqual({
       text: "Hugo pioche une carte.",
     })
