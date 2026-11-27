@@ -33,8 +33,11 @@ export function MainHabile() {
             strokeWidth="2"
           />
         ))}
-        {FAN.map((angle) => (
-          <g key={angle} transform={`rotate(${angle} 100 206)`}>
+      </Wobble>
+      {/* Back to front: each card, diamond included, covers the one before. */}
+      {FAN.map((angle) => (
+        <g key={angle} transform={`rotate(${angle} 100 206)`}>
+          <Wobble>
             <rect
               className={styles.paper}
               x="76"
@@ -53,18 +56,13 @@ export function MainHabile() {
               strokeWidth="0.8"
             />
             <path d="M116 120 V176 M112 120 V176" strokeWidth="0.7" />
-          </g>
-        ))}
-      </Wobble>
-      <g className={styles.accent}>
-        {FAN.map((angle) => (
+          </Wobble>
           <path
-            key={angle}
-            transform={`rotate(${angle} 100 206)`}
+            className={styles.accent}
             d="M100 134 L108 146 L100 158 L92 146 Z"
           />
-        ))}
-      </g>
+        </g>
+      ))}
       <Wobble>
         {/* the thumb pressing on the cards */}
         <path
