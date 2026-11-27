@@ -46,6 +46,7 @@ export function RuleCards() {
             id={`card-${id}`}
             className={styles.card}
             data-family={CARD_FAMILY[first]}
+            data-kind={group ? undefined : first}
             data-group={group || undefined}
           >
             <div className={styles.drawings}>
