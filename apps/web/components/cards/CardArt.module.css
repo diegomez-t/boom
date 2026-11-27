@@ -30,3 +30,26 @@
 .art[data-family="annulation"] {
   --accent: var(--family-annulation);
 }
+
+/* Cards with a colour of their own (as on PlayingCard). */
+.art[data-kind="longue-vue"] {
+  --accent: var(--card-pink);
+}
+
+.art[data-kind="main-habile"] {
+  --accent: var(--family-vol);
+}
+
+.art[data-kind="contrordre"] {
+  --accent: var(--family-danger);
+}
+
+.art[data-kind="planque"],
+.art[data-kind="tribut"] {
+  --accent: var(--family-reserve);
+}
+
+.art[data-kind="patate-chaude"],
+.art[data-kind="colis-piege"] {
+  --accent: var(--family-esquive);
+}
