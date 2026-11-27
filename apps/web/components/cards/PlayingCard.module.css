@@ -109,11 +109,6 @@ button.card:disabled {
   font-family: var(--font-title);
 }
 
-.spark {
-  fill: var(--ink);
-  font-size: 18px;
-}
-
 /* Drawing classes: every colour reads --ink, --paper or --accent. */
 
 .line {

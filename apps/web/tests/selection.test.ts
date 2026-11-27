@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest"
 import { describeSelection, nextSelection } from "../lib/selection"
 
 const hand = (...kinds: CardKind[]): CardView[] =>
-  kinds.map((kind, index) => ({ id: `${kind}-${index}`, kind, spark: false }))
+  kinds.map((kind, index) => ({ id: `${kind}-${index}`, kind }))
 
 describe("describeSelection", () => {
   it("describeSelection covers every rule", () => {

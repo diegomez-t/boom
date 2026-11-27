@@ -33,7 +33,7 @@ export function cardMoves(prev: GameView, next: GameView): CardMove[] {
   const me = next.viewerId
   const before = new Set(handOf(prev).map((c) => c.id))
   const after = new Set(handOf(next).map((c) => c.id))
-  // My cards that left the hand, to fly the very cards (spark included).
+  // My cards that left the hand, to fly the very cards.
   const lost = handOf(prev).filter((c) => !after.has(c.id))
   // A card that came into my hand is known when it is the only one that
   // did, from the only entry that brings me one.
@@ -50,7 +50,7 @@ export function cardMoves(prev: GameView, next: GameView): CardMove[] {
     return index === -1 ? fallback : (lost.splice(index, 1)[0] as CardView)
   }
   const face = (by: string, kind: CardKind, seq: number, i: number) => {
-    const ghost = { id: `ghost-${seq}-${i}`, kind, spark: false }
+    const ghost = { id: `ghost-${seq}-${i}`, kind }
     return by === me ? mine(kind, ghost) : ghost
   }
 

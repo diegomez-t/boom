@@ -23,7 +23,7 @@ export type CardKind =
   | CameloteKind
   | "fourre-tout"
 
-export type Card = { id: string; kind: CardKind; spark: boolean }
+export type Card = { id: string; kind: CardKind }
 
 export type CardFamily =
   | "danger"

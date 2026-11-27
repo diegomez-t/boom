@@ -27,7 +27,7 @@ export function rigGame(r: Rig): { game: Game; clock: TestClock } {
   const make = (kind: CardKind): Card => {
     const n = (counters.get(kind) ?? 0) + 1
     counters.set(kind, n)
-    return { id: `${kind}-${n}`, kind, spark: false }
+    return { id: `${kind}-${n}`, kind }
   }
   const settings = new Settings()
   settings.update({ turnDuration: r.turnDuration ?? 30 })

@@ -1,6 +1,6 @@
 import type { Card } from "./cards.js"
 import { HAND_DEAL, MEGA_PETARDS_IN_BOX } from "./constants.js"
-import { allCoupeMeches, buildSeries, megaPetards } from "./deck.js"
+import { allCoupeMeches, buildDeck, megaPetards } from "./deck.js"
 import { type Rng, shuffle } from "./rng.js"
 import type { DeckMode } from "./Settings.js"
 
@@ -20,14 +20,8 @@ export function setUpTable(
   rng: Rng,
   mode: DeckMode = "classic",
 ): { hands: Card[][]; reserve: Card[] } {
-  const series = buildSeries(playerCount)
-  const rest = series.filter((c) => c.kind !== "coupe-meche")
-  // The series' own Coupe-Mèches first, then the rest of the box.
-  const own = series.filter((c) => c.kind === "coupe-meche")
-  const fuses = [
-    ...own,
-    ...allCoupeMeches().filter((f) => !own.some((c) => c.spark === f.spark)),
-  ]
+  const rest = buildDeck(playerCount).filter((c) => c.kind !== "coupe-meche")
+  const fuses = allCoupeMeches()
   const hands = Array.from({ length: playerCount }, (_, i) => [
     fuses[i] as Card,
   ])

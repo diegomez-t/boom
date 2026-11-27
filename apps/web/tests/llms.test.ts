@@ -24,7 +24,7 @@ describe("llms-full.txt", () => {
   it("keeps the numbered steps, the tables and every card", () => {
     expect(text).toContain(`1. ${fr.rules.sections.setup.steps[0]}`)
     expect(text).toContain("2. Piocher (obligatoire).")
-    expect(text).toContain("| Joueurs | Série utilisée |")
+    expect(text).toContain("| Joueurs | Cartes utilisées |")
     for (const name of ["Méga-Pétard", "Coupe-Mèche", "Camelotes"])
       expect(text).toContain(`##### ${name}`)
     expect(text).toContain(fr.rules.sections.cards.entries["fourre-tout"].count)

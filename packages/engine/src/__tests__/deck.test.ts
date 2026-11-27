@@ -1,26 +1,20 @@
 import { describe, expect, it } from "vitest"
 import { CAMELOTES } from "../cards.js"
-import { buildSeries, megaPetards } from "../deck.js"
+import { buildDeck, megaPetards } from "../deck.js"
 
 const count = (cards: { kind: string }[], kind: string) =>
   cards.filter((c) => c.kind === kind).length
 
-describe("buildSeries", () => {
-  it("buildSeries sizes", () => {
-    expect(buildSeries(2)).toHaveLength(44)
-    expect(buildSeries(3)).toHaveLength(44)
-    for (const n of [4, 5, 6, 7]) expect(buildSeries(n)).toHaveLength(67)
-    for (const n of [8, 9, 10]) expect(buildSeries(n)).toHaveLength(111)
-  })
-
-  it("spark series only for 2-3 players", () => {
-    expect(buildSeries(3).every((c) => c.spark)).toBe(true)
-    expect(buildSeries(5).some((c) => c.spark)).toBe(false)
-    expect(buildSeries(9).filter((c) => c.spark)).toHaveLength(44)
+describe("buildDeck", () => {
+  it("buildDeck sizes", () => {
+    expect(buildDeck(2)).toHaveLength(44)
+    expect(buildDeck(3)).toHaveLength(44)
+    for (const n of [4, 5, 6, 7]) expect(buildDeck(n)).toHaveLength(67)
+    for (const n of [8, 9, 10]) expect(buildDeck(n)).toHaveLength(111)
   })
 
   it("composition per kind", () => {
-    const deck = buildSeries(10)
+    const deck = buildDeck(10)
     const expected: Record<string, number> = {
       "coupe-meche": 10,
       "patate-chaude": 5,
@@ -41,17 +35,17 @@ describe("buildSeries", () => {
   })
 
   it("ids are unique", () => {
-    expect(new Set(buildSeries(10).map((c) => c.id)).size).toBe(111)
+    expect(new Set(buildDeck(10).map((c) => c.id)).size).toBe(111)
   })
 
   it("is deterministic", () => {
-    expect(buildSeries(4)).toEqual(buildSeries(4))
+    expect(buildDeck(4)).toEqual(buildDeck(4))
   })
 
   it("rejects invalid player counts", () => {
-    expect(() => buildSeries(1)).toThrow()
-    expect(() => buildSeries(11)).toThrow()
-    expect(() => buildSeries(2.5)).toThrow()
+    expect(() => buildDeck(1)).toThrow()
+    expect(() => buildDeck(11)).toThrow()
+    expect(() => buildDeck(2.5)).toThrow()
   })
 })
 
@@ -60,9 +54,7 @@ describe("megaPetards", () => {
     expect(megaPetards(2)).toHaveLength(1)
     expect(megaPetards(10)).toHaveLength(9)
     expect(megaPetards(3).map((c) => c.id)).toEqual(["m1", "m2"])
-    expect(
-      megaPetards(3).every((c) => c.kind === "mega-petard" && !c.spark),
-    ).toBe(true)
+    expect(megaPetards(3).every((c) => c.kind === "mega-petard")).toBe(true)
   })
 
   it("rejects invalid player counts", () => {

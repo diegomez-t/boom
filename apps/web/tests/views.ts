@@ -3,7 +3,6 @@ import type { CardKind, CardView, GameView, PlayerView } from "@boom/engine"
 export const card = (id: string, kind: CardKind): CardView => ({
   id,
   kind,
-  spark: false,
 })
 
 export const player = (

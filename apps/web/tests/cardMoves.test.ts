@@ -22,7 +22,6 @@ const after = (events: LogEvent[], extra: Partial<GameView> = {}) =>
 const ghost = (seq: number, i: number, kind: CardView["kind"]) => ({
   id: `ghost-${seq}-${i}`,
   kind,
-  spark: false,
 })
 
 describe("cardMoves", () => {
@@ -147,8 +146,8 @@ describe("cardMoves", () => {
   })
 
   it("my play flies the very cards that left my hand", () => {
-    const sparked = { id: "c2", kind: "tribut", spark: true } as const
-    const before = withHand(prev, [card("c1", "planque"), sparked])
+    const played = { id: "c2", kind: "tribut" } as const
+    const before = withHand(prev, [card("c1", "planque"), played])
     const next = withHand(
       after([
         {
@@ -162,7 +161,7 @@ describe("cardMoves", () => {
       [card("c1", "planque")],
     )
     expect(cardMoves(before, next)).toEqual([
-      { from: { player: "me" }, to: "ashes", card: sparked },
+      { from: { player: "me" }, to: "ashes", card: played },
     ])
   })
 
