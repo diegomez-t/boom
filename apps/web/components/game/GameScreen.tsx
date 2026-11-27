@@ -11,6 +11,7 @@ import { useTranslations } from "next-intl"
 import { useEffect, useRef, useState } from "react"
 import { Toast } from "@/components/ink/Toast"
 import { ConnectionError, type GameConnection } from "@/lib/connection/types"
+import { loadShowJournal, saveShowJournal } from "@/lib/journalPref"
 import { pendingHint } from "@/lib/pendingHint"
 import { drawOdds } from "@/lib/risk"
 import { describeSelection, nextSelection } from "@/lib/selection"
@@ -68,6 +69,13 @@ export function GameScreen({
   const { room, offset } = useConnection(connection)
   const [selected, setSelected] = useState<string[]>([])
   const [picking, setPicking] = useState<Picking>(null)
+  // Read once mounted: the server render has no storage.
+  const [showJournal, setShowJournal] = useState(false)
+  useEffect(() => setShowJournal(loadShowJournal()), [])
+  const toggleJournal = () => {
+    saveShowJournal(!showJournal)
+    setShowJournal(!showJournal)
+  }
   // A refusal, with the dialog open when the action was sent: it shows in
   // that dialog (a toast would sit behind it), or in the toast without one.
   const [error, setError] = useState<{
@@ -184,6 +192,8 @@ export function GameScreen({
       <GameHeader
         odds={drawOdds(game)}
         showReserve={game.settings.showReserveCount}
+        showJournal={showJournal}
+        onToggleJournal={toggleJournal}
         onLeave={leave}
       />
       <OpponentBand
@@ -198,6 +208,7 @@ export function GameScreen({
       <TableCenter
         view={game}
         onDraw={free ? () => act({ type: "draw" }) : undefined}
+        showJournal={showJournal}
       />
       {game.peek &&
         !(pending?.type === "reorder" && pending.playerId === me.id) && (

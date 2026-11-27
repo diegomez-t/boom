@@ -586,6 +586,21 @@ describe("GameScreen", () => {
     expect(screen().querySelector("[role='status']")?.textContent).toBe("")
   })
 
+  it("shows the journal only when asked, and remembers it", async () => {
+    localStorage.removeItem("boom:journal")
+    await mount(fakeConnection(async () => {}))
+    const wrapper = () =>
+      screen().querySelector("[data-journal]")?.parentElement as HTMLElement
+    // Hidden from sight, still read out by screen readers.
+    expect(wrapper().classList.contains("visually-hidden")).toBe(true)
+    await click(button("Afficher le registre"))
+    expect(wrapper().classList.contains("visually-hidden")).toBe(false)
+    expect(localStorage.getItem("boom:journal")).toBe("true")
+    await click(button("Masquer le registre"))
+    expect(wrapper().classList.contains("visually-hidden")).toBe(true)
+    localStorage.removeItem("boom:journal")
+  })
+
   it("the menu closes on Escape and on a click outside", async () => {
     await mount(fakeConnection(async () => {}))
     const menu = screen().querySelector("details") as HTMLDetailsElement

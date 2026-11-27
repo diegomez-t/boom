@@ -1,6 +1,6 @@
 "use client"
 
-import { Logout, Menu } from "@getpapillon/papicons"
+import { List, Logout, Menu } from "@getpapillon/papicons"
 import { useTranslations } from "next-intl"
 import { type ReactNode, useEffect, useRef, useState } from "react"
 import { InkButton } from "@/components/ink/InkButton"
@@ -11,6 +11,9 @@ type Props = {
   odds: DrawOdds
   /** The game's setting: false hides the Réserve's count and the odds. */
   showReserve?: boolean
+  /** The journal is shown; the menu switches it. */
+  showJournal?: boolean
+  onToggleJournal?: () => void
   onLeave: () => void
 }
 
@@ -21,7 +24,13 @@ function shut(menu: HTMLDetailsElement | null) {
 }
 
 /** Logo, the risk of the next draw, and the menu (leave the game). */
-export function GameHeader({ odds, showReserve = true, onLeave }: Props) {
+export function GameHeader({
+  odds,
+  showReserve = true,
+  showJournal = false,
+  onToggleJournal,
+  onLeave,
+}: Props) {
   const t = useTranslations("game.header")
   const menu = useRef<HTMLDetailsElement>(null)
   const [open, setOpen] = useState(false)
@@ -98,6 +107,19 @@ export function GameHeader({ odds, showReserve = true, onLeave }: Props) {
           <Menu size={22} color="currentColor" />
         </summary>
         <div className={styles.panel}>
+          {onToggleJournal && (
+            <InkButton
+              variant="ghost"
+              icon={<List size={18} color="currentColor" />}
+              aria-pressed={showJournal}
+              onClick={() => {
+                shut(menu.current)
+                onToggleJournal()
+              }}
+            >
+              {t(showJournal ? "hideJournal" : "showJournal")}
+            </InkButton>
+          )}
           <InkButton
             variant="ghost"
             icon={<Logout size={18} color="currentColor" />}
