@@ -1,7 +1,8 @@
 {
   "app": {
     "name": "Boom",
-    "description": "Le jeu de cartes où l'on s'élimine à coups de bombes."
+    "description": "Le jeu de cartes où l'on s'élimine à coups de bombes.",
+    "home": "Accueil de Boom"
   },
   "profile": {
     "title": "Mon profil",
@@ -26,7 +27,8 @@
       "legal": "Mentions légales",
       "privacy": "Confidentialité",
       "terms": "Conditions",
-      "copyright": "© {year} {site}"
+      "copyright": "© {year} {site}",
+      "developedBy": "Développé par"
     },
     "prose": {
       "updated": "Mis à jour le {date}",
@@ -170,7 +172,10 @@
       "leave": "Quitter la partie",
       "riskLong": "{reserve} · <em>{mega}</em>",
       "riskLongWith": "{reserve} · <em>{mega}</em> · {risk}",
-      "riskShort": "{short} · <em>{mega}</em>"
+      "riskShort": "{short} · <em>{mega}</em>",
+      "megaOnly": "<em>{mega}</em>",
+      "showJournal": "Afficher le registre",
+      "hideJournal": "Masquer le registre"
     },
     "opponents": {
       "label": "Adversaires",
@@ -188,7 +193,8 @@
       "reserve": "Réserve",
       "ashes": "Tas de cendres",
       "ashesShort": "Cendres",
-      "ashesEmpty": "Tas de cendres vide"
+      "ashesEmpty": "Tas de cendres vide",
+      "draw": "Piocher la carte du dessus de la Réserve"
     },
     "journal": {
       "title": "Journal",
@@ -215,7 +221,7 @@
     },
     "hint": {
       "wait": "{name} joue…",
-      "choose": "Choisis des cartes à jouer, ou pioche pour finir ton tour.",
+      "choose": "Touche une carte pour la choisir, encore une fois pour la jouer, ou touche la Réserve pour piocher.",
       "pending": "Une action est en cours.",
       "needsTarget": "Paire : tu prendras une carte au hasard au joueur de ton choix.",
       "needsTargetAndName": "Brelan : tu demanderas la carte de ton choix au joueur de ton choix."
@@ -488,7 +494,17 @@
       "none": "Aucun",
       "seconds": "{seconds} s",
       "publicHint": "Une partie publique a toujours un minuteur."
-    }
+    },
+    "deckMode": {
+      "label": "Paquet",
+      "classic": "Classique",
+      "expeditive": "Expéditif",
+      "classicHint": "Un Coupe-Mèche par joueur, aucun dans la Réserve.",
+      "expeditiveHint": "Tous les Coupe-Mèche et les 9 Méga-Pétards en jeu : partie expéditive."
+    },
+    "showReserveCount": "Afficher le nombre de cartes de la Réserve",
+    "shown": "Affiché",
+    "hidden": "Masqué"
   },
   "crash": {
     "title": "Quelque chose a sauté",
@@ -528,10 +544,6 @@
             ["Méga-Pétard", "La carte qui élimine"],
             ["Coupe-Mèche", "La seule carte qui sauve d'un Méga-Pétard"],
             [
-              "Étincelle ✦",
-              "Petit symbole imprimé dans le coin de certaines cartes : il sert uniquement à trier le paquet selon le nombre de joueurs"
-            ],
-            [
               "Camelote",
               "Carte sans effet propre, utile uniquement en combinaison"
             ]
@@ -541,17 +553,12 @@
       "material": {
         "heading": "Le matériel : 120 cartes",
         "body": [
-          "Le paquet compte 120 cartes : 9 Méga-Pétards et 111 autres cartes réparties en deux séries. La série <b>✦ Étincelle</b> (44 cartes) sert aux parties à 2 ou 3 joueurs ; la série <b>sans symbole</b> (67 cartes) sert aux parties de 4 à 7 joueurs ; de 8 à 10 joueurs, on mélange les deux."
+          "Le paquet compte 120 cartes : 9 Méga-Pétards et 111 autres cartes. On n'en utilise qu'une partie selon le nombre de joueurs : 44 cartes à 2 ou 3 joueurs, 67 de 4 à 7 joueurs, les 111 de 8 à 10 joueurs."
         ],
         "table": {
-          "head": [
-            "Carte",
-            "Série ✦ (2-3 joueurs)",
-            "Série sans symbole (4-7 joueurs)",
-            "Total (8-10 joueurs)"
-          ],
+          "head": ["Carte", "2-3 joueurs", "4-7 joueurs", "8-10 joueurs"],
           "rows": [
-            ["Méga-Pétard", "—", "—", "9 (aucun symbole)"],
+            ["Méga-Pétard", "1-2", "3-6", "7-9"],
             ["Coupe-Mèche", "3", "7", "10"],
             ["Patate Chaude", "2", "3", "5"],
             ["Colis Piégé", "2", "3", "5"],
@@ -579,33 +586,32 @@
           ]
         },
         "after": [
-          "<b>Les Méga-Pétards</b> ne portent aucun symbole et ne sont rangés dans aucune série. Quel que soit le nombre de joueurs, on en met toujours <b>nombre de joueurs − 1</b> (de 1 à 9) dans la partie.",
-          "<b>Les 5 modèles de Camelotes</b> : Boulon Rouillé, Bobine de Fil, Allumette Mouillée, Bout de Ficelle et Vieux Ressort. Chaque modèle existe en 3 exemplaires ✦ et en 4 exemplaires sans symbole."
+          "<b>Les Méga-Pétards</b> : quel que soit le nombre de joueurs, on en met toujours <b>nombre de joueurs − 1</b> (de 1 à 9) dans la partie.",
+          "<b>Les 5 modèles de Camelotes</b> : Boulon Rouillé, Bobine de Fil, Allumette Mouillée, Bout de Ficelle et Vieux Ressort. Chaque modèle compte 3 exemplaires à 2 ou 3 joueurs, 4 de 4 à 7 joueurs et 7 de 8 à 10 joueurs."
         ]
       },
       "players": {
         "heading": "Selon le nombre de joueurs",
         "body": [
-          "Le nombre de cartes dans la Réserve au début de la partie se calcule ainsi : cartes de la série utilisée, moins un Coupe-Mèche par joueur, moins 7 cartes distribuées par joueur, plus les Méga-Pétards ajoutés."
+          "Le nombre de cartes dans la Réserve au début de la partie se calcule ainsi : cartes utilisées pour ce nombre de joueurs sans les Coupe-Mèche, moins 7 cartes distribuées par joueur, plus les Méga-Pétards ajoutés."
         ],
         "table": {
           "head": [
             "Joueurs",
-            "Série utilisée",
+            "Cartes utilisées",
             "Méga-Pétards ajoutés",
-            "Coupe-Mèche restant dans la Réserve",
             "Cartes dans la Réserve au départ"
           ],
           "rows": [
-            ["2", "✦ (44)", "1", "1", "29"],
-            ["3", "✦ (44)", "2", "0", "22"],
-            ["4", "Sans symbole (67)", "3", "3", "38"],
-            ["5", "Sans symbole (67)", "4", "2", "31"],
-            ["6", "Sans symbole (67)", "5", "1", "24"],
-            ["7", "Sans symbole (67)", "6", "0", "17"],
-            ["8", "Les deux (111)", "7", "2", "54"],
-            ["9", "Les deux (111)", "8", "1", "47"],
-            ["10", "Les deux (111)", "9", "0", "40"]
+            ["2", "44", "1", "28"],
+            ["3", "44", "2", "22"],
+            ["4", "67", "3", "35"],
+            ["5", "67", "4", "29"],
+            ["6", "67", "5", "23"],
+            ["7", "67", "6", "17"],
+            ["8", "111", "7", "52"],
+            ["9", "111", "8", "46"],
+            ["10", "111", "9", "40"]
           ]
         }
       },
@@ -616,8 +622,8 @@
         ],
         "steps": [
           "Les 9 Méga-Pétards sont mis de côté.",
-          "On garde la série qui correspond au nombre de joueurs : les cartes ✦ à 2 ou 3 joueurs, les cartes sans symbole de 4 à 7 joueurs, toutes les cartes de 8 à 10 joueurs.",
-          "Chaque joueur reçoit un Coupe-Mèche. Ceux qui restent retournent dans le paquet.",
+          "On garde les cartes prévues pour ce nombre de joueurs (voir le tableau du matériel) : 44 à 2 ou 3 joueurs, 67 de 4 à 7 joueurs, 111 de 8 à 10 joueurs.",
+          "Chaque joueur reçoit un Coupe-Mèche. Ceux qui restent sont rangés dans la boîte : on ne peut jamais piocher de Coupe-Mèche, il y en a autant que de joueurs.",
           "Le paquet est mélangé et chaque joueur reçoit 7 cartes, qu'il garde secrètes. Chacun a donc 8 cartes en main, dont un Coupe-Mèche.",
           "On glisse dans le paquet autant de Méga-Pétards que le nombre de joueurs moins un (5 joueurs : 4 Méga-Pétards). Ainsi, tous les joueurs sauf un finiront par sauter.",
           "Le paquet est mélangé et forme la Réserve, face cachée. Le Tas de cendres se forme à côté.",
@@ -625,7 +631,8 @@
         ],
         "after": [
           "Les mains sont distribuées <b>avant</b> d'ajouter les Méga-Pétards : personne ne commence la partie avec un Méga-Pétard en main.",
-          "Autour d'une vraie table, commence le joueur qui a le plus récemment allumé une bougie (en cas de doute, le plus jeune) ; en ligne, c'est le hasard qui décide."
+          "Autour d'une vraie table, commence le joueur qui a le plus récemment allumé une bougie (en cas de doute, le plus jeune) ; en ligne, c'est le hasard qui décide.",
+          "<b>Variante Expéditive</b> (réglage de l'hôte) : tous les Coupe-Mèche (10) et tous les Méga-Pétards (9) sont en jeu. Chacun commence quand même avec un seul Coupe-Mèche : les autres sont mélangés à la Réserve après la distribution, on peut donc en piocher, mais les Méga-Pétards pleuvent : la partie est expéditive. L'hôte peut aussi masquer le nombre de cartes de la Réserve."
         ]
       },
       "turn": {
@@ -653,18 +660,18 @@
       "cards": {
         "heading": "Les cartes une à une",
         "body": [
-          "Il y a 13 sortes de cartes, dont les Camelotes en 5 modèles. Pour chacune : le nombre d'exemplaires (série ✦ / sans symbole), le moment où on la joue et son effet exact."
+          "Il y a 13 sortes de cartes, dont les Camelotes en 5 modèles. Pour chacune : le nombre d'exemplaires (à 2-3 / 4-7 / 8-10 joueurs), le moment où on la joue et son effet exact."
         ],
         "entries": {
           "mega-petard": {
-            "count": "9 cartes, sans symbole",
+            "count": "9 cartes",
             "body": [
               "<b>Quand</b> : jamais joué volontairement ; il est révélé quand on le pioche.",
               "<b>Effet</b> : dès que tu le pioches, tout le monde le voit. Si tu as un Coupe-Mèche en main, il te sauve (voir ci-dessous). Sinon, tu es <b>éliminé</b> : toute ta main et le Méga-Pétard partent sur le Tas de cendres, et tu ne joues plus de la partie."
             ]
           },
           "coupe-meche": {
-            "count": "3 ✦ / 7 sans symbole",
+            "count": "3 / 7 / 10",
             "body": [
               "<b>Quand</b> : uniquement juste après avoir pioché un Méga-Pétard.",
               "<b>Effet</b> : tu échappes à l'élimination. Le Coupe-Mèche part sur le Tas de cendres, puis tu replaces le Méga-Pétard <b>en secret</b> dans la Réserve, à l'endroit de ton choix : dessus, deuxième, au milieu, tout en bas… Tu ne peux ni regarder ni réorganiser les autres cartes. Ton tour se termine ensuite.",
@@ -673,14 +680,14 @@
             ]
           },
           "patate-chaude": {
-            "count": "2 ✦ / 3 sans symbole",
+            "count": "2 / 3 / 5",
             "body": [
               "<b>Quand</b> : pendant ton tour.",
               "<b>Effet</b> : ton tour se termine immédiatement <b>sans piocher</b>, et le joueur suivant doit jouer <b>2 tours d'affilée</b>. À chacun de ces tours, il joue normalement (des cartes ou rien, puis il pioche)."
             ]
           },
           "colis-piege": {
-            "count": "2 ✦ / 3 sans symbole",
+            "count": "2 / 3 / 5",
             "body": [
               "<b>Quand</b> : pendant ton tour.",
               "<b>Effet</b> : comme la Patate Chaude, mais tu choisis <b>n'importe quel autre joueur</b> : c'est lui qui joue 2 tours d'affilée. Le jeu reprend ensuite à partir de lui, dans le sens habituel. Les joueurs placés entre vous deux sautent leur tour.",
@@ -688,42 +695,42 @@
             ]
           },
           "planque": {
-            "count": "4 ✦ / 6 sans symbole",
+            "count": "4 / 6 / 10",
             "body": [
               "<b>Quand</b> : pendant ton tour.",
               "<b>Effet</b> : ton tour se termine immédiatement <b>sans piocher</b>. Si tu dois jouer plusieurs tours (Patate Chaude, Colis Piégé), une Planque n'en annule <b>qu'un seul</b> : il faut deux Planques pour éviter les deux."
             ]
           },
           "longue-vue": {
-            "count": "3 ✦ / 3 sans symbole",
+            "count": "3 / 3 / 6",
             "body": [
               "<b>Quand</b> : pendant ton tour.",
               "<b>Effet</b> : regarde en secret les 3 premières cartes de la Réserve, sans changer leur ordre ni les montrer. Ton tour continue."
             ]
           },
           "main-habile": {
-            "count": "2 ✦ / 4 sans symbole",
+            "count": "2 / 4 / 6",
             "body": [
               "<b>Quand</b> : pendant ton tour.",
               "<b>Effet</b> : regarde en secret les 3 premières cartes de la Réserve et remets-les face cachée sur la Réserve <b>dans l'ordre que tu veux</b>. Ton tour continue."
             ]
           },
           "grand-chambard": {
-            "count": "2 ✦ / 4 sans symbole",
+            "count": "2 / 4 / 6",
             "body": [
               "<b>Quand</b> : pendant ton tour.",
               "<b>Effet</b> : mélange toute la Réserve. C'est l'idéal quand tu sais (ou crains) qu'un Méga-Pétard est sur le dessus. Ton tour continue."
             ]
           },
           "fond-de-caisse": {
-            "count": "3 ✦ / 4 sans symbole",
+            "count": "3 / 4 / 7",
             "body": [
               "<b>Quand</b> : pendant ton tour.",
               "<b>Effet</b> : termine ton tour en piochant la carte <b>du dessous</b> de la Réserve au lieu de celle du dessus. Si c'est un Méga-Pétard, les règles normales s'appliquent."
             ]
           },
           "tribut": {
-            "count": "2 ✦ / 4 sans symbole",
+            "count": "2 / 4 / 6",
             "body": [
               "<b>Quand</b> : pendant ton tour.",
               "<b>Effet</b> : choisis un autre joueur. Il doit te donner 1 carte de sa main, <b>au choix de celui qui donne</b>. S'il n'a aucune carte, il ne se passe rien.",
@@ -731,24 +738,24 @@
             ]
           },
           "contrordre": {
-            "count": "4 ✦ / 5 sans symbole",
+            "count": "4 / 5 / 9",
             "body": [
               "<b>Quand</b> : à n'importe quel moment, <b>même hors de ton tour</b>, tant que l'effet visé n'est pas encore appliqué.",
               "<b>Effet</b> : annule l'action d'une autre carte ou d'une combinaison, comme si elle n'avait jamais été jouée. Les cartes annulées restent sur le Tas de cendres.",
               "Un Contrordre peut être annulé par un autre Contrordre, qui peut l'être à son tour, et ainsi de suite. On compte les Contrordres posés : nombre impair, l'action est annulée ; nombre pair, elle s'applique.",
               "Il peut viser une combinaison (Paire, Brelan), mais <b>pas</b> un Méga-Pétard ni un Coupe-Mèche.",
-              "<b>En ligne</b> : après chaque carte à effet ou combinaison, une fenêtre de 3 secondes s'ouvre pour poser un Contrordre (voir « Ce qui change en ligne »)."
+              "<b>En ligne</b> : après chaque carte à effet ou combinaison, une fenêtre de 5 secondes s'ouvre pour poser un Contrordre (voir « Ce qui change en ligne »)."
             ]
           },
           "camelotes": {
             "name": "Camelotes",
-            "count": "5 modèles, 3 ✦ / 4 sans symbole par modèle",
+            "count": "5 modèles, 3 / 4 / 7 par modèle",
             "body": [
               "<b>Effet</b> : aucun effet seules. Deux Camelotes identiques jouées ensemble forment une <b>Paire</b> (voir les combinaisons) qui te permet de prendre une carte au hasard dans la main d'un autre joueur."
             ]
           },
           "fourre-tout": {
-            "count": "2 ✦ / 4 sans symbole",
+            "count": "2 / 4 / 6",
             "body": [
               "<b>Effet</b> : joker de Camelote. Il remplace n'importe quel modèle de Camelote dans une Paire ou un Brelan. Il ne peut <b>pas</b> remplacer une carte à effet (Grand Chambard, Patate Chaude, etc.) et n'a aucun effet seul.",
               "Une combinaison doit contenir au moins une vraie Camelote : deux Fourre-Tout seuls ne forment pas une Paire, mais deux Fourre-Tout et une Camelote forment un Brelan valide."
@@ -791,11 +798,11 @@
         ],
         "items": [
           "<b>Mise en place automatique</b>, selon les tableaux ci-dessus ; le premier joueur est tiré au hasard.",
-          "<b>Fenêtre de Contrordre</b> : après chaque carte à effet ou combinaison jouée, une fenêtre de <b>3 secondes</b> s'ouvre pour tous les joueurs encore en jeu, avec un compte à rebours visible. Sa durée ne dépend jamais de qui détient un Contrordre. Elle se ferme plus tôt seulement si tous ceux qui peuvent réagir ont choisi « Laisser passer ». Un Contrordre posé rouvre une fenêtre de 3 secondes pour un contre-Contrordre, et ainsi de suite. L'effet s'applique (ou non, selon le nombre de Contrordres) quand la dernière fenêtre se ferme.",
+          "<b>Fenêtre de Contrordre</b> : après chaque carte à effet ou combinaison jouée, une fenêtre de <b>5 secondes</b> s'ouvre pour tous les joueurs encore en jeu, avec un compte à rebours visible. Sa durée ne dépend jamais de qui détient un Contrordre. Elle se ferme plus tôt seulement si tous ceux qui peuvent réagir ont choisi « Laisser passer ». Un Contrordre posé rouvre une fenêtre de 5 secondes pour un contre-Contrordre, et ainsi de suite. L'effet s'applique (ou non, selon le nombre de Contrordres) quand la dernière fenêtre se ferme.",
           "<b>Qui peut réagir</b> : tous les joueurs encore en jeu, sauf celui qui vient de poser la carte visée. On n'annule pas sa propre carte, mais on peut contrer, dans la fenêtre suivante, le Contrordre qui la vise.",
           "<b>Tribut</b> : le joueur visé a <b>15 secondes</b> pour choisir la carte qu'il donne ; passé ce délai, une carte de sa main est tirée au hasard.",
           "<b>Coupe-Mèche</b> : il se joue automatiquement quand tu pioches un Méga-Pétard. Tu choisis ensuite, <b>en secret</b>, la place du Méga-Pétard dans la Réserve (dessus, 2e, …, dessous), dans le temps de ton minuteur de tour ou en 30 secondes s'il n'y en a pas ; sinon, la place est tirée au hasard. Les autres voient seulement que tu as replacé un Méga-Pétard.",
-          "<b>Minuteur de tour</b> (aucun, 15, 30 ou 60 secondes, au choix de l'hôte) : quand il expire, un bot joue ce tour à ta place. Il est en pause pendant les fenêtres de Contrordre et le choix d'un Tribut. Une partie publique a toujours un minuteur.",
+          "<b>Minuteur de tour</b> (aucun, 15, 30 ou 60 secondes, au choix de l'hôte) : quand il expire, un bot joue ce tour à ta place. Il compte le temps pour jouer une carte ou piocher : chaque carte ou combinaison jouée le remet à zéro, et il est en pause pendant les fenêtres de Contrordre et le choix d'un Tribut. Une partie publique a toujours un minuteur.",
           "<b>Colis Piégé</b> : il vise toujours un autre joueur, jamais toi-même.",
           "<b>Informations publiques</b>, affichées en permanence : le nombre de cartes dans la Réserve, le nombre de cartes en main de chaque joueur, les tours qu'il reste à jouer au joueur actif, les joueurs éliminés et leur ordre d'élimination, la dernière carte du Tas de cendres. Les cartes vues avec la Longue-Vue ou la Main Habile, la carte reçue par Tribut ou par Paire et la place choisie pour un Méga-Pétard restent connues du seul joueur concerné.",
           "<b>Quitter une partie en cours</b> : tu n'es pas éliminé. Ta place est gardée et un bot la joue ; tu peux la reprendre à tout moment avant la fin, depuis le même navigateur, avec le lien ou le code de la partie. Dans le salon d'attente, quitter libère ta place."
@@ -939,7 +946,7 @@
           },
           {
             "q": "Comment marche le Contrordre en ligne ?",
-            "a": "Après chaque carte à effet ou combinaison, une fenêtre de 3 secondes s'ouvre pour tous les joueurs encore en jeu, sauf celui qui vient de jouer. Clique sur « Contrordre » pour annuler l'action, ou sur « Laisser passer ». Un Contrordre rouvre une fenêtre de 3 secondes pour un contre-Contrordre : avec un nombre impair de Contrordres, l'action est annulée ; avec un nombre pair, elle s'applique. On ne peut contrer ni un Méga-Pétard ni un Coupe-Mèche."
+            "a": "Après chaque carte à effet ou combinaison, une fenêtre de 5 secondes s'ouvre pour tous les joueurs encore en jeu, sauf celui qui vient de jouer. Clique sur « Contrordre » pour annuler l'action, ou sur « Laisser passer ». Un Contrordre rouvre une fenêtre de 5 secondes pour un contre-Contrordre : avec un nombre impair de Contrordres, l'action est annulée ; avec un nombre pair, elle s'applique. On ne peut contrer ni un Méga-Pétard ni un Coupe-Mèche."
           },
           {
             "q": "Quelles cartes peuvent former une Paire ou un Brelan ?",

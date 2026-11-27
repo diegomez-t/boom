@@ -15,7 +15,11 @@ function Sentence({ line }: { line: LogLine }) {
   return (
     <>
       {line.parts.before}
-      <span className={styles.card} data-family={line.family}>
+      <span
+        className={styles.card}
+        data-family={line.family}
+        data-kind={line.kind}
+      >
         {line.parts.card}
       </span>
       {line.parts.after}

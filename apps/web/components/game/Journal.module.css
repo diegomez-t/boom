@@ -62,6 +62,29 @@
   color: var(--family-annulation-text);
 }
 
+/* Cards with a colour of their own (as on the cards). */
+.card[data-kind="longue-vue"] {
+  color: var(--card-pink);
+}
+
+.card[data-kind="main-habile"] {
+  color: var(--family-vol-text);
+}
+
+.card[data-kind="contrordre"] {
+  color: var(--family-danger-text);
+}
+
+.card[data-kind="planque"],
+.card[data-kind="tribut"] {
+  color: var(--family-reserve-text);
+}
+
+.card[data-kind="patate-chaude"],
+.card[data-kind="colis-piege"] {
+  color: var(--family-esquive-text);
+}
+
 /* On a phone, only the latest line, without the title. */
 @media (max-width: 640px) {
   .journal {

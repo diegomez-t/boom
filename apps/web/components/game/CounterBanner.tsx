@@ -92,7 +92,8 @@ function describe(pending: Window, view: GameView, t: Translate) {
     ? t("game.counter.withConsequence", { play: sentence, consequence })
     : t("game.counter.sentence", { play: sentence })
   const [before = "", ...rest] = text.split(MARK)
-  return { before, card, after: rest.join(card), family }
+  const kind = combo ? undefined : (play.effect as CardKind)
+  return { before, card, after: rest.join(card), family, kind }
 }
 
 /** Who countered last, and whether the play now stands or falls. */
@@ -153,7 +154,11 @@ export function CounterBanner({
         {line && (
           <>
             {line.before}
-            <span className={styles.card} data-family={line.family}>
+            <span
+              className={styles.card}
+              data-family={line.family}
+              data-kind={line.kind}
+            >
               {line.card}
             </span>
             {line.after}

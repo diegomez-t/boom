@@ -65,11 +65,11 @@ Boom réutilise la **mécanique technique de Skyoo** (serveur temps réel, salon
 
 Les règles du document font foi. Le jeu en ligne ajoute les éléments suivants, validés avec Diego :
 
-- **Mise en place automatique** : série de cartes, Coupe-Mèche distribués, 7 cartes par joueur, Méga-Pétards ajoutés (joueurs − 1), Réserve mélangée, selon les tableaux de la section 2 des règles. Le premier joueur est tiré au hasard (la règle « dernier à avoir allumé une bougie » n'a pas d'équivalent en ligne).
-- **Fenêtre de Contrordre** : après chaque carte à effet ou combinaison jouée, une fenêtre de **3 secondes** s'ouvre pour tous les joueurs encore en jeu, avec un compte à rebours visible. Sa durée **ne dépend jamais** de qui détient un Contrordre. Elle se ferme plus tôt seulement si **tous** les joueurs éligibles ont cliqué « Laisser passer ». Un Contrordre posé rouvre une fenêtre de 3 secondes pour un contre-Contrordre, et ainsi de suite. L'effet s'applique (ou non, selon la parité) quand la dernière fenêtre se ferme.
+- **Mise en place automatique** : cartes prévues pour le nombre de joueurs, un Coupe-Mèche par joueur (les autres restent dans la boîte, on n'en pioche jamais), 7 cartes par joueur, Méga-Pétards ajoutés (joueurs − 1), Réserve mélangée, selon les tableaux de la section 2 des règles. Réglage « Paquet » : **Classique** (par défaut) ou **Expéditif** (les 10 Coupe-Mèche et les 9 Méga-Pétards en jeu, chacun commence avec un seul Coupe-Mèche, les autres sont glissés dans la Réserve après la distribution). Réglage « Afficher le nombre de cartes de la Réserve » (oui par défaut) : non masque le compteur de la Réserve et le risque de pioche. Le premier joueur est tiré au hasard (la règle « dernier à avoir allumé une bougie » n'a pas d'équivalent en ligne).
+- **Fenêtre de Contrordre** : après chaque carte à effet ou combinaison jouée, une fenêtre de **5 secondes** s'ouvre pour tous les joueurs encore en jeu, avec un compte à rebours visible. Sa durée **ne dépend jamais** de qui détient un Contrordre. Elle se ferme plus tôt seulement si **tous** les joueurs éligibles ont cliqué « Laisser passer ». Un Contrordre posé rouvre une fenêtre de 5 secondes pour un contre-Contrordre, et ainsi de suite. L'effet s'applique (ou non, selon la parité) quand la dernière fenêtre se ferme.
 - **Tribut** : le joueur visé a **15 secondes** pour choisir la carte qu'il donne ; passé ce délai, une carte est tirée au hasard dans sa main.
 - **Coupe-Mèche** : il est joué automatiquement quand on pioche un Méga-Pétard (la règle l'impose). Le joueur choisit ensuite la position du Méga-Pétard dans la Réserve (dessus, 2e, …, dessous) ; il a le temps de son minuteur de tour, sinon la position est tirée au hasard. Les autres voient seulement « X a replacé un Méga-Pétard ».
-- **Minuteur de tour** comme dans Skyoo : réglage de la partie (aucun, 15 s, 30 s, 60 s). Quand il expire, un bot joue à la place du joueur pour ce tour. Le minuteur est en pause pendant les fenêtres de Contrordre et le choix d'un Tribut. « Aucun » n'est proposé qu'en solo et en partie privée ; une partie publique a toujours un minuteur. Le choix de la position du Méga-Pétard est toujours limité (temps du minuteur, ou 30 s s'il n'y en a pas).
+- **Minuteur de tour** comme dans Skyoo : réglage de la partie (aucun, 15 s, 30 s, 60 s). Quand il expire, un bot joue à la place du joueur pour ce tour. Il compte le temps pour la prochaine action (jouer une carte ou piocher) : chaque carte ou combinaison jouée le remet à plein une fois résolue. Il est en pause pendant les fenêtres de Contrordre et le choix d'un Tribut. « Aucun » n'est proposé qu'en solo et en partie privée ; une partie publique a toujours un minuteur. Le choix de la position du Méga-Pétard est toujours limité (temps du minuteur, ou 30 s s'il n'y en a pas).
 - **Qui peut réagir dans une fenêtre de Contrordre** : tous les joueurs encore en jeu, sauf celui qui vient de poser la carte visée (on n'annule pas sa propre carte ; en revanche, il peut contrer le Contrordre qui le vise dans la fenêtre suivante).
 - **Colis Piégé** vise un autre joueur, jamais soi-même.
 - **Brelan** : on nomme une carte dans la liste des sortes de cartes (le Méga-Pétard n'y figure pas, puisque personne n'en a en main).
@@ -118,7 +118,7 @@ Sessions et jetons, création et entrée dans une partie, salon public, codes, l
 
 ### 5.3 Délais par défaut
 
-Bot 600–1200 ms par action (tiré indépendamment de sa main) ; fenêtre de Contrordre 3 000 ms ; choix du Tribut 15 000 ms ; joueur absent remplacé après 60 000 ms ; partie sans humain supprimée après 300 000 ms.
+Bot 1500–2500 ms par action (tiré indépendamment de sa main) ; fenêtre de Contrordre 5 000 ms ; choix du Tribut 15 000 ms ; joueur absent remplacé après 60 000 ms ; partie sans humain supprimée après 300 000 ms.
 
 ### 5.4 Réglages d'une partie
 
@@ -155,11 +155,13 @@ Chaque carte garde un dessin à l'encre ; une seule couleur est posée sur **que
 | Annulation | ocre `#9a7a1e` | Contrordre |
 | Camelote | encre seule | les 5 Camelotes et le Fourre-Tout |
 
+Sur les cartes elles-mêmes, certaines ont leur propre couleur, qui colore aussi le cadre intérieur : Longue-Vue rose `#c23d78`, Main Habile violet, Contrordre rouge, Planque et Tribut bleu, Patate Chaude et Colis Piégé orange. Les messages qui les nomment (registre, bandeau de Contrordre) prennent la même couleur.
+
 Le dos des cartes : treillis hachuré, médaillon central « BOOM » en rouge.
 
 ### 6.3 Illustrations
 
-Chaque sorte de carte a sa propre illustration (13 sortes, dont 5 Camelotes différentes), dessinée en SVG dans le code, dans le style des maquettes : Méga-Pétard (pétard à mèche allumée), Coupe-Mèche (ciseaux coupant une mèche), Patate Chaude (patate fumante), Longue-Vue (lunette sur trépied), Contrordre (tampon « NON »), Boulon Rouillé (boulon piqué de rouille). Les autres sont à dessiner dans le même esprit. Les cartes de la série ✦ portent le petit symbole ✦ dans un coin, comme le paquet physique.
+Chaque sorte de carte a sa propre illustration (13 sortes, dont 5 Camelotes différentes), dessinée en SVG dans le code, dans le style des maquettes : Méga-Pétard (pétard à mèche allumée), Coupe-Mèche (ciseaux coupant une mèche), Patate Chaude (patate fumante), Longue-Vue (lunette sur trépied), Contrordre (tampon « NON »), Boulon Rouillé (boulon piqué de rouille). Les autres sont à dessiner dans le même esprit.
 
 ### 6.4 Thème sombre
 

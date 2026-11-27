@@ -1,6 +1,6 @@
 "use client"
 
-import { CARD_FAMILY, type CardView } from "@boom/engine"
+import { CARD_FAMILY, type CardKind, type CardView } from "@boom/engine"
 import { useTranslations } from "next-intl"
 import { useId } from "react"
 import { cardNameKey } from "@/lib/cards"
@@ -15,6 +15,17 @@ type Props = {
   onClick?: () => void
   disabled?: boolean
 }
+
+/** Cards whose own colour also draws the inner frame. */
+const TINTED: ReadonlySet<CardKind> = new Set([
+  "longue-vue",
+  "main-habile",
+  "contrordre",
+  "planque",
+  "patate-chaude",
+  "colis-piege",
+  "tribut",
+])
 
 /** Long names shrink so they stay inside the frame (17 units at most). */
 function nameSize(name: string): number {
@@ -83,17 +94,14 @@ export function PlayingCard({
       >
         {name}
       </text>
-      {card.spark && (
-        <text className={styles.spark} x="172" y="35" textAnchor="middle">
-          ✦
-        </text>
-      )}
     </svg>
   )
 
   const data = {
     className: styles.card,
     "data-family": CARD_FAMILY[card.kind],
+    "data-kind": card.kind,
+    "data-tinted": TINTED.has(card.kind) || undefined,
     "data-size": size,
     "data-selected": selected || undefined,
   }

@@ -53,6 +53,29 @@
   --accent: var(--ink);
 }
 
+/* Cards with a colour of their own, inner frame included. */
+.card[data-kind="longue-vue"] {
+  --accent: var(--card-pink);
+}
+
+.card[data-kind="main-habile"] {
+  --accent: var(--family-vol);
+}
+
+.card[data-kind="contrordre"] {
+  --accent: var(--family-danger);
+}
+
+.card[data-kind="planque"],
+.card[data-kind="tribut"] {
+  --accent: var(--family-reserve);
+}
+
+.card[data-kind="patate-chaude"],
+.card[data-kind="colis-piege"] {
+  --accent: var(--family-esquive);
+}
+
 .card[data-selected] {
   transform: translateY(-14%);
 }
@@ -98,6 +121,11 @@ button.card:disabled {
   stroke-width: 1;
 }
 
+.card[data-tinted] .rule {
+  stroke: var(--accent);
+  stroke-width: 1.6;
+}
+
 .pip {
   fill: var(--accent);
   stroke: var(--ink);
@@ -107,11 +135,6 @@ button.card:disabled {
 .name {
   fill: var(--ink);
   font-family: var(--font-title);
-}
-
-.spark {
-  fill: var(--ink);
-  font-size: 18px;
 }
 
 /* Drawing classes: every colour reads --ink, --paper or --accent. */

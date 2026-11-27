@@ -55,7 +55,7 @@ export class GameDriver {
   private readonly steps = new Map<string, Step>()
   private readonly failures = new Map<string, Failures>()
   private deadline: Deadline | null = null
-  // The turn the timer belongs to, its time left while paused, the running
+  // The turn the timer belongs to, the time it restarts with, the running
   // timer, and the last turn whose timer ran out.
   private timerTurn: number | null = null
   private timerLeftMs = 0
@@ -123,9 +123,11 @@ export class GameDriver {
     if (this.expiredTurn === game.turnNumber) return
     // The engine dates what it waits on from others (counter window, tribute,
     // defuse): the turn timer waits too. A reorder has no date: it runs on.
+    // A play is a move: once it is settled, the player gets the full time
+    // again for the next card or the draw.
     const paused = !!game.pending && "endsAt" in game.pending
     if (paused && this.turnTimer) {
-      this.timerLeftMs = Math.max(0, this.turnTimer.endsAt - this.timers.now())
+      this.timerLeftMs = seconds * 1000
       this.stopTurnTimer()
     } else if (!paused && !this.turnTimer) {
       const turn = game.turnNumber

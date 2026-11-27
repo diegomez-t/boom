@@ -1,6 +1,6 @@
 import { expect } from "vitest"
 import type { Card } from "../../cards.js"
-import { buildSeries } from "../../deck.js"
+import { buildDeck } from "../../deck.js"
 import { Game } from "../../Game.js"
 import { Player } from "../../Player.js"
 import type { Rng } from "../../rng.js"
@@ -29,7 +29,12 @@ export function totalCards(game: Game): number {
 }
 
 export function expectedCards(n: number): number {
-  return buildSeries(n).length + (n - 1)
+  // Classic deck: the Coupe-Mèches not dealt stay in the box.
+  const series = buildDeck(n)
+  const fuses = series.filter((c) => c.kind === "coupe-meche").length
+  return (
+    series.length - Math.max(0, fuses - n) + Math.max(0, n - fuses) + (n - 1)
+  )
 }
 
 // Every card exists once, the n - 1 Méga-Pétards are in the reserve, the

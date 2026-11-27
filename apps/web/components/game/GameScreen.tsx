@@ -11,9 +11,10 @@ import { useTranslations } from "next-intl"
 import { useEffect, useRef, useState } from "react"
 import { Toast } from "@/components/ink/Toast"
 import { ConnectionError, type GameConnection } from "@/lib/connection/types"
+import { loadShowJournal, saveShowJournal } from "@/lib/journalPref"
 import { pendingHint } from "@/lib/pendingHint"
 import { drawOdds } from "@/lib/risk"
-import { describeSelection } from "@/lib/selection"
+import { describeSelection, nextSelection } from "@/lib/selection"
 import { useConnection } from "@/lib/useConnection"
 import { useInFlight } from "@/lib/useInFlight"
 import { useLogBursts } from "@/lib/useLogBursts"
@@ -68,6 +69,13 @@ export function GameScreen({
   const { room, offset } = useConnection(connection)
   const [selected, setSelected] = useState<string[]>([])
   const [picking, setPicking] = useState<Picking>(null)
+  // Read once mounted: the server render has no storage.
+  const [showJournal, setShowJournal] = useState(false)
+  useEffect(() => setShowJournal(loadShowJournal()), [])
+  const toggleJournal = () => {
+    saveShowJournal(!showJournal)
+    setShowJournal(!showJournal)
+  }
   // A refusal, with the dialog open when the action was sent: it shows in
   // that dialog (a toast would sit behind it), or in the toast without one.
   const [error, setError] = useState<{
@@ -147,18 +155,22 @@ export function GameScreen({
     })
   }
 
-  const toggle = (cardId: string) =>
-    setSelected((ids) =>
-      ids.includes(cardId)
-        ? ids.filter((id) => id !== cardId)
-        : [...ids.filter((id) => hand.some((c) => c.id === id)), cardId],
-    )
+  // Free to play or draw now: my turn, nothing pending, nothing in flight.
+  const free = turn === "mine" && !pending && !busy
+  // A second tap on a chosen card plays the selection when it can be played.
+  const toggle = (cardId: string) => {
+    if (free && selection.kind === "play" && selected.includes(cardId)) {
+      play()
+      return
+    }
+    setSelected((ids) => nextSelection(hand, ids, cardId))
+  }
   const send = (choice: { targetId?: string; named?: CardKind } = {}) => {
     setPicking(null)
     const cardIds = chosen.map((card) => card.id)
     act({ type: "play", cardIds, ...choice }, () => setSelected([]))
   }
-  const play = () => {
+  function play() {
     if (selection.kind !== "play") return
     if (selection.needsTarget) setPicking({ step: "target" })
     else send()
@@ -177,7 +189,13 @@ export function GameScreen({
   return (
     <div className={styles.screen}>
       <h1 className="visually-hidden">{t("game.heading")}</h1>
-      <GameHeader odds={drawOdds(game)} onLeave={leave} />
+      <GameHeader
+        odds={drawOdds(game)}
+        showReserve={game.settings.showReserveCount}
+        showJournal={showJournal}
+        onToggleJournal={toggleJournal}
+        onLeave={leave}
+      />
       <OpponentBand
         players={opponents(game.players, me.id)}
         currentPlayerId={
@@ -187,7 +205,11 @@ export function GameScreen({
         hostId={game.hostId}
         explosions={bursts.explosions}
       />
-      <TableCenter view={game} />
+      <TableCenter
+        view={game}
+        onDraw={free ? () => act({ type: "draw" }) : undefined}
+        showJournal={showJournal}
+      />
       {game.peek &&
         !(pending?.type === "reorder" && pending.playerId === me.id) && (
           <PeekStrip cards={game.peek} />

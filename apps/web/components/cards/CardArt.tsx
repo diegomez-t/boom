@@ -14,6 +14,7 @@ export function CardArt({ kind }: { kind: CardKind }) {
     <svg
       className={styles.art}
       data-family={CARD_FAMILY[kind]}
+      data-kind={kind}
       viewBox="12 30 176 236"
       aria-hidden="true"
     >

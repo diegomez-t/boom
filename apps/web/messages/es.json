@@ -1,7 +1,8 @@
 {
   "app": {
     "name": "Boom",
-    "description": "El juego de cartas en el que todos se eliminan a bombazos."
+    "description": "El juego de cartas en el que todos se eliminan a bombazos.",
+    "home": "Inicio de Boom"
   },
   "profile": {
     "title": "Mi perfil",
@@ -26,7 +27,8 @@
       "legal": "Aviso legal",
       "privacy": "Privacidad",
       "terms": "Condiciones",
-      "copyright": "© {year} {site}"
+      "copyright": "© {year} {site}",
+      "developedBy": "Desarrollado por"
     },
     "prose": {
       "updated": "Actualizado el {date}",
@@ -170,7 +172,10 @@
       "leave": "Salir de la partida",
       "riskLong": "{reserve} · <em>{mega}</em>",
       "riskLongWith": "{reserve} · <em>{mega}</em> · {risk}",
-      "riskShort": "{short} · <em>{mega}</em>"
+      "riskShort": "{short} · <em>{mega}</em>",
+      "megaOnly": "<em>{mega}</em>",
+      "showJournal": "Mostrar el registro",
+      "hideJournal": "Ocultar el registro"
     },
     "opponents": {
       "label": "Rivales",
@@ -188,7 +193,8 @@
       "reserve": "Reserva",
       "ashes": "Montón de Cenizas",
       "ashesShort": "Cenizas",
-      "ashesEmpty": "Montón de Cenizas vacío"
+      "ashesEmpty": "Montón de Cenizas vacío",
+      "draw": "Robar la carta de arriba de la Reserva"
     },
     "journal": {
       "title": "Registro",
@@ -215,7 +221,7 @@
     },
     "hint": {
       "wait": "{name} está jugando…",
-      "choose": "Elige cartas para jugar, o roba para terminar tu turno.",
+      "choose": "Toca una carta para elegirla, otra vez para jugarla, o toca la Reserva para robar.",
       "pending": "Hay una acción en curso.",
       "needsTarget": "Pareja: le quitarás una carta al azar al jugador que elijas.",
       "needsTargetAndName": "Trío: le pedirás la carta que quieras al jugador que elijas."
@@ -488,7 +494,17 @@
       "none": "Ninguno",
       "seconds": "{seconds} s",
       "publicHint": "Una partida pública siempre tiene temporizador."
-    }
+    },
+    "deckMode": {
+      "label": "Mazo",
+      "classic": "Clásico",
+      "expeditive": "Exprés",
+      "classicHint": "Un Cortamechas por jugador, ninguno en la Reserva.",
+      "expeditiveHint": "Todos los Cortamechas y las 9 Megabombas en juego: partida exprés."
+    },
+    "showReserveCount": "Mostrar cuántas cartas quedan en la Reserva",
+    "shown": "Visible",
+    "hidden": "Oculto"
   },
   "crash": {
     "title": "Algo ha saltado por los aires",
@@ -527,10 +543,6 @@
             ],
             ["Megabomba", "La carta que elimina"],
             ["Cortamechas", "La única carta que salva de una Megabomba"],
-            [
-              "Chispa ✦",
-              "Pequeño símbolo impreso en la esquina de algunas cartas: solo sirve para separar el mazo según el número de jugadores"
-            ],
             ["Chatarra", "Carta sin efecto propio, útil solo en combinación"]
           ]
         }
@@ -538,17 +550,12 @@
       "material": {
         "heading": "El material: 120 cartas",
         "body": [
-          "El mazo tiene 120 cartas: 9 Megabombas y 111 cartas más repartidas en dos series. La serie <b>✦ Chispa</b> (44 cartas) es para partidas de 2 o 3 jugadores; la serie <b>sin símbolo</b> (67 cartas) es para partidas de 4 a 7 jugadores; de 8 a 10 jugadores, se mezclan las dos."
+          "El mazo tiene 120 cartas: 9 Megabombas y 111 cartas más. Solo se usa una parte según el número de jugadores: 44 cartas con 2 o 3 jugadores, 67 de 4 a 7 jugadores, las 111 de 8 a 10 jugadores."
         ],
         "table": {
-          "head": [
-            "Carta",
-            "Serie ✦ (2-3 jugadores)",
-            "Serie sin símbolo (4-7 jugadores)",
-            "Total (8-10 jugadores)"
-          ],
+          "head": ["Carta", "2-3 jugadores", "4-7 jugadores", "8-10 jugadores"],
           "rows": [
-            ["Megabomba", "—", "—", "9 (sin símbolo)"],
+            ["Megabomba", "1-2", "3-6", "7-9"],
             ["Cortamechas", "3", "7", "10"],
             ["Papa Caliente", "2", "3", "5"],
             ["Paquete Bomba", "2", "3", "5"],
@@ -576,33 +583,32 @@
           ]
         },
         "after": [
-          "<b>Las Megabombas</b> no llevan ningún símbolo y no pertenecen a ninguna serie. Sea cual sea el número de jugadores, siempre se ponen <b>número de jugadores − 1</b> (de 1 a 9) en la partida.",
-          "<b>Los 5 modelos de Chatarra</b>: Tornillo Oxidado, Bobina de Hilo, Cerilla Mojada, Trozo de Cuerda y Muelle Viejo. Cada modelo tiene 3 ejemplares ✦ y 4 ejemplares sin símbolo."
+          "<b>Las Megabombas</b>: sea cual sea el número de jugadores, siempre se ponen <b>número de jugadores − 1</b> (de 1 a 9) en la partida.",
+          "<b>Los 5 modelos de Chatarra</b>: Tornillo Oxidado, Bobina de Hilo, Cerilla Mojada, Trozo de Cuerda y Muelle Viejo. Cada modelo tiene 3 ejemplares con 2 o 3 jugadores, 4 de 4 a 7 jugadores y 7 de 8 a 10 jugadores."
         ]
       },
       "players": {
         "heading": "Según el número de jugadores",
         "body": [
-          "El número de cartas de la Reserva al empezar la partida se calcula así: cartas de la serie usada, menos un Cortamechas por jugador, menos 7 cartas repartidas por jugador, más las Megabombas añadidas."
+          "El número de cartas de la Reserva al empezar la partida se calcula así: cartas usadas para ese número de jugadores sin los Cortamechas, menos 7 cartas repartidas por jugador, más las Megabombas añadidas."
         ],
         "table": {
           "head": [
             "Jugadores",
-            "Serie usada",
+            "Cartas usadas",
             "Megabombas añadidas",
-            "Cortamechas que quedan en la Reserva",
             "Cartas en la Reserva al empezar"
           ],
           "rows": [
-            ["2", "✦ (44)", "1", "1", "29"],
-            ["3", "✦ (44)", "2", "0", "22"],
-            ["4", "Sin símbolo (67)", "3", "3", "38"],
-            ["5", "Sin símbolo (67)", "4", "2", "31"],
-            ["6", "Sin símbolo (67)", "5", "1", "24"],
-            ["7", "Sin símbolo (67)", "6", "0", "17"],
-            ["8", "Las dos (111)", "7", "2", "54"],
-            ["9", "Las dos (111)", "8", "1", "47"],
-            ["10", "Las dos (111)", "9", "0", "40"]
+            ["2", "44", "1", "28"],
+            ["3", "44", "2", "22"],
+            ["4", "67", "3", "35"],
+            ["5", "67", "4", "29"],
+            ["6", "67", "5", "23"],
+            ["7", "67", "6", "17"],
+            ["8", "111", "7", "52"],
+            ["9", "111", "8", "46"],
+            ["10", "111", "9", "40"]
           ]
         }
       },
@@ -613,8 +619,8 @@
         ],
         "steps": [
           "Se apartan las 9 Megabombas.",
-          "Se usa la serie que corresponde al número de jugadores: las cartas ✦ con 2 o 3 jugadores, las cartas sin símbolo de 4 a 7 jugadores, todas las cartas de 8 a 10 jugadores.",
-          "Cada jugador recibe un Cortamechas. Los que sobran vuelven al mazo.",
+          "Se usan las cartas previstas para ese número de jugadores (ver la tabla del material): 44 con 2 o 3 jugadores, 67 de 4 a 7 jugadores, 111 de 8 a 10 jugadores.",
+          "Cada jugador recibe un Cortamechas. Los que sobran se guardan en la caja: nunca se puede robar un Cortamechas, hay tantos como jugadores.",
           "Se baraja el mazo y cada jugador recibe 7 cartas, que mantiene en secreto. Así, cada uno tiene 8 cartas en la mano, entre ellas un Cortamechas.",
           "Se meten en el mazo tantas Megabombas como jugadores menos uno (5 jugadores: 4 Megabombas). Así, todos los jugadores menos uno acabarán saltando por los aires.",
           "Se baraja el mazo, que forma la Reserva, boca abajo. El Montón de Cenizas se forma al lado.",
@@ -622,7 +628,8 @@
         ],
         "after": [
           "Las manos se reparten <b>antes</b> de añadir las Megabombas: nadie empieza la partida con una Megabomba en la mano.",
-          "Alrededor de una mesa de verdad, empieza el jugador que haya encendido una vela más recientemente (en caso de duda, el más joven); en línea, decide el azar."
+          "Alrededor de una mesa de verdad, empieza el jugador que haya encendido una vela más recientemente (en caso de duda, el más joven); en línea, decide el azar.",
+          "<b>Variante Exprés</b> (ajuste del anfitrión): todos los Cortamechas (10) y todas las Megabombas (9) están en juego. Todos empiezan igualmente con un solo Cortamechas: los sobrantes se mezclan en la Reserva después del reparto, así que se pueden robar, pero llueven Megabombas: la partida es exprés. El anfitrión también puede ocultar cuántas cartas quedan en la Reserva."
         ]
       },
       "turn": {
@@ -650,18 +657,18 @@
       "cards": {
         "heading": "Las cartas una a una",
         "body": [
-          "Hay 13 tipos de cartas, entre ellas la Chatarra en 5 modelos. Para cada una: el número de ejemplares (serie ✦ / sin símbolo), cuándo se juega y su efecto exacto."
+          "Hay 13 tipos de cartas, entre ellas la Chatarra en 5 modelos. Para cada una: el número de ejemplares (con 2-3 / 4-7 / 8-10 jugadores), cuándo se juega y su efecto exacto."
         ],
         "entries": {
           "mega-petard": {
-            "count": "9 cartas, sin símbolo",
+            "count": "9 cartas",
             "body": [
               "<b>Cuándo</b>: nunca se juega a propósito; se revela al robarla.",
               "<b>Efecto</b>: en cuanto la robas, todo el mundo la ve. Si tienes un Cortamechas en la mano, te salva (mira más abajo). Si no, quedas <b>eliminado</b>: toda tu mano y la Megabomba van al Montón de Cenizas, y ya no juegas más en la partida."
             ]
           },
           "coupe-meche": {
-            "count": "3 ✦ / 7 sin símbolo",
+            "count": "3 / 7 / 10",
             "body": [
               "<b>Cuándo</b>: solo justo después de robar una Megabomba.",
               "<b>Efecto</b>: te libras de la eliminación. El Cortamechas va al Montón de Cenizas y después vuelves a colocar la Megabomba <b>en secreto</b> en la Reserva, donde quieras: arriba, segunda, en medio, abajo del todo… No puedes mirar ni reordenar las demás cartas. Después, tu turno termina.",
@@ -670,14 +677,14 @@
             ]
           },
           "patate-chaude": {
-            "count": "2 ✦ / 3 sin símbolo",
+            "count": "2 / 3 / 5",
             "body": [
               "<b>Cuándo</b>: durante tu turno.",
               "<b>Efecto</b>: tu turno termina inmediatamente <b>sin robar</b>, y el siguiente jugador tiene que jugar <b>2 turnos seguidos</b>. En cada uno de esos turnos juega con normalidad (cartas o nada, y luego roba)."
             ]
           },
           "colis-piege": {
-            "count": "2 ✦ / 3 sin símbolo",
+            "count": "2 / 3 / 5",
             "body": [
               "<b>Cuándo</b>: durante tu turno.",
               "<b>Efecto</b>: como la Papa Caliente, pero eliges a <b>cualquier otro jugador</b>: es él quien juega 2 turnos seguidos. Después, el juego sigue a partir de él, en el sentido habitual. Los jugadores sentados entre los dos se saltan su turno.",
@@ -685,42 +692,42 @@
             ]
           },
           "planque": {
-            "count": "4 ✦ / 6 sin símbolo",
+            "count": "4 / 6 / 10",
             "body": [
               "<b>Cuándo</b>: durante tu turno.",
               "<b>Efecto</b>: tu turno termina inmediatamente <b>sin robar</b>. Si tienes que jugar varios turnos (Papa Caliente, Paquete Bomba), un Escondite anula <b>solo uno</b>: hacen falta dos Escondites para librarte de los dos."
             ]
           },
           "longue-vue": {
-            "count": "3 ✦ / 3 sin símbolo",
+            "count": "3 / 3 / 6",
             "body": [
               "<b>Cuándo</b>: durante tu turno.",
               "<b>Efecto</b>: mira en secreto las 3 primeras cartas de la Reserva, sin cambiar su orden ni enseñarlas. Tu turno continúa."
             ]
           },
           "main-habile": {
-            "count": "2 ✦ / 4 sin símbolo",
+            "count": "2 / 4 / 6",
             "body": [
               "<b>Cuándo</b>: durante tu turno.",
               "<b>Efecto</b>: mira en secreto las 3 primeras cartas de la Reserva y vuelve a dejarlas boca abajo sobre la Reserva <b>en el orden que quieras</b>. Tu turno continúa."
             ]
           },
           "grand-chambard": {
-            "count": "2 ✦ / 4 sin símbolo",
+            "count": "2 / 4 / 6",
             "body": [
               "<b>Cuándo</b>: durante tu turno.",
               "<b>Efecto</b>: baraja toda la Reserva. Es ideal cuando sabes (o temes) que hay una Megabomba arriba. Tu turno continúa."
             ]
           },
           "fond-de-caisse": {
-            "count": "3 ✦ / 4 sin símbolo",
+            "count": "3 / 4 / 7",
             "body": [
               "<b>Cuándo</b>: durante tu turno.",
               "<b>Efecto</b>: termina tu turno robando la carta <b>de abajo</b> de la Reserva en lugar de la de arriba. Si es una Megabomba, se aplican las reglas normales."
             ]
           },
           "tribut": {
-            "count": "2 ✦ / 4 sin símbolo",
+            "count": "2 / 4 / 6",
             "body": [
               "<b>Cuándo</b>: durante tu turno.",
               "<b>Efecto</b>: elige a otro jugador. Tiene que darte 1 carta de su mano, <b>elegida por quien la da</b>. Si no tiene ninguna carta, no pasa nada.",
@@ -728,24 +735,24 @@
             ]
           },
           "contrordre": {
-            "count": "4 ✦ / 5 sin símbolo",
+            "count": "4 / 5 / 9",
             "body": [
               "<b>Cuándo</b>: en cualquier momento, <b>incluso fuera de tu turno</b>, mientras el efecto al que apunta no se haya aplicado todavía.",
               "<b>Efecto</b>: anula la acción de otra carta o de una combinación, como si nunca se hubiera jugado. Las cartas anuladas se quedan en el Montón de Cenizas.",
               "Una Anulación puede ser anulada por otra Anulación, que a su vez puede ser anulada, y así sucesivamente. Se cuentan las Anulaciones jugadas: si el número es impar, la acción se anula; si es par, se aplica.",
               "Puede apuntar a una combinación (Pareja, Trío), pero <b>no</b> a una Megabomba ni a un Cortamechas.",
-              "<b>En línea</b>: después de cada carta con efecto o combinación, se abre un plazo de 3 segundos para jugar una Anulación (mira «Lo que cambia en línea»)."
+              "<b>En línea</b>: después de cada carta con efecto o combinación, se abre un plazo de 5 segundos para jugar una Anulación (mira «Lo que cambia en línea»)."
             ]
           },
           "camelotes": {
             "name": "Chatarra",
-            "count": "5 modelos, 3 ✦ / 4 sin símbolo por modelo",
+            "count": "5 modelos, 3 / 4 / 7 por modelo",
             "body": [
               "<b>Efecto</b>: ningún efecto por sí solas. Dos cartas de Chatarra iguales jugadas juntas forman una <b>Pareja</b> (mira las combinaciones), que te permite quitarle una carta al azar de la mano a otro jugador."
             ]
           },
           "fourre-tout": {
-            "count": "2 ✦ / 4 sin símbolo",
+            "count": "2 / 4 / 6",
             "body": [
               "<b>Efecto</b>: comodín de Chatarra. Sustituye a cualquier modelo de Chatarra en una Pareja o un Trío. <b>No</b> puede sustituir a una carta con efecto (Cambio Radical, Papa Caliente, etc.) y no tiene ningún efecto por sí solo.",
               "Una combinación tiene que contener al menos una carta de Chatarra de verdad: dos Comodines solos no forman una Pareja, pero dos Comodines y una carta de Chatarra forman un Trío válido."
@@ -788,11 +795,11 @@
         ],
         "items": [
           "<b>Preparación automática</b>, según las tablas anteriores; el primer jugador se sortea.",
-          "<b>Plazo de Anulación</b>: después de cada carta con efecto o combinación jugada, se abre un plazo de <b>3 segundos</b> para todos los jugadores que siguen en juego, con una cuenta atrás visible. Su duración nunca depende de quién tiene una Anulación. Solo se cierra antes si todos los que pueden reaccionar han elegido «Dejar pasar». Una Anulación jugada vuelve a abrir un plazo de 3 segundos para una contra-Anulación, y así sucesivamente. El efecto se aplica (o no, según el número de Anulaciones) cuando se cierra el último plazo.",
+          "<b>Plazo de Anulación</b>: después de cada carta con efecto o combinación jugada, se abre un plazo de <b>5 segundos</b> para todos los jugadores que siguen en juego, con una cuenta atrás visible. Su duración nunca depende de quién tiene una Anulación. Solo se cierra antes si todos los que pueden reaccionar han elegido «Dejar pasar». Una Anulación jugada vuelve a abrir un plazo de 5 segundos para una contra-Anulación, y así sucesivamente. El efecto se aplica (o no, según el número de Anulaciones) cuando se cierra el último plazo.",
           "<b>Quién puede reaccionar</b>: todos los jugadores que siguen en juego, salvo quien acaba de jugar la carta en cuestión. No se puede anular la propia carta, pero sí contrarrestar, en el plazo siguiente, la Anulación que apunta a ella.",
           "<b>Tributo</b>: el jugador elegido tiene <b>15 segundos</b> para escoger la carta que da; pasado ese tiempo, se sortea una carta de su mano.",
           "<b>Cortamechas</b>: se juega automáticamente cuando robas una Megabomba. Después eliges, <b>en secreto</b>, la posición de la Megabomba en la Reserva (arriba, 2.ª, …, abajo), dentro del tiempo de tu temporizador de turno o en 30 segundos si no hay; si no, la posición se sortea. Los demás solo ven que has vuelto a colocar una Megabomba.",
-          "<b>Temporizador de turno</b> (ninguno, 15, 30 o 60 segundos, a elección del anfitrión): cuando se agota, un bot juega ese turno por ti. Se detiene durante los plazos de Anulación y mientras se elige un Tributo. Una partida pública siempre tiene temporizador.",
+          "<b>Temporizador de turno</b> (ninguno, 15, 30 o 60 segundos, a elección del anfitrión): cuando se agota, un bot juega ese turno por ti. Cuenta el tiempo para jugar una carta o robar: cada carta o combinación jugada lo reinicia, y se detiene durante los plazos de Anulación y mientras se elige un Tributo. Una partida pública siempre tiene temporizador.",
           "<b>Paquete Bomba</b>: siempre apunta a otro jugador, nunca a ti mismo.",
           "<b>Información pública</b>, siempre a la vista: el número de cartas de la Reserva, el número de cartas en la mano de cada jugador, los turnos que le quedan por jugar al jugador activo, los jugadores eliminados y su orden de eliminación, la última carta del Montón de Cenizas. Las cartas vistas con el Binocular o la Mano Hábil, la carta recibida por Tributo o por Pareja y la posición elegida para una Megabomba solo las conoce el jugador implicado.",
           "<b>Salir de una partida en curso</b>: no quedas eliminado. Tu plaza se guarda y la juega un bot; puedes recuperarla en cualquier momento antes del final, desde el mismo navegador, con el enlace o el código de la partida. En la sala de espera, salir libera tu plaza."
@@ -936,7 +943,7 @@
           },
           {
             "q": "¿Cómo funciona la Anulación en línea?",
-            "a": "Después de cada carta con efecto o combinación, se abre un plazo de 3 segundos para todos los jugadores que siguen en juego, salvo quien acaba de jugar. Haz clic en «Anulación» para anular la acción, o en «Dejar pasar». Una Anulación vuelve a abrir un plazo de 3 segundos para una contra-Anulación: con un número impar de Anulaciones, la acción se anula; con un número par, se aplica. No se puede anular una Megabomba ni un Cortamechas."
+            "a": "Después de cada carta con efecto o combinación, se abre un plazo de 5 segundos para todos los jugadores que siguen en juego, salvo quien acaba de jugar. Haz clic en «Anulación» para anular la acción, o en «Dejar pasar». Una Anulación vuelve a abrir un plazo de 5 segundos para una contra-Anulación: con un número impar de Anulaciones, la acción se anula; con un número par, se aplica. No se puede anular una Megabomba ni un Cortamechas."
           },
           {
             "q": "¿Qué cartas pueden formar una Pareja o un Trío?",

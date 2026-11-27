@@ -1,22 +1,36 @@
 import type { Card } from "./cards.js"
-import { HAND_DEAL } from "./constants.js"
-import { buildSeries, megaPetards } from "./deck.js"
+import { HAND_DEAL, MEGA_PETARDS_IN_BOX } from "./constants.js"
+import { allCoupeMeches, buildDeck, megaPetards } from "./deck.js"
 import { type Rng, shuffle } from "./rng.js"
+import type { DeckMode } from "./Settings.js"
 
-/** Rules section 3, steps 1 to 6. `reserve[0]` is the top of the Reserve. */
+/** How many Méga-Pétards go into the Réserve. */
+export function megaCount(playerCount: number, mode: DeckMode): number {
+  return mode === "expeditive" ? MEGA_PETARDS_IN_BOX : playerCount - 1
+}
+
+/**
+ * Rules section 3, steps 1 to 6. `reserve[0]` is the top of the Reserve.
+ * Every player starts with exactly one Coupe-Mèche. Classic: the others stay
+ * in the box, so none can be drawn. Expeditive: they go into the Réserve
+ * after the deal, with every Méga-Pétard of the box.
+ */
 export function setUpTable(
   playerCount: number,
   rng: Rng,
+  mode: DeckMode = "classic",
 ): { hands: Card[][]; reserve: Card[] } {
-  const series = buildSeries(playerCount)
-  const fuses = series.filter((c) => c.kind === "coupe-meche")
-  const rest = series.filter((c) => c.kind !== "coupe-meche")
+  const rest = buildDeck(playerCount).filter((c) => c.kind !== "coupe-meche")
+  const fuses = allCoupeMeches()
   const hands = Array.from({ length: playerCount }, (_, i) => [
     fuses[i] as Card,
   ])
-  const deck = shuffle([...rest, ...fuses.slice(playerCount)], rng)
+  const deck = shuffle(rest, rng)
   for (const hand of hands) hand.push(...deck.splice(0, HAND_DEAL))
-  const reserve = shuffle([...deck, ...megaPetards(playerCount)], rng)
+  // Added after the deal, like the Méga-Pétards: no hand gets a second one.
+  const extraFuses = mode === "expeditive" ? fuses.slice(playerCount) : []
+  const megas = megaPetards(playerCount, megaCount(playerCount, mode))
+  const reserve = shuffle([...deck, ...extraFuses, ...megas], rng)
   return relabel(hands, reserve, rng)
 }
 

@@ -45,7 +45,7 @@ describe("GameDriver turn timer", () => {
     expect(p1Moves(t)).toEqual([["draw", 15_900]])
   })
 
-  it("pauses during a counter window and resumes with the time left", () => {
+  it("pauses during a counter window, then restarts in full", () => {
     const t = rigDriver({
       players: 2,
       hands: {
@@ -54,28 +54,28 @@ describe("GameDriver turn timer", () => {
       },
       reserve: [...quietReserve],
     })
-    t.fake.advance(10_000)
+    t.fake.advance(25_000)
     t.host.act("p1", { type: "play", cardIds: ["grand-chambard-1"] })
     expect(t.game.pending?.type).toBe("counter-window")
     expect(t.driver.turnEndsAt).toBeNull()
     // Repeated schedule() calls during the pause must not drift.
     t.fake.advance(1000)
     t.driver.schedule()
-    t.fake.advance(1999)
+    t.fake.advance(3999)
     t.driver.schedule()
     expect(t.driver.turnEndsAt).toBeNull()
     t.fake.advance(1)
     expect(t.game.pending).toBeNull()
-    expect(t.driver.turnEndsAt).toBe(t.clock.now + 20_000)
+    // 5 s were left when p1 played: the next move gets the full 30 s.
+    expect(t.driver.turnEndsAt).toBe(30_000 + 30_000)
     t.driver.schedule()
-    expect(t.driver.turnEndsAt).toBe(33_000)
-    // The resumed timer runs out at 33 s: the bot plays for p1.
-    t.fake.advance(20_899)
-    expect(p1Moves(t)).toEqual([["play", 10_000]])
+    expect(t.driver.turnEndsAt).toBe(60_000)
+    t.fake.advance(30_899)
+    expect(p1Moves(t)).toEqual([["play", 25_000]])
     t.fake.advance(1)
     expect(p1Moves(t)).toEqual([
-      ["play", 10_000],
-      ["draw", 33_900],
+      ["play", 25_000],
+      ["draw", 60_900],
     ])
   })
 
@@ -100,7 +100,7 @@ describe("GameDriver turn timer", () => {
     tribute.host.act("p2", { type: "give", cardId: "bobine-de-fil-1" })
     expect(tribute.game.pending).toBeNull()
     expect(tribute.game.currentPlayerId).toBe("p1")
-    expect(tribute.driver.turnEndsAt).toBe(8000 + 25_000)
+    expect(tribute.driver.turnEndsAt).toBe(8000 + 30_000)
 
     const defuse = rigDriver({
       players: 2,
@@ -130,28 +130,28 @@ describe("GameDriver turn timer", () => {
     t.fake.advance(5000)
     t.host.act("p1", { type: "play", cardIds: ["main-habile-1"] })
     expect(t.driver.turnEndsAt).toBeNull()
-    t.fake.advance(3000)
+    t.fake.advance(5000)
     expect(t.game.pending?.type).toBe("reorder")
-    expect(t.driver.turnEndsAt).toBe(8000 + 25_000)
+    expect(t.driver.turnEndsAt).toBe(10_000 + 30_000)
     t.fake.advance(1000)
     t.driver.schedule()
-    expect(t.driver.turnEndsAt).toBe(33_000)
-    t.fake.advance(24_899)
+    expect(t.driver.turnEndsAt).toBe(40_000)
+    t.fake.advance(29_899)
     expect(p1Moves(t)).toEqual([["play", 5000]])
-    // Expired at 33 s: the bot reorders, then ends the turn for p1.
+    // Expired at 40 s: the bot reorders, then ends the turn for p1.
     t.fake.advance(1)
     expect(p1Moves(t)).toEqual([
       ["play", 5000],
-      ["reorder", 33_900],
+      ["reorder", 40_900],
     ])
     t.fake.advance(900)
     expect(p1Moves(t)).toEqual([
       ["play", 5000],
-      ["reorder", 33_900],
-      ["draw", 34_800],
+      ["reorder", 40_900],
+      ["draw", 41_800],
     ])
     expect(t.game.currentPlayerId).toBe("p2")
-    expect(t.driver.turnEndsAt).toBe(34_800 + 30_000)
+    expect(t.driver.turnEndsAt).toBe(41_800 + 30_000)
   })
 
   it("no timer when turnDuration is 0", () => {

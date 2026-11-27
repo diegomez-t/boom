@@ -7,6 +7,29 @@ describe("Settings", () => {
       visibility: "private",
       turnDuration: 30,
       maxPlayers: 6,
+      showReserveCount: true,
+      deckMode: "classic",
+    })
+  })
+
+  it("updates the Réserve count and the deck mode", () => {
+    const s = new Settings()
+    s.update({ showReserveCount: false, deckMode: "expeditive" })
+    expect(s.toJson()).toMatchObject({
+      showReserveCount: false,
+      deckMode: "expeditive",
+    })
+  })
+
+  it("fills settings missing from an older state with defaults", () => {
+    const old = {
+      visibility: "private",
+      turnDuration: 15,
+      maxPlayers: 4,
+    } as const
+    expect(Settings.fromState(old).toJson()).toMatchObject({
+      showReserveCount: true,
+      deckMode: "classic",
     })
   })
 
@@ -35,6 +58,8 @@ describe("Settings", () => {
       visibility: "public",
       turnDuration: 15,
       maxPlayers: 4,
+      showReserveCount: false,
+      deckMode: "expeditive",
     } as const
     expect(Settings.fromState(state).toJson()).toEqual(state)
   })

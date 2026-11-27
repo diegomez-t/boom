@@ -24,7 +24,7 @@ describe("llms-full.txt", () => {
   it("keeps the numbered steps, the tables and every card", () => {
     expect(text).toContain(`1. ${fr.rules.sections.setup.steps[0]}`)
     expect(text).toContain("2. Piocher (obligatoire).")
-    expect(text).toContain("| Joueurs | Série utilisée |")
+    expect(text).toContain("| Joueurs | Cartes utilisées |")
     for (const name of ["Méga-Pétard", "Coupe-Mèche", "Camelotes"])
       expect(text).toContain(`##### ${name}`)
     expect(text).toContain(fr.rules.sections.cards.entries["fourre-tout"].count)
@@ -47,7 +47,7 @@ describe("llms.txt", async () => {
     expect(text).toContain("for 2 to 10 players")
     expect(text).toContain("seats (2 to 10)")
     expect(text).toContain(
-      "after each effect card or combination, a 3-second window opens",
+      "after each effect card or combination, a 5-second window opens",
     )
     expect(text).toContain("a Coupe-Mèche can never be cancelled")
     expect(text).toContain("never the Coupe-Mèche, form a Pair")

@@ -18,6 +18,7 @@ export {
   Icon as Globe,
   Icon as Home,
   Icon as Link,
+  Icon as List,
   Icon as Lock,
   Icon as Logout,
   Icon as Menu,

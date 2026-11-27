@@ -47,6 +47,29 @@
   --family-text: var(--family-annulation-text);
 }
 
+/* Cards with a colour of their own (as on the cards). */
+.card[data-kind="longue-vue"] {
+  --family-text: var(--card-pink);
+}
+
+.card[data-kind="main-habile"] {
+  --family-text: var(--family-vol-text);
+}
+
+.card[data-kind="contrordre"] {
+  --family-text: var(--family-danger-text);
+}
+
+.card[data-kind="planque"],
+.card[data-kind="tribut"] {
+  --family-text: var(--family-reserve-text);
+}
+
+.card[data-kind="patate-chaude"],
+.card[data-kind="colis-piege"] {
+  --family-text: var(--family-esquive-text);
+}
+
 .drawings {
   display: flex;
   flex-wrap: wrap;

@@ -14,6 +14,8 @@
   --family-esquive: #d9771f;
   --family-reserve: #2a5aa8;
   --family-vol: #7a3e8f;
+  /* Longue-Vue only: its own colour, outside the families. */
+  --card-pink: #c23d78;
   --family-annulation: #9a7a1e;
   /* Coloured text: darker where the family colour is under 4.5:1 on paper. */
   --family-danger-text: #c8321e;
@@ -39,6 +41,7 @@
   --family-esquive: #f0a050;
   --family-reserve: #6f9be0;
   --family-vol: #b57fc8;
+  --card-pink: #ef8ab6;
   --family-annulation: #d4b04a;
   --family-danger-text: #ee6a55;
   --family-salut-text: #58b97a;

@@ -77,9 +77,9 @@ const game = {
     player("me", "Ana", {
       handCount: 3,
       hand: [
-        { id: "c1", kind: "grand-chambard", spark: false },
-        { id: "c2", kind: "colis-piege", spark: false },
-        { id: "c3", kind: "boulon-rouille", spark: true },
+        { id: "c1", kind: "grand-chambard" },
+        { id: "c2", kind: "colis-piege" },
+        { id: "c3", kind: "boulon-rouille" },
       ],
     }),
     player("lina", "Lina", { handCount: 7 }),
@@ -93,7 +93,7 @@ const game = {
   reserveCount: 31,
   megaLeft: 2,
   ashesCount: 14,
-  ashesTop: { id: "a1", kind: "patate-chaude", spark: false },
+  ashesTop: { id: "a1", kind: "patate-chaude" },
   pending: null,
   peek: null,
   log,
@@ -276,9 +276,9 @@ describe("GameScreen", () => {
     const connection = fakeConnection(
       async () => {},
       roomWithHand([
-        { id: "b1", kind: "bobine-de-fil", spark: false },
-        { id: "b2", kind: "bobine-de-fil", spark: false },
-        { id: "b3", kind: "bobine-de-fil", spark: false },
+        { id: "b1", kind: "bobine-de-fil" },
+        { id: "b2", kind: "bobine-de-fil" },
+        { id: "b3", kind: "bobine-de-fil" },
       ]),
     )
     await mount(connection)
@@ -387,7 +387,7 @@ describe("GameScreen", () => {
           p.id === "me"
             ? {
                 ...p,
-                hand: [{ id: "k1", kind: "contrordre", spark: false }],
+                hand: [{ id: "k1", kind: "contrordre" }],
                 handCount: 1,
               }
             : p,
@@ -418,7 +418,7 @@ describe("GameScreen", () => {
   })
 
   it("keeps my peek in view while someone else reorders", async () => {
-    const peek = [{ id: "r1", kind: "planque" as const, spark: false }]
+    const peek = [{ id: "r1", kind: "planque" as const }]
     const theirs = fakeConnection(
       async () => {},
       roomWith({ peek, pending: { type: "reorder", playerId: "lina" } }),
@@ -428,7 +428,7 @@ describe("GameScreen", () => {
   })
 
   it("hides my peek behind my own reorder dialog", async () => {
-    const peek = [{ id: "r1", kind: "planque" as const, spark: false }]
+    const peek = [{ id: "r1", kind: "planque" as const }]
     const mine = fakeConnection(
       async () => {},
       roomWith({ peek, pending: { type: "reorder", playerId: "me" } }),
@@ -584,6 +584,21 @@ describe("GameScreen", () => {
     expect(alert?.textContent).toBe(fr.errors["not-eligible"])
     // Not behind the modal dialog, where no one would see it.
     expect(screen().querySelector("[role='status']")?.textContent).toBe("")
+  })
+
+  it("shows the journal only when asked, and remembers it", async () => {
+    localStorage.removeItem("boom:journal")
+    await mount(fakeConnection(async () => {}))
+    const wrapper = () =>
+      screen().querySelector("[data-journal]")?.parentElement as HTMLElement
+    // Hidden from sight, still read out by screen readers.
+    expect(wrapper().classList.contains("visually-hidden")).toBe(true)
+    await click(button("Afficher le registre"))
+    expect(wrapper().classList.contains("visually-hidden")).toBe(false)
+    expect(localStorage.getItem("boom:journal")).toBe("true")
+    await click(button("Masquer le registre"))
+    expect(wrapper().classList.contains("visually-hidden")).toBe(true)
+    localStorage.removeItem("boom:journal")
   })
 
   it("the menu closes on Escape and on a click outside", async () => {
@@ -821,6 +836,37 @@ describe("GameScreen", () => {
       await mount(connection)
       await act(async () => connection.emit(roomWith({ log: [...log, drew] })))
       expect(flights()).toHaveLength(1)
+    })
+
+    it("never slides a card in from the corner of the screen", async () => {
+      withBoxes()
+      const animate = vi.spyOn(HTMLElement.prototype, "animate")
+      const connection = fakeConnection(async () => {})
+      await mount(connection)
+      const played: LogEntry = {
+        seq: 7,
+        event: {
+          type: "played",
+          by: "hugo",
+          kinds: ["planque"],
+          effect: "planque",
+        },
+        visibleTo: null,
+      }
+      await act(async () =>
+        connection.emit(roomWith({ log: [...log, played] })),
+      )
+      // The Planque flies in, and the Patate Chaude under it holds still.
+      expect(flights()).toHaveLength(2)
+      const ghosts = animate.mock.calls.filter(
+        ([frames]) =>
+          Array.isArray(frames) && frames.some((frame) => "transform" in frame),
+      )
+      expect(ghosts).toHaveLength(2)
+      // Each one has its start: no keyframe left to the element's own place.
+      for (const [frames] of ghosts) {
+        expect((frames as Keyframe[]).length).toBe(2)
+      }
     })
 
     it("flies nothing under reduced motion", async () => {

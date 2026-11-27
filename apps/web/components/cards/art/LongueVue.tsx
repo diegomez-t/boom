@@ -1,7 +1,7 @@
 import styles from "../PlayingCard.module.css"
 import { Wobble } from "./kit"
 
-/** A spyglass on its tripod: the lens and its glints in the family colour. */
+/** A spyglass on its tripod: the lens in the family colour. */
 export function LongueVue() {
   return (
     <g>
@@ -54,12 +54,6 @@ export function LongueVue() {
             strokeWidth="2.2"
           />
         </g>
-      </Wobble>
-      <Wobble className={styles.accentStroke}>
-        <path
-          d="M168 92 L182 80 M174 102 L186 99 M160 86 L164 70"
-          strokeWidth="1.6"
-        />
       </Wobble>
     </g>
   )

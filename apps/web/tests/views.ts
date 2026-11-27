@@ -3,7 +3,6 @@ import type { CardKind, CardView, GameView, PlayerView } from "@boom/engine"
 export const card = (id: string, kind: CardKind): CardView => ({
   id,
   kind,
-  spark: false,
 })
 
 export const player = (
@@ -28,7 +27,13 @@ export function gameView(extra: Partial<GameView> = {}): GameView {
     code: "SOLO00",
     status: "playing",
     hostId: "me",
-    settings: { visibility: "private", turnDuration: 30, maxPlayers: 6 },
+    settings: {
+      visibility: "private",
+      turnDuration: 30,
+      maxPlayers: 6,
+      showReserveCount: true,
+      deckMode: "classic",
+    },
     players: [
       player("me", "Ana", {
         handCount: 2,
