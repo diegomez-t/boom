@@ -539,10 +539,6 @@
             ["Mega Banger", "The card that knocks you out"],
             ["Fuse Cutter", "The only card that saves you from a Mega Banger"],
             [
-              "Spark ✦",
-              "A small symbol printed in the corner of some cards: it's only used to sort the deck by number of players"
-            ],
-            [
               "Junk",
               "A card with no effect of its own, only useful in a combination"
             ]
@@ -552,17 +548,12 @@
       "material": {
         "heading": "What's in the box: 120 cards",
         "body": [
-          "The deck has 120 cards: 9 Mega Bangers and 111 other cards split into two sets. The <b>✦ Spark</b> set (44 cards) is for games with 2 or 3 players; the <b>no-symbol</b> set (67 cards) is for games with 4 to 7 players; with 8 to 10 players, you mix both."
+          "The deck has 120 cards: 9 Mega Bangers and 111 other cards. Only part of them is used, depending on the number of players: 44 cards with 2 or 3 players, 67 with 4 to 7 players, all 111 with 8 to 10 players."
         ],
         "table": {
-          "head": [
-            "Card",
-            "✦ set (2-3 players)",
-            "No-symbol set (4-7 players)",
-            "Total (8-10 players)"
-          ],
+          "head": ["Card", "2-3 players", "4-7 players", "8-10 players"],
           "rows": [
-            ["Mega Banger", "—", "—", "9 (no symbol)"],
+            ["Mega Banger", "1-2", "3-6", "7-9"],
             ["Fuse Cutter", "3", "7", "10"],
             ["Hot Potato", "2", "3", "5"],
             ["Parcel Bomb", "2", "3", "5"],
@@ -585,32 +576,32 @@
           ]
         },
         "after": [
-          "<b>Mega Bangers</b> carry no symbol and don't belong to either set. Whatever the number of players, you always put <b>number of players − 1</b> (from 1 to 9) into the game.",
-          "<b>The 5 Junk models</b>: Rusty Bolt, Spool of Wire, Damp Match, Bit of String and Old Spring. Each model comes in 3 ✦ copies and 4 no-symbol copies."
+          "<b>Mega Bangers</b>: whatever the number of players, you always put <b>number of players − 1</b> (from 1 to 9) into the game.",
+          "<b>The 5 Junk models</b>: Rusty Bolt, Spool of Wire, Damp Match, Bit of String and Old Spring. Each model has 3 copies with 2 or 3 players, 4 with 4 to 7 players and 7 with 8 to 10 players."
         ]
       },
       "players": {
         "heading": "By number of players",
         "body": [
-          "The number of cards in the Stockpile at the start of the game is worked out like this: cards in the set used without its Fuse Cutters, minus 7 cards dealt per player, plus the Mega Bangers added."
+          "The number of cards in the Stockpile at the start of the game is worked out like this: cards used for that number of players without the Fuse Cutters, minus 7 cards dealt per player, plus the Mega Bangers added."
         ],
         "table": {
           "head": [
             "Players",
-            "Set used",
+            "Cards used",
             "Mega Bangers added",
             "Cards in the Stockpile at the start"
           ],
           "rows": [
-            ["2", "✦ (44)", "1", "28"],
-            ["3", "✦ (44)", "2", "22"],
-            ["4", "No symbol (67)", "3", "35"],
-            ["5", "No symbol (67)", "4", "29"],
-            ["6", "No symbol (67)", "5", "23"],
-            ["7", "No symbol (67)", "6", "17"],
-            ["8", "Both (111)", "7", "52"],
-            ["9", "Both (111)", "8", "46"],
-            ["10", "Both (111)", "9", "40"]
+            ["2", "44", "1", "28"],
+            ["3", "44", "2", "22"],
+            ["4", "67", "3", "35"],
+            ["5", "67", "4", "29"],
+            ["6", "67", "5", "23"],
+            ["7", "67", "6", "17"],
+            ["8", "111", "7", "52"],
+            ["9", "111", "8", "46"],
+            ["10", "111", "9", "40"]
           ]
         }
       },
@@ -619,7 +610,7 @@
         "body": ["Online, setup is <b>automatic</b>. It follows these steps:"],
         "steps": [
           "The 9 Mega Bangers are set aside.",
-          "Keep the set that matches the number of players: the ✦ cards for 2 or 3 players, the no-symbol cards for 4 to 7 players, all the cards for 8 to 10 players.",
+          "Keep the cards meant for that number of players (see the table of cards): 44 with 2 or 3 players, 67 with 4 to 7 players, 111 with 8 to 10 players.",
           "Each player gets a Fuse Cutter. The rest go back in the box: a Fuse Cutter can never be drawn, and there are as many as players.",
           "The deck is shuffled and each player gets 7 cards, which they keep secret. So everyone has 8 cards in hand, including one Fuse Cutter.",
           "Slip as many Mega Bangers into the deck as the number of players minus one (5 players: 4 Mega Bangers). That way, every player but one will end up blowing up.",
@@ -657,18 +648,18 @@
       "cards": {
         "heading": "The cards one by one",
         "body": [
-          "There are 13 kinds of cards, including Junk in 5 models. For each one: the number of copies (✦ set / no symbol), when you play it and exactly what it does."
+          "There are 13 kinds of cards, including Junk in 5 models. For each one: the number of copies (with 2-3 / 4-7 / 8-10 players), when you play it and exactly what it does."
         ],
         "entries": {
           "mega-petard": {
-            "count": "9 cards, no symbol",
+            "count": "9 cards",
             "body": [
               "<b>When</b>: never played on purpose; it's revealed when someone draws it.",
               "<b>Effect</b>: as soon as you draw it, everyone sees it. If you have a Fuse Cutter in hand, it saves you (see below). Otherwise, you're <b>out</b>: your whole hand and the Mega Banger go on the Ash Heap, and you no longer play in the game."
             ]
           },
           "coupe-meche": {
-            "count": "3 ✦ / 7 no symbol",
+            "count": "3 / 7 / 10",
             "body": [
               "<b>When</b>: only right after drawing a Mega Banger.",
               "<b>Effect</b>: you escape elimination. The Fuse Cutter goes on the Ash Heap, then you put the Mega Banger back <b>in secret</b> into the Stockpile, wherever you like: on top, second, in the middle, at the very bottom… You can't look at or rearrange the other cards. Your turn then ends.",
@@ -677,14 +668,14 @@
             ]
           },
           "patate-chaude": {
-            "count": "2 ✦ / 3 no symbol",
+            "count": "2 / 3 / 5",
             "body": [
               "<b>When</b>: during your turn.",
               "<b>Effect</b>: your turn ends immediately <b>without drawing</b>, and the next player must take <b>2 turns in a row</b>. On each of those turns, they play normally (cards or nothing, then they draw)."
             ]
           },
           "colis-piege": {
-            "count": "2 ✦ / 3 no symbol",
+            "count": "2 / 3 / 5",
             "body": [
               "<b>When</b>: during your turn.",
               "<b>Effect</b>: like the Hot Potato, but you choose <b>any other player</b>: they're the one who takes 2 turns in a row. Play then carries on from them, in the usual direction. The players sitting between you two skip their turn.",
@@ -692,42 +683,42 @@
             ]
           },
           "planque": {
-            "count": "4 ✦ / 6 no symbol",
+            "count": "4 / 6 / 10",
             "body": [
               "<b>When</b>: during your turn.",
               "<b>Effect</b>: your turn ends immediately <b>without drawing</b>. If you have to take several turns (Hot Potato, Parcel Bomb), a Hideout only cancels <b>one</b> of them: you need two Hideouts to skip both."
             ]
           },
           "longue-vue": {
-            "count": "3 ✦ / 3 no symbol",
+            "count": "3 / 3 / 6",
             "body": [
               "<b>When</b>: during your turn.",
               "<b>Effect</b>: secretly look at the top 3 cards of the Stockpile, without changing their order or showing them. Your turn goes on."
             ]
           },
           "main-habile": {
-            "count": "2 ✦ / 4 no symbol",
+            "count": "2 / 4 / 6",
             "body": [
               "<b>When</b>: during your turn.",
               "<b>Effect</b>: secretly look at the top 3 cards of the Stockpile and put them back face down on the Stockpile <b>in any order you like</b>. Your turn goes on."
             ]
           },
           "grand-chambard": {
-            "count": "2 ✦ / 4 no symbol",
+            "count": "2 / 4 / 6",
             "body": [
               "<b>When</b>: during your turn.",
               "<b>Effect</b>: shuffle the whole Stockpile. Perfect when you know (or fear) that a Mega Banger is on top. Your turn goes on."
             ]
           },
           "fond-de-caisse": {
-            "count": "3 ✦ / 4 no symbol",
+            "count": "3 / 4 / 7",
             "body": [
               "<b>When</b>: during your turn.",
               "<b>Effect</b>: end your turn by drawing the <b>bottom</b> card of the Stockpile instead of the top one. If it's a Mega Banger, the normal rules apply."
             ]
           },
           "tribut": {
-            "count": "2 ✦ / 4 no symbol",
+            "count": "2 / 4 / 6",
             "body": [
               "<b>When</b>: during your turn.",
               "<b>Effect</b>: choose another player. They must give you 1 card from their hand, <b>chosen by the giver</b>. If they have no cards, nothing happens.",
@@ -735,7 +726,7 @@
             ]
           },
           "contrordre": {
-            "count": "4 ✦ / 5 no symbol",
+            "count": "4 / 5 / 9",
             "body": [
               "<b>When</b>: at any time, <b>even outside your turn</b>, as long as the effect it targets hasn't been applied yet.",
               "<b>Effect</b>: cancels the action of another card or a combination, as if it had never been played. The cancelled cards stay on the Ash Heap.",
@@ -746,13 +737,13 @@
           },
           "camelotes": {
             "name": "Junk",
-            "count": "5 models, 3 ✦ / 4 no symbol per model",
+            "count": "5 models, 3 / 4 / 7 per model",
             "body": [
               "<b>Effect</b>: no effect on their own. Two identical Junk cards played together make a <b>Pair</b> (see combinations), which lets you take a random card from another player's hand."
             ]
           },
           "fourre-tout": {
-            "count": "2 ✦ / 4 no symbol",
+            "count": "2 / 4 / 6",
             "body": [
               "<b>Effect</b>: Junk wildcard. It stands in for any Junk model in a Pair or a Three of a Kind. It can <b>not</b> stand in for a card with an effect (Big Shake-Up, Hot Potato, etc.) and has no effect on its own.",
               "A combination must contain at least one real Junk card: two Catch-Alls on their own don't make a Pair, but two Catch-Alls and one Junk card make a valid Three of a Kind."

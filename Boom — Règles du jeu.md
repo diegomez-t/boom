@@ -22,18 +22,17 @@ Nov 22, 2026 · @Diego Gomez
 | Tas de cendres | La défausse, face visible, à côté de la Réserve |
 | Méga-Pétard | La carte qui élimine |
 | Coupe-Mèche | La seule carte qui sauve d'un Méga-Pétard |
-| Étincelle ✦ | Petit symbole imprimé dans le coin de certaines cartes : il sert uniquement à trier le paquet selon le nombre de joueurs |
 | Camelote | Carte sans effet propre, utile uniquement en combinaison |
 
 ## 2. Matériel : 120 cartes
 
-Le paquet compte 120 cartes : 9 Méga-Pétards et 111 autres cartes réparties en deux séries. La série **✦ Étincelle** (44 cartes) sert aux parties à 2-3 joueurs ; la série **sans symbole** (67 cartes) sert aux parties à 4-7 joueurs ; à 8-10 joueurs on mélange les deux.
+Le paquet compte 120 cartes : 9 Méga-Pétards et 111 autres cartes. On n'en utilise qu'une partie selon le nombre de joueurs : 44 cartes à 2-3 joueurs, 67 à 4-7 joueurs, les 111 à 8-10 joueurs.
 
 ### Composition détaillée
 
-| Carte | Série ✦ (2-3 joueurs) | Série sans symbole (4-7 joueurs) | Total (8-10 joueurs) |
+| Carte | 2-3 joueurs | 4-7 joueurs | 8-10 joueurs |
 | --- | --- | --- | --- |
-| Méga-Pétard | — | — | 9 (aucun symbole, voir note) |
+| Méga-Pétard | 1-2 | 3-6 | 7-9 (voir note) |
 | Coupe-Mèche | 3 | 7 | 10 |
 | Patate Chaude | 2 | 3 | 5 |
 | Colis Piégé | 2 | 3 | 5 |
@@ -49,25 +48,25 @@ Le paquet compte 120 cartes : 9 Méga-Pétards et 111 autres cartes réparties e
 | **Total hors Méga-Pétards** | **44** | **67** | **111** |
 | **Total paquet complet** |  |  | **120** |
 
-**Note sur les Méga-Pétards.** Ils ne portent aucun symbole et ne sont rangés dans aucune série. Quel que soit le format, on en ajoute toujours **nombre de joueurs − 1** (de 1 à 9) et on range les autres dans la boîte.
+**Note sur les Méga-Pétards.** Il y en a 9 dans la boîte. Quel que soit le nombre de joueurs, on en ajoute toujours **nombre de joueurs − 1** (de 1 à 9) et on range les autres dans la boîte.
 
-**Les 5 modèles de Camelotes** : Boulon Rouillé, Bobine de Fil, Allumette Mouillée, Bout de Ficelle et Vieux Ressort. Chaque modèle existe en 3 exemplaires ✦ et en 4 exemplaires sans symbole.
+**Les 5 modèles de Camelotes** : Boulon Rouillé, Bobine de Fil, Allumette Mouillée, Bout de Ficelle et Vieux Ressort. Chaque modèle compte 3 exemplaires à 2-3 joueurs, 4 à 4-7 joueurs et 7 à 8-10 joueurs.
 
 ### Ce qui est en jeu selon le nombre de joueurs
 
-Le nombre de cartes dans la Réserve au début de la partie se calcule ainsi : cartes de la série utilisée sans ses Coupe-Mèche, moins 7 cartes distribuées par joueur, plus les Méga-Pétards ajoutés. Aucun Coupe-Mèche n'est dans la Réserve : il y en a exactement un par joueur.
+Le nombre de cartes dans la Réserve au début de la partie se calcule ainsi : cartes utilisées pour ce nombre de joueurs sans les Coupe-Mèche, moins 7 cartes distribuées par joueur, plus les Méga-Pétards ajoutés. Aucun Coupe-Mèche n'est dans la Réserve : il y en a exactement un par joueur.
 
-| Joueurs | Série utilisée | Méga-Pétards ajoutés | Cartes dans la Réserve au départ |
+| Joueurs | Cartes utilisées | Méga-Pétards ajoutés | Cartes dans la Réserve au départ |
 | --- | --- | --- | --- |
-| 2 | ✦ (44) | 1 | 28 |
-| 3 | ✦ (44) | 2 | 22 |
-| 4 | Sans symbole (67) | 3 | 35 |
-| 5 | Sans symbole (67) | 4 | 29 |
-| 6 | Sans symbole (67) | 5 | 23 |
-| 7 | Sans symbole (67) | 6 | 17 |
-| 8 | Les deux (111) | 7 | 52 |
-| 9 | Les deux (111) | 8 | 46 |
-| 10 | Les deux (111) | 9 | 40 |
+| 2 | 44 | 1 | 28 |
+| 3 | 44 | 2 | 22 |
+| 4 | 67 | 3 | 35 |
+| 5 | 67 | 4 | 29 |
+| 6 | 67 | 5 | 23 |
+| 7 | 67 | 6 | 17 |
+| 8 | 111 | 7 | 52 |
+| 9 | 111 | 8 | 46 |
+| 10 | 111 | 9 | 40 |
 
 ### Variante Expéditive
 
@@ -78,12 +77,8 @@ Pour une partie expéditive, mettez en jeu **tous les Coupe-Mèche (10) et tous 
 La mise en place prend environ deux minutes. Chaque joueur commence avec 8 cartes en main, dont un Coupe-Mèche garanti.
 
 1. **Isoler les Méga-Pétards.** Sortez les 9 Méga-Pétards du paquet et posez-les de côté.
-2. **Choisir la série selon le nombre de joueurs.**
-   - 2 ou 3 joueurs : ne gardez que les cartes avec le symbole ✦.
-   - 4 à 7 joueurs : ne gardez que les cartes sans symbole.
-   - 8 à 10 joueurs : gardez toutes les cartes.
-   - Rangez dans la boîte les cartes non utilisées.
-3. **Distribuer les Coupe-Mèche.** Retirez tous les Coupe-Mèche de la série choisie et donnez-en un à chaque joueur (complétez avec ceux de l'autre série s'il en manque). Rangez les autres dans la boîte : on ne peut pas piocher de Coupe-Mèche.
+2. **Garder les cartes prévues pour le nombre de joueurs**, selon le tableau de la section 2 (44 cartes à 2-3 joueurs, 67 à 4-7 joueurs, 111 à 8-10 joueurs). Rangez les autres dans la boîte.
+3. **Distribuer les Coupe-Mèche.** Donnez un Coupe-Mèche à chaque joueur (prenez-en dans la boîte s'il en manque). Rangez les autres dans la boîte : on ne peut pas piocher de Coupe-Mèche.
 4. **Distribuer les mains.** Mélangez le paquet et distribuez 7 cartes face cachée à chaque joueur. Chacun a désormais 8 cartes (7 + 1 Coupe-Mèche) et les garde secrètes.
 5. **Ajouter les Méga-Pétards.** Glissez dans le paquet autant de Méga-Pétards que le nombre de joueurs moins un (exemple : 5 joueurs → 4 Méga-Pétards). Rangez les autres dans la boîte. Ainsi, tous les joueurs sauf un finiront forcément par sauter.
 6. **Former la Réserve.** Mélangez le paquet et posez-le face cachée au centre de la table. Laissez à côté la place pour le Tas de cendres.
@@ -120,15 +115,15 @@ Certaines cartes (Planque, Patate Chaude, Colis Piégé) terminent ton tour **sa
 
 ## 5. Les cartes en détail
 
-Il y a 13 sortes de cartes. Chaque fiche ci-dessous donne le nombre d'exemplaires (série ✦ / sans symbole), le moment où l'on joue la carte et son effet exact.
+Il y a 13 sortes de cartes. Chaque fiche ci-dessous donne le nombre d'exemplaires (à 2-3 / 4-7 / 8-10 joueurs), le moment où l'on joue la carte et son effet exact.
 
-### Méga-Pétard — 9 cartes (aucun symbole)
+### Méga-Pétard — 9 cartes
 
 **Quand** : jamais joué volontairement ; il est révélé quand on le pioche.
 
 **Effet** : dès que tu le pioches, montre-le à tous. Si tu as un Coupe-Mèche en main, joue-le (voir ci-dessous). Sinon, tu es **éliminé** : mets toute ta main ainsi que le Méga-Pétard sur le Tas de cendres. Tu ne joues plus de la partie.
 
-### Coupe-Mèche — 3 ✦ / 7 sans symbole
+### Coupe-Mèche — 3 / 7 / 10
 
 **Quand** : uniquement juste après avoir pioché un Méga-Pétard.
 
@@ -136,13 +131,13 @@ Il y a 13 sortes de cartes. Chaque fiche ci-dessous donne le nombre d'exemplaire
 
 C'est la carte la plus précieuse du jeu : garde-la, et essaie d'en récupérer d'autres.
 
-### Patate Chaude — 2 ✦ / 3 sans symbole
+### Patate Chaude — 2 / 3 / 5
 
 **Quand** : pendant ton tour.
 
 **Effet** : ton tour se termine immédiatement **sans piocher**, et le joueur suivant doit jouer **2 tours d'affilée**. À chacun de ces tours, il joue normalement (cartes ou rien, puis pioche).
 
-### Colis Piégé — 2 ✦ / 3 sans symbole
+### Colis Piégé — 2 / 3 / 5
 
 **Quand** : pendant ton tour.
 
@@ -150,43 +145,43 @@ C'est la carte la plus précieuse du jeu : garde-la, et essaie d'en récupérer 
 
 **Cumul (Patate Chaude et Colis Piégé).** Si la cible joue elle-même une Patate Chaude ou un Colis Piégé pendant l'un de ses tours, son tour en cours s'arrête. La nouvelle cible doit jouer 2 tours, **plus** les tours que la précédente n'avait pas encore joués. Exemple : je dois jouer 2 tours et je renvoie le danger dès mon premier tour. Ma cible jouera 3 tours (2 nouveaux + 1 qu'il me restait). Si je l'avais renvoyé lors de mon second tour, elle n'en jouerait que 2. La charge peut ainsi grimper à 4 tours ou plus.
 
-### Planque — 4 ✦ / 6 sans symbole
+### Planque — 4 / 6 / 10
 
 **Quand** : pendant ton tour.
 
 **Effet** : ton tour se termine immédiatement **sans piocher**. Si tu dois jouer plusieurs tours (Patate Chaude, Colis Piégé), une Planque n'en annule qu'**un seul**. Il faut deux Planques pour éviter les deux.
 
-### Longue-Vue — 3 ✦ / 3 sans symbole
+### Longue-Vue — 3 / 3 / 6
 
 **Quand** : pendant ton tour.
 
 **Effet** : regarde en secret les 3 premières cartes de la Réserve, puis repose-les dans le même ordre sans les montrer. Ton tour continue.
 
-### Main Habile — 2 ✦ / 4 sans symbole
+### Main Habile — 2 / 4 / 6
 
 **Quand** : pendant ton tour.
 
 **Effet** : regarde en secret les 3 premières cartes de la Réserve et remets-les face cachée sur la Réserve **dans l'ordre que tu veux**. Ton tour continue.
 
-### Grand Chambard — 2 ✦ / 4 sans symbole
+### Grand Chambard — 2 / 4 / 6
 
 **Quand** : pendant ton tour.
 
 **Effet** : mélange soigneusement toute la Réserve. C'est l'idéal quand tu sais (ou crains) qu'un Méga-Pétard est sur le dessus. Ton tour continue.
 
-### Fond de Caisse — 3 ✦ / 4 sans symbole
+### Fond de Caisse — 3 / 4 / 7
 
 **Quand** : pendant ton tour.
 
 **Effet** : termine ton tour en piochant la carte **du dessous** de la Réserve au lieu de celle du dessus. Si c'est un Méga-Pétard, les règles normales s'appliquent.
 
-### Tribut — 2 ✦ / 4 sans symbole
+### Tribut — 2 / 4 / 6
 
 **Quand** : pendant ton tour.
 
 **Effet** : choisis un autre joueur. Il doit te donner 1 carte de sa main, **au choix de celui qui donne**. S'il n'a aucune carte, il ne se passe rien.
 
-### Contrordre — 4 ✦ / 5 sans symbole
+### Contrordre — 4 / 5 / 9
 
 **Quand** : à n'importe quel moment, **même hors de ton tour**, tant que l'effet visé n'est pas encore appliqué.
 
@@ -196,13 +191,13 @@ C'est la carte la plus précieuse du jeu : garde-la, et essaie d'en récupérer 
 - Il peut viser une combinaison (Paire, Brelan).
 - Il ne peut **pas** viser un Méga-Pétard ni un Coupe-Mèche.
 
-### Camelotes — 5 modèles, 3 ✦ / 4 sans symbole par modèle
+### Camelotes — 5 modèles, 3 / 4 / 7 par modèle
 
 Boulon Rouillé, Bobine de Fil, Allumette Mouillée, Bout de Ficelle et Vieux Ressort.
 
 **Effet** : aucun effet seules. Deux Camelotes identiques jouées ensemble forment une **Paire** (voir section 6) et te permettent de prendre une carte au hasard dans la main d'un autre joueur.
 
-### Fourre-Tout — 2 ✦ / 4 sans symbole
+### Fourre-Tout — 2 / 4 / 6
 
 **Effet** : joker de Camelote. Il remplace n'importe quel modèle de Camelote dans une Paire ou un Brelan. Il ne peut **pas** remplacer une carte à effet (Grand Chambard, Patate Chaude, etc.) et n'a aucun effet seul. Une combinaison doit contenir au moins une vraie Camelote : deux Fourre-Tout seuls ne forment pas une Paire, mais deux Fourre-Tout et une Camelote forment un Brelan valide.
 
@@ -259,7 +254,6 @@ C'est au tour de Camille. Le joueur précédent a hésité longtemps avant de pi
 | --- | --- |
 | Réserve | Pioche |
 | Tas de cendres | Défausse |
-| ✦ Étincelle | Symbole de la série 2-3 joueurs |
 | Méga-Pétard | Carte qui élimine |
 | Coupe-Mèche | Sauve d'un Méga-Pétard |
 | Patate Chaude | Le joueur suivant joue 2 tours |

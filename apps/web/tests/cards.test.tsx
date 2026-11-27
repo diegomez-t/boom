@@ -17,11 +17,7 @@ const intl = (node: React.ReactNode) =>
     </NextIntlClientProvider>,
   )
 
-const card = (kind: CardKind, spark = false): CardView => ({
-  id: `${kind}-1`,
-  kind,
-  spark,
-})
+const card = (kind: CardKind): CardView => ({ id: `${kind}-1`, kind })
 
 const message = (key: string) =>
   key
@@ -65,8 +61,7 @@ describe("PlayingCard", () => {
     )
   })
 
-  it("marks the spark series with ✦", () => {
-    expect(intl(<PlayingCard card={card("planque", true)} />)).toContain("✦")
+  it("carries no series mark", () => {
     expect(intl(<PlayingCard card={card("planque")} />)).not.toContain("✦")
   })
 

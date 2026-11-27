@@ -77,9 +77,9 @@ const game = {
     player("me", "Ana", {
       handCount: 3,
       hand: [
-        { id: "c1", kind: "grand-chambard", spark: false },
-        { id: "c2", kind: "colis-piege", spark: false },
-        { id: "c3", kind: "boulon-rouille", spark: true },
+        { id: "c1", kind: "grand-chambard" },
+        { id: "c2", kind: "colis-piege" },
+        { id: "c3", kind: "boulon-rouille" },
       ],
     }),
     player("lina", "Lina", { handCount: 7 }),
@@ -93,7 +93,7 @@ const game = {
   reserveCount: 31,
   megaLeft: 2,
   ashesCount: 14,
-  ashesTop: { id: "a1", kind: "patate-chaude", spark: false },
+  ashesTop: { id: "a1", kind: "patate-chaude" },
   pending: null,
   peek: null,
   log,
@@ -276,9 +276,9 @@ describe("GameScreen", () => {
     const connection = fakeConnection(
       async () => {},
       roomWithHand([
-        { id: "b1", kind: "bobine-de-fil", spark: false },
-        { id: "b2", kind: "bobine-de-fil", spark: false },
-        { id: "b3", kind: "bobine-de-fil", spark: false },
+        { id: "b1", kind: "bobine-de-fil" },
+        { id: "b2", kind: "bobine-de-fil" },
+        { id: "b3", kind: "bobine-de-fil" },
       ]),
     )
     await mount(connection)
@@ -387,7 +387,7 @@ describe("GameScreen", () => {
           p.id === "me"
             ? {
                 ...p,
-                hand: [{ id: "k1", kind: "contrordre", spark: false }],
+                hand: [{ id: "k1", kind: "contrordre" }],
                 handCount: 1,
               }
             : p,
@@ -418,7 +418,7 @@ describe("GameScreen", () => {
   })
 
   it("keeps my peek in view while someone else reorders", async () => {
-    const peek = [{ id: "r1", kind: "planque" as const, spark: false }]
+    const peek = [{ id: "r1", kind: "planque" as const }]
     const theirs = fakeConnection(
       async () => {},
       roomWith({ peek, pending: { type: "reorder", playerId: "lina" } }),
@@ -428,7 +428,7 @@ describe("GameScreen", () => {
   })
 
   it("hides my peek behind my own reorder dialog", async () => {
-    const peek = [{ id: "r1", kind: "planque" as const, spark: false }]
+    const peek = [{ id: "r1", kind: "planque" as const }]
     const mine = fakeConnection(
       async () => {},
       roomWith({ peek, pending: { type: "reorder", playerId: "me" } }),

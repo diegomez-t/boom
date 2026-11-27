@@ -539,10 +539,6 @@
             ["Megabomba", "La carta che elimina"],
             ["Tagliamiccia", "L'unica carta che salva da una Megabomba"],
             [
-              "Scintilla ✦",
-              "Piccolo simbolo stampato nell'angolo di alcune carte: serve solo a dividere il mazzo in base al numero di giocatori"
-            ],
-            [
               "Cianfrusaglia",
               "Carta senza effetto proprio, utile solo in combinazione"
             ]
@@ -552,17 +548,12 @@
       "material": {
         "heading": "Il materiale: 120 carte",
         "body": [
-          "Il mazzo ha 120 carte: 9 Megabombe e altre 111 carte divise in due serie. La serie <b>✦ Scintilla</b> (44 carte) serve per le partite a 2 o 3 giocatori; la serie <b>senza simbolo</b> (67 carte) serve per le partite da 4 a 7 giocatori; da 8 a 10 giocatori, si mescolano le due."
+          "Il mazzo ha 120 carte: 9 Megabombe e altre 111 carte. Se ne usa solo una parte, a seconda del numero di giocatori: 44 carte con 2 o 3 giocatori, 67 da 4 a 7 giocatori, tutte le 111 da 8 a 10 giocatori."
         ],
         "table": {
-          "head": [
-            "Carta",
-            "Serie ✦ (2-3 giocatori)",
-            "Serie senza simbolo (4-7 giocatori)",
-            "Totale (8-10 giocatori)"
-          ],
+          "head": ["Carta", "2-3 giocatori", "4-7 giocatori", "8-10 giocatori"],
           "rows": [
-            ["Megabomba", "—", "—", "9 (nessun simbolo)"],
+            ["Megabomba", "1-2", "3-6", "7-9"],
             ["Tagliamiccia", "3", "7", "10"],
             ["Patata Bollente", "2", "3", "5"],
             ["Pacco Bomba", "2", "3", "5"],
@@ -590,32 +581,32 @@
           ]
         },
         "after": [
-          "<b>Le Megabombe</b> non hanno nessun simbolo e non appartengono a nessuna serie. Qualunque sia il numero di giocatori, se ne mettono sempre <b>numero di giocatori − 1</b> (da 1 a 9) nella partita.",
-          "<b>I 5 modelli di Cianfrusaglie</b>: Bullone Arrugginito, Cono di Filo, Fiammifero Bagnato, Pezzo di Spago e Molla Vecchia. Ogni modello esiste in 3 copie ✦ e in 4 copie senza simbolo."
+          "<b>Le Megabombe</b>: qualunque sia il numero di giocatori, se ne mettono sempre <b>numero di giocatori − 1</b> (da 1 a 9) nella partita.",
+          "<b>I 5 modelli di Cianfrusaglie</b>: Bullone Arrugginito, Cono di Filo, Fiammifero Bagnato, Pezzo di Spago e Molla Vecchia. Ogni modello ha 3 copie con 2 o 3 giocatori, 4 da 4 a 7 giocatori e 7 da 8 a 10 giocatori."
         ]
       },
       "players": {
         "heading": "In base al numero di giocatori",
         "body": [
-          "Il numero di carte nella Riserva all'inizio della partita si calcola così: carte della serie usata senza i suoi Tagliamiccia, meno 7 carte distribuite per giocatore, più le Megabombe aggiunte."
+          "Il numero di carte nella Riserva all'inizio della partita si calcola così: carte usate per quel numero di giocatori senza i Tagliamiccia, meno 7 carte distribuite per giocatore, più le Megabombe aggiunte."
         ],
         "table": {
           "head": [
             "Giocatori",
-            "Serie usata",
+            "Carte usate",
             "Megabombe aggiunte",
             "Carte nella Riserva all'inizio"
           ],
           "rows": [
-            ["2", "✦ (44)", "1", "28"],
-            ["3", "✦ (44)", "2", "22"],
-            ["4", "Senza simbolo (67)", "3", "35"],
-            ["5", "Senza simbolo (67)", "4", "29"],
-            ["6", "Senza simbolo (67)", "5", "23"],
-            ["7", "Senza simbolo (67)", "6", "17"],
-            ["8", "Entrambe (111)", "7", "52"],
-            ["9", "Entrambe (111)", "8", "46"],
-            ["10", "Entrambe (111)", "9", "40"]
+            ["2", "44", "1", "28"],
+            ["3", "44", "2", "22"],
+            ["4", "67", "3", "35"],
+            ["5", "67", "4", "29"],
+            ["6", "67", "5", "23"],
+            ["7", "67", "6", "17"],
+            ["8", "111", "7", "52"],
+            ["9", "111", "8", "46"],
+            ["10", "111", "9", "40"]
           ]
         }
       },
@@ -626,7 +617,7 @@
         ],
         "steps": [
           "Le 9 Megabombe vengono messe da parte.",
-          "Si tiene la serie adatta al numero di giocatori: le carte ✦ con 2 o 3 giocatori, le carte senza simbolo da 4 a 7 giocatori, tutte le carte da 8 a 10 giocatori.",
+          "Si tengono le carte previste per quel numero di giocatori (vedi la tabella del materiale): 44 con 2 o 3 giocatori, 67 da 4 a 7 giocatori, 111 da 8 a 10 giocatori.",
           "Ogni giocatore riceve un Tagliamiccia. Quelli che avanzano tornano nella scatola: non si può mai pescare un Tagliamiccia, ce ne sono tanti quanti i giocatori.",
           "Il mazzo viene mescolato e ogni giocatore riceve 7 carte, che tiene segrete. Così ognuno ha 8 carte in mano, tra cui un Tagliamiccia.",
           "Si infilano nel mazzo tante Megabombe quanti sono i giocatori meno uno (5 giocatori: 4 Megabombe). Così tutti i giocatori tranne uno finiranno per saltare in aria.",
@@ -664,18 +655,18 @@
       "cards": {
         "heading": "Le carte una per una",
         "body": [
-          "Ci sono 13 tipi di carte, tra cui le Cianfrusaglie in 5 modelli. Per ognuna: il numero di copie (serie ✦ / senza simbolo), quando si gioca e il suo effetto esatto."
+          "Ci sono 13 tipi di carte, tra cui le Cianfrusaglie in 5 modelli. Per ognuna: il numero di copie (con 2-3 / 4-7 / 8-10 giocatori), quando si gioca e il suo effetto esatto."
         ],
         "entries": {
           "mega-petard": {
-            "count": "9 carte, senza simbolo",
+            "count": "9 carte",
             "body": [
               "<b>Quando</b>: non si gioca mai di proposito; si rivela quando la si pesca.",
               "<b>Effetto</b>: appena la peschi, la vedono tutti. Se hai un Tagliamiccia in mano, ti salva (vedi sotto). Altrimenti sei <b>eliminato</b>: tutta la tua mano e la Megabomba finiscono sul Mucchio di Cenere, e non giochi più in questa partita."
             ]
           },
           "coupe-meche": {
-            "count": "3 ✦ / 7 senza simbolo",
+            "count": "3 / 7 / 10",
             "body": [
               "<b>Quando</b>: solo subito dopo aver pescato una Megabomba.",
               "<b>Effetto</b>: sfuggi all'eliminazione. Il Tagliamiccia finisce sul Mucchio di Cenere, poi rimetti la Megabomba <b>di nascosto</b> nella Riserva, dove vuoi: in cima, seconda, in mezzo, proprio in fondo… Non puoi guardare né riordinare le altre carte. Poi il tuo turno finisce.",
@@ -684,14 +675,14 @@
             ]
           },
           "patate-chaude": {
-            "count": "2 ✦ / 3 senza simbolo",
+            "count": "2 / 3 / 5",
             "body": [
               "<b>Quando</b>: durante il tuo turno.",
               "<b>Effetto</b>: il tuo turno finisce subito <b>senza pescare</b>, e il giocatore successivo deve giocare <b>2 turni di fila</b>. In ciascuno di questi turni gioca normalmente (carte o niente, poi pesca)."
             ]
           },
           "colis-piege": {
-            "count": "2 ✦ / 3 senza simbolo",
+            "count": "2 / 3 / 5",
             "body": [
               "<b>Quando</b>: durante il tuo turno.",
               "<b>Effetto</b>: come la Patata Bollente, ma scegli <b>un qualsiasi altro giocatore</b>: è lui a giocare 2 turni di fila. Poi il gioco riprende da lui, nel senso abituale. I giocatori seduti tra voi due saltano il turno.",
@@ -699,42 +690,42 @@
             ]
           },
           "planque": {
-            "count": "4 ✦ / 6 senza simbolo",
+            "count": "4 / 6 / 10",
             "body": [
               "<b>Quando</b>: durante il tuo turno.",
               "<b>Effetto</b>: il tuo turno finisce subito <b>senza pescare</b>. Se devi giocare più turni (Patata Bollente, Pacco Bomba), un Nascondiglio ne annulla <b>uno solo</b>: servono due Nascondigli per evitarli entrambi."
             ]
           },
           "longue-vue": {
-            "count": "3 ✦ / 3 senza simbolo",
+            "count": "3 / 3 / 6",
             "body": [
               "<b>Quando</b>: durante il tuo turno.",
               "<b>Effetto</b>: guarda di nascosto le prime 3 carte della Riserva, senza cambiarne l'ordine né mostrarle. Il tuo turno continua."
             ]
           },
           "main-habile": {
-            "count": "2 ✦ / 4 senza simbolo",
+            "count": "2 / 4 / 6",
             "body": [
               "<b>Quando</b>: durante il tuo turno.",
               "<b>Effetto</b>: guarda di nascosto le prime 3 carte della Riserva e rimettile coperte sulla Riserva <b>nell'ordine che vuoi</b>. Il tuo turno continua."
             ]
           },
           "grand-chambard": {
-            "count": "2 ✦ / 4 senza simbolo",
+            "count": "2 / 4 / 6",
             "body": [
               "<b>Quando</b>: durante il tuo turno.",
               "<b>Effetto</b>: mescola tutta la Riserva. È l'ideale quando sai (o temi) che c'è una Megabomba in cima. Il tuo turno continua."
             ]
           },
           "fond-de-caisse": {
-            "count": "3 ✦ / 4 senza simbolo",
+            "count": "3 / 4 / 7",
             "body": [
               "<b>Quando</b>: durante il tuo turno.",
               "<b>Effetto</b>: finisci il turno pescando la carta <b>in fondo</b> alla Riserva invece di quella in cima. Se è una Megabomba, valgono le regole normali."
             ]
           },
           "tribut": {
-            "count": "2 ✦ / 4 senza simbolo",
+            "count": "2 / 4 / 6",
             "body": [
               "<b>Quando</b>: durante il tuo turno.",
               "<b>Effetto</b>: scegli un altro giocatore. Deve darti 1 carta della sua mano, <b>scelta da chi la dà</b>. Se non ha carte, non succede niente.",
@@ -742,7 +733,7 @@
             ]
           },
           "contrordre": {
-            "count": "4 ✦ / 5 senza simbolo",
+            "count": "4 / 5 / 9",
             "body": [
               "<b>Quando</b>: in qualsiasi momento, <b>anche fuori dal tuo turno</b>, finché l'effetto preso di mira non è ancora stato applicato.",
               "<b>Effetto</b>: annulla l'azione di un'altra carta o di una combinazione, come se non fosse mai stata giocata. Le carte annullate restano sul Mucchio di Cenere.",
@@ -753,13 +744,13 @@
           },
           "camelotes": {
             "name": "Cianfrusaglie",
-            "count": "5 modelli, 3 ✦ / 4 senza simbolo per modello",
+            "count": "5 modelli, 3 / 4 / 7 per modello",
             "body": [
               "<b>Effetto</b>: nessun effetto da sole. Due Cianfrusaglie uguali giocate insieme formano una <b>Coppia</b> (vedi le combinazioni), che ti permette di prendere una carta a caso dalla mano di un altro giocatore."
             ]
           },
           "fourre-tout": {
-            "count": "2 ✦ / 4 senza simbolo",
+            "count": "2 / 4 / 6",
             "body": [
               "<b>Effetto</b>: jolly delle Cianfrusaglie. Sostituisce qualsiasi modello di Cianfrusaglia in una Coppia o in un Tris. <b>Non</b> può sostituire una carta con effetto (Gran Baraonda, Patata Bollente, ecc.) e da solo non ha nessun effetto.",
               "Una combinazione deve contenere almeno una vera Cianfrusaglia: due Jolly da soli non formano una Coppia, ma due Jolly e una Cianfrusaglia formano un Tris valido."

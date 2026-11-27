@@ -83,11 +83,6 @@ export function PlayingCard({
       >
         {name}
       </text>
-      {card.spark && (
-        <text className={styles.spark} x="172" y="35" textAnchor="middle">
-          ✦
-        </text>
-      )}
     </svg>
   )
 
