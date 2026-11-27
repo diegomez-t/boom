@@ -1,7 +1,8 @@
 {
   "app": {
     "name": "Boom",
-    "description": "El juego de cartas en el que todos se eliminan a bombazos."
+    "description": "El juego de cartas en el que todos se eliminan a bombazos.",
+    "home": "Inicio de Boom"
   },
   "profile": {
     "title": "Mi perfil",

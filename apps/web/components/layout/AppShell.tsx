@@ -7,6 +7,7 @@ import { Avatar } from "@/components/avatar/Avatar"
 import { LocaleSwitch } from "@/components/settings/LocaleSwitch"
 import { ThemeSwitch } from "@/components/settings/ThemeSwitch"
 import { Footer } from "@/components/site/Footer"
+import { Link } from "@/i18n/navigation"
 import styles from "./AppShell.module.css"
 
 type Props = {
@@ -22,6 +23,8 @@ type Props = {
  */
 export function AppShell({ profile, onEditProfile, children }: Props) {
   const t = useTranslations("profile")
+  const tApp = useTranslations("app")
+  const logo = tApp("name")
 
   const chip = profile ? (
     <>
@@ -38,17 +41,25 @@ export function AppShell({ profile, onEditProfile, children }: Props) {
   return (
     <div className={styles.page}>
       <header className={styles.top}>
-        {onEditProfile ? (
-          <button
-            type="button"
-            className={styles.profile}
-            onClick={onEditProfile}
-          >
-            {chip}
-          </button>
-        ) : (
-          <span className={styles.profile}>{chip}</span>
-        )}
+        <div className={styles.start}>
+          {/* Back to the home page from anywhere outside the game table. */}
+          <Link href="/" className={styles.logo} aria-label={tApp("home")}>
+            {logo.slice(0, 1)}
+            <span className={styles.accent}>{logo.slice(1, -1)}</span>
+            {logo.slice(-1)}
+          </Link>
+          {onEditProfile ? (
+            <button
+              type="button"
+              className={styles.profile}
+              onClick={onEditProfile}
+            >
+              {chip}
+            </button>
+          ) : (
+            <span className={styles.profile}>{chip}</span>
+          )}
+        </div>
         <div className={styles.switches}>
           <ThemeSwitch />
           <LocaleSwitch />

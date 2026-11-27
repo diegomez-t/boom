@@ -1,7 +1,8 @@
 {
   "app": {
     "name": "Boom",
-    "description": "Il gioco di carte in cui ci si elimina a colpi di bombe."
+    "description": "Il gioco di carte in cui ci si elimina a colpi di bombe.",
+    "home": "Pagina iniziale di Boom"
   },
   "profile": {
     "title": "Il mio profilo",
