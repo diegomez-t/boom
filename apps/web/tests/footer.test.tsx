@@ -31,6 +31,14 @@ describe("Footer", () => {
     expect(html).toContain(`>${label}</a>`)
   })
 
+  it("credits the developer, with GitHub and LinkedIn", () => {
+    expect(html).toContain("Développé par")
+    expect(html).toContain('href="https://www.gomezdiego.dev/fr"')
+    expect(html).toContain('href="https://github.com/diegomez-t"')
+    expect(html).toContain('href="https://www.linkedin.com/in/gomez-diego-dev"')
+    expect(html).toContain(">Diego Gomez</a>")
+  })
+
   it("shows the current year outside a build", () => {
     expect(html).toContain(`© ${new Date().getFullYear()} Boom`)
   })

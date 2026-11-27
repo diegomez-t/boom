@@ -27,7 +27,8 @@
       "legal": "Legal notice",
       "privacy": "Privacy",
       "terms": "Terms",
-      "copyright": "© {year} {site}"
+      "copyright": "© {year} {site}",
+      "developedBy": "Developed by"
     },
     "prose": {
       "updated": "Updated on {date}",
