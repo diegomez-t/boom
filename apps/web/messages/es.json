@@ -636,7 +636,7 @@
         "after": [
           "Las manos se reparten <b>antes</b> de añadir las Megabombas: nadie empieza la partida con una Megabomba en la mano.",
           "Alrededor de una mesa de verdad, empieza el jugador que haya encendido una vela más recientemente (en caso de duda, el más joven); en línea, decide el azar.",
-          "<b>Variante Exprés</b> (ajuste del anfitrión): todos los Cortamechas (10) y todas las Megabombas (9) están en juego. Los Cortamechas sobrantes se mezclan en la Reserva, así que se pueden robar, pero llueven Megabombas: la partida es exprés. El anfitrión también puede ocultar cuántas cartas quedan en la Reserva."
+          "<b>Variante Exprés</b> (ajuste del anfitrión): todos los Cortamechas (10) y todas las Megabombas (9) están en juego. Todos empiezan igualmente con un solo Cortamechas: los sobrantes se mezclan en la Reserva después del reparto, así que se pueden robar, pero llueven Megabombas: la partida es exprés. El anfitrión también puede ocultar cuántas cartas quedan en la Reserva."
         ]
       },
       "turn": {

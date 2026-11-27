@@ -11,9 +11,9 @@ export function megaCount(playerCount: number, mode: DeckMode): number {
 
 /**
  * Rules section 3, steps 1 to 6. `reserve[0]` is the top of the Reserve.
- * Classic: each player gets one Coupe-Mèche and the others stay in the box, so
- * none can be drawn. Expeditive: every Coupe-Mèche of the box is in play (the
- * ones not dealt go into the Réserve), and so is every Méga-Pétard.
+ * Every player starts with exactly one Coupe-Mèche. Classic: the others stay
+ * in the box, so none can be drawn. Expeditive: they go into the Réserve
+ * after the deal, with every Méga-Pétard of the box.
  */
 export function setUpTable(
   playerCount: number,
@@ -31,11 +31,12 @@ export function setUpTable(
   const hands = Array.from({ length: playerCount }, (_, i) => [
     fuses[i] as Card,
   ])
-  const extraFuses = mode === "expeditive" ? fuses.slice(playerCount) : []
-  const deck = shuffle([...rest, ...extraFuses], rng)
+  const deck = shuffle(rest, rng)
   for (const hand of hands) hand.push(...deck.splice(0, HAND_DEAL))
+  // Added after the deal, like the Méga-Pétards: no hand gets a second one.
+  const extraFuses = mode === "expeditive" ? fuses.slice(playerCount) : []
   const megas = megaPetards(playerCount, megaCount(playerCount, mode))
-  const reserve = shuffle([...deck, ...megas], rng)
+  const reserve = shuffle([...deck, ...extraFuses, ...megas], rng)
   return relabel(hands, reserve, rng)
 }
 

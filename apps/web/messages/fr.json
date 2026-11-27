@@ -639,7 +639,7 @@
         "after": [
           "Les mains sont distribuées <b>avant</b> d'ajouter les Méga-Pétards : personne ne commence la partie avec un Méga-Pétard en main.",
           "Autour d'une vraie table, commence le joueur qui a le plus récemment allumé une bougie (en cas de doute, le plus jeune) ; en ligne, c'est le hasard qui décide.",
-          "<b>Variante Expéditive</b> (réglage de l'hôte) : tous les Coupe-Mèche (10) et tous les Méga-Pétards (9) sont en jeu. Les Coupe-Mèche en trop sont mélangés à la Réserve, on peut donc en piocher, mais les Méga-Pétards pleuvent : la partie est expéditive. L'hôte peut aussi masquer le nombre de cartes de la Réserve."
+          "<b>Variante Expéditive</b> (réglage de l'hôte) : tous les Coupe-Mèche (10) et tous les Méga-Pétards (9) sont en jeu. Chacun commence quand même avec un seul Coupe-Mèche : les autres sont mélangés à la Réserve après la distribution, on peut donc en piocher, mais les Méga-Pétards pleuvent : la partie est expéditive. L'hôte peut aussi masquer le nombre de cartes de la Réserve."
         ]
       },
       "turn": {

@@ -636,7 +636,7 @@
         "after": [
           "Le mani vengono distribuite <b>prima</b> di aggiungere le Megabombe: nessuno comincia la partita con una Megabomba in mano.",
           "Attorno a un tavolo vero, comincia il giocatore che ha acceso una candela più di recente (nel dubbio, il più giovane); online, decide il caso.",
-          "<b>Variante Lampo</b> (impostazione dell'host): tutti i Tagliamiccia (10) e tutte le Megabombe (9) sono in gioco. I Tagliamiccia in più vengono mescolati nella Riserva, quindi si possono pescare, ma piovono Megabombe: la partita è lampo. L'host può anche nascondere quante carte restano nella Riserva."
+          "<b>Variante Lampo</b> (impostazione dell'host): tutti i Tagliamiccia (10) e tutte le Megabombe (9) sono in gioco. Ognuno comincia comunque con un solo Tagliamiccia: quelli in più vengono mescolati nella Riserva dopo la distribuzione, quindi si possono pescare, ma piovono Megabombe: la partita è lampo. L'host può anche nascondere quante carte restano nella Riserva."
         ]
       },
       "turn": {
