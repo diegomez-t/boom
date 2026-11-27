@@ -629,7 +629,7 @@
         "after": [
           "Hands are dealt <b>before</b> the Mega Bangers are added: nobody starts the game with a Mega Banger in hand.",
           "Around a real table, the player who most recently lit a candle goes first (if in doubt, the youngest); online, chance decides.",
-          "<b>Blitz variant</b> (a host setting): every Fuse Cutter (10) and every Mega Banger (9) is in play. The spare Fuse Cutters are shuffled into the Stockpile, so you can draw one, but Mega Bangers rain down: the game is over quickly. The host can also hide how many cards are left in the Stockpile."
+          "<b>Blitz variant</b> (a host setting): every Fuse Cutter (10) and every Mega Banger (9) is in play. Everyone still starts with a single Fuse Cutter: the spare ones are shuffled into the Stockpile after the deal, so you can draw one, but Mega Bangers rain down: the game is over quickly. The host can also hide how many cards are left in the Stockpile."
         ]
       },
       "turn": {

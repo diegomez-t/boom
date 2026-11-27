@@ -70,13 +70,14 @@ describe("table setup", () => {
       expect(game.reserve).toHaveLength(EXPECTED_EXPEDITIVE[n - 2] as number)
       const all = [...game.players.flatMap((p) => p.hand), ...game.reserve]
       expect(fusesIn(all)).toBe(10)
+      expect(fusesIn(game.reserve)).toBe(10 - n)
       expect(game.reserve.filter((c) => c.kind === "mega-petard")).toHaveLength(
         9,
       )
       expect(game.megaTotal).toBe(9)
       for (const p of game.players) {
         expect(p.hand).toHaveLength(8)
-        expect(fusesIn(p.hand)).toBeGreaterThanOrEqual(1)
+        expect(fusesIn(p.hand)).toBe(1)
       }
     })
 

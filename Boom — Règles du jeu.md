@@ -71,7 +71,7 @@ Le nombre de cartes dans la Réserve au début de la partie se calcule ainsi : c
 
 ### Variante Expéditive
 
-Pour une partie expéditive, mettez en jeu **tous les Coupe-Mèche (10) et tous les Méga-Pétards (9)** de la boîte, quel que soit le nombre de joueurs. Chacun reçoit toujours un Coupe-Mèche ; les autres sont mélangés au paquet avant la distribution, on peut donc en piocher. Avec 9 Méga-Pétards, les explosions s'enchaînent. En ligne, c'est un réglage de l'hôte (« Paquet : Expéditif »), qui peut aussi masquer le nombre de cartes de la Réserve.
+Pour une partie expéditive, mettez en jeu **tous les Coupe-Mèche (10) et tous les Méga-Pétards (9)** de la boîte, quel que soit le nombre de joueurs. Chacun commence toujours avec un seul Coupe-Mèche ; les autres sont glissés dans la Réserve après la distribution, avec les Méga-Pétards : on peut donc en piocher, mais personne n'en a deux au départ. Avec 9 Méga-Pétards, les explosions s'enchaînent. En ligne, c'est un réglage de l'hôte (« Paquet : Expéditif »), qui peut aussi masquer le nombre de cartes de la Réserve.
 
 ## 3. Mise en place
 
