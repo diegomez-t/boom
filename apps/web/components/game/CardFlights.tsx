@@ -155,13 +155,21 @@ function CardFlight({
     const delay = flight.order * stagger
     const start = over(from, width, height, pile(flight.from))
     const end = over(to, width, height, exact)
-    // An under card holds still; a flying one leaves a pile (card-sized) or
-    // a hand (its card has no slot any more) and hides its landing spot.
+    // An under card holds still (two equal keyframes: a lone one would
+    // slide it in from the layer's top-left corner); a flying one leaves a
+    // pile (card-sized) or a hand (its card has no slot any more) and hides
+    // its landing spot.
     const run = flight.under
-      ? ghost.animate([{ opacity: 1, transform: end }], {
-          duration: duration + delay,
-          fill: "both",
-        })
+      ? ghost.animate(
+          [
+            { opacity: 1, transform: end },
+            { opacity: 1, transform: end },
+          ],
+          {
+            duration: duration + delay,
+            fill: "both",
+          },
+        )
       : ghost.animate(
           [
             { opacity: 1, transform: start },
@@ -174,6 +182,8 @@ function CardFlight({
       : hide?.animate([{ opacity: 0 }, { opacity: 0 }], {
           duration: duration + delay,
         })
+    // Cancelled on unmount: nothing waits on its end.
+    hidden?.finished.catch(() => undefined)
     let live = true
     run.finished.then(
       () => live && landed.current(),
