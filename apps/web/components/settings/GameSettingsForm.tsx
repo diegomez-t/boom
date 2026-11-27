@@ -1,6 +1,7 @@
 "use client"
 
 import {
+  type DeckMode,
   MAX_PLAYERS,
   MIN_PLAYERS,
   Settings,
@@ -12,6 +13,7 @@ import { Clock, Globe, Lock } from "@getpapillon/papicons"
 import { useTranslations } from "next-intl"
 import { Segmented } from "@/components/ink/Segmented"
 import { Stepper } from "@/components/ink/Stepper"
+import { Toggle } from "@/components/ink/Toggle"
 import styles from "./GameSettingsForm.module.css"
 
 type Props = {
@@ -24,8 +26,9 @@ const DEFAULTS = new Settings().toJson()
 const TURN_DURATIONS: TurnDuration[] = [0, 15, 30, 60]
 
 /**
- * Boom's three settings. Online: visibility, places and the timer (a public
- * game always has one, so « aucun » goes); solo: the timer only.
+ * Boom's settings. Online: visibility and places, then for both modes the
+ * timer (a public game always has one, so « aucun » goes), the deck (classic
+ * or expeditive) and whether the Réserve's count shows.
  */
 export function GameSettingsForm({ value, onChange, mode }: Props) {
   const t = useTranslations("gameSettings")
@@ -111,6 +114,28 @@ export function GameSettingsForm({ value, onChange, mode }: Props) {
           <span className={styles.hint}>{t("turnDuration.publicHint")}</span>
         )}
       </div>
+
+      <div className={styles.field}>
+        <span className={styles.label}>{t("deckMode.label")}</span>
+        <Segmented<DeckMode>
+          label={t("deckMode.label")}
+          value={settings.deckMode}
+          onChange={(deckMode) => set({ deckMode })}
+          options={[
+            { value: "classic", label: t("deckMode.classic") },
+            { value: "expeditive", label: t("deckMode.expeditive") },
+          ]}
+        />
+        <span className={styles.hint}>
+          {t(`deckMode.${settings.deckMode}Hint`)}
+        </span>
+      </div>
+
+      <Toggle
+        checked={settings.showReserveCount}
+        onChange={(showReserveCount) => set({ showReserveCount })}
+        label={t("showReserveCount")}
+      />
     </div>
   )
 }

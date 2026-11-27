@@ -55,19 +55,23 @@ Le paquet compte 120 cartes : 9 Méga-Pétards et 111 autres cartes réparties e
 
 ### Ce qui est en jeu selon le nombre de joueurs
 
-Le nombre de cartes dans la Réserve au début de la partie se calcule ainsi : cartes de la série utilisée, moins un Coupe-Mèche par joueur, moins 7 cartes distribuées par joueur, plus les Méga-Pétards ajoutés.
+Le nombre de cartes dans la Réserve au début de la partie se calcule ainsi : cartes de la série utilisée sans ses Coupe-Mèche, moins 7 cartes distribuées par joueur, plus les Méga-Pétards ajoutés. Aucun Coupe-Mèche n'est dans la Réserve : il y en a exactement un par joueur.
 
-| Joueurs | Série utilisée | Méga-Pétards ajoutés | Coupe-Mèche restant dans la Réserve | Cartes dans la Réserve au départ |
-| --- | --- | --- | --- | --- |
-| 2 | ✦ (44) | 1 | 1 | 29 |
-| 3 | ✦ (44) | 2 | 0 | 22 |
-| 4 | Sans symbole (67) | 3 | 3 | 38 |
-| 5 | Sans symbole (67) | 4 | 2 | 31 |
-| 6 | Sans symbole (67) | 5 | 1 | 24 |
-| 7 | Sans symbole (67) | 6 | 0 | 17 |
-| 8 | Les deux (111) | 7 | 2 | 54 |
-| 9 | Les deux (111) | 8 | 1 | 47 |
-| 10 | Les deux (111) | 9 | 0 | 40 |
+| Joueurs | Série utilisée | Méga-Pétards ajoutés | Cartes dans la Réserve au départ |
+| --- | --- | --- | --- |
+| 2 | ✦ (44) | 1 | 28 |
+| 3 | ✦ (44) | 2 | 22 |
+| 4 | Sans symbole (67) | 3 | 35 |
+| 5 | Sans symbole (67) | 4 | 29 |
+| 6 | Sans symbole (67) | 5 | 23 |
+| 7 | Sans symbole (67) | 6 | 17 |
+| 8 | Les deux (111) | 7 | 52 |
+| 9 | Les deux (111) | 8 | 46 |
+| 10 | Les deux (111) | 9 | 40 |
+
+### Variante Expéditive
+
+Pour une partie expéditive, mettez en jeu **tous les Coupe-Mèche (10) et tous les Méga-Pétards (9)** de la boîte, quel que soit le nombre de joueurs. Chacun reçoit toujours un Coupe-Mèche ; les autres sont mélangés au paquet avant la distribution, on peut donc en piocher. Avec 9 Méga-Pétards, les explosions s'enchaînent. En ligne, c'est un réglage de l'hôte (« Paquet : Expéditif »), qui peut aussi masquer le nombre de cartes de la Réserve.
 
 ## 3. Mise en place
 
@@ -79,7 +83,7 @@ La mise en place prend environ deux minutes. Chaque joueur commence avec 8 carte
    - 4 à 7 joueurs : ne gardez que les cartes sans symbole.
    - 8 à 10 joueurs : gardez toutes les cartes.
    - Rangez dans la boîte les cartes non utilisées.
-3. **Distribuer les Coupe-Mèche.** Retirez tous les Coupe-Mèche de la série choisie et donnez-en un à chaque joueur. S'il en reste, remettez-les dans le paquet.
+3. **Distribuer les Coupe-Mèche.** Retirez tous les Coupe-Mèche de la série choisie et donnez-en un à chaque joueur (complétez avec ceux de l'autre série s'il en manque). Rangez les autres dans la boîte : on ne peut pas piocher de Coupe-Mèche.
 4. **Distribuer les mains.** Mélangez le paquet et distribuez 7 cartes face cachée à chaque joueur. Chacun a désormais 8 cartes (7 + 1 Coupe-Mèche) et les garde secrètes.
 5. **Ajouter les Méga-Pétards.** Glissez dans le paquet autant de Méga-Pétards que le nombre de joueurs moins un (exemple : 5 joueurs → 4 Méga-Pétards). Rangez les autres dans la boîte. Ainsi, tous les joueurs sauf un finiront forcément par sauter.
 6. **Former la Réserve.** Mélangez le paquet et posez-le face cachée au centre de la table. Laissez à côté la place pour le Tas de cendres.

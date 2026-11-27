@@ -221,8 +221,8 @@ describe("counter windows", () => {
     await until(
       () => lastIn(actor, code)?.game.pending?.type === "counter-window",
     )
-    // Nobody answers: the window closes on its own after 3 s.
-    await until(() => lastIn(actor, code)?.game.pending === null, 5000)
+    // Nobody answers: the window closes on its own after 5 s.
+    await until(() => lastIn(actor, code)?.game.pending === null, 7000)
     expect(
       await emitAck(other.socket, "game:action", { action: { type: "pass" } }),
     ).toEqual({ ok: false, code: "invalid-turn-state" })
@@ -230,7 +230,7 @@ describe("counter windows", () => {
     expect(
       await emitAck(actor.socket, "game:action", { action: { type: "draw" } }),
     ).toEqual({ ok: true, data: undefined })
-  })
+  }, 10_000)
 
   it("the turn timer pauses during a counter window", async () => {
     const { actor, other, play, code } = await windowGame({ turnDuration: 15 })

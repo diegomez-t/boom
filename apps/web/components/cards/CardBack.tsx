@@ -9,6 +9,8 @@ type Props = {
   size?: "sm" | "md" | "lg"
   /** Cards in the pile: shown in a badge, and as edges behind past one. */
   count?: number
+  /** Keeps the stack's edges but not the badge (the count is hidden). */
+  hideCount?: boolean
 }
 
 const LATTICE_DOWN =
@@ -17,7 +19,7 @@ const LATTICE_UP =
   "M186 40 L160 14 M186 70 L130 14 M186 100 L100 14 M186 130 L70 14 M186 160 L40 14 M186 190 L14 18 M186 220 L14 48 M186 250 L14 78 M186 280 L14 108 M160 286 L14 140 M130 286 L14 170 M100 286 L14 200 M70 286 L14 230 M40 286 L14 260"
 
 /** A face-down card: hatched lattice and a red BOOM medallion. */
-export function CardBack({ size = "md", count }: Props) {
+export function CardBack({ size = "md", count, hideCount = false }: Props) {
   const t = useTranslations()
   const id = useId()
   return (
@@ -81,7 +83,9 @@ export function CardBack({ size = "md", count }: Props) {
           BOOM
         </text>
       </svg>
-      {count !== undefined && <span className={styles.count}>{count}</span>}
+      {count !== undefined && !hideCount && (
+        <span className={styles.count}>{count}</span>
+      )}
     </div>
   )
 }

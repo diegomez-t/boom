@@ -28,7 +28,7 @@ Ajouter ou retirer une dépendance : toujours `pnpm add` / `pnpm remove`, jamais
 - Ports : serveur 3001, web 3000. Variables : `PORT`, `WEB_ORIGIN` (serveur), `NEXT_PUBLIC_SERVER_URL`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_CONTACT_EMAIL` (web).
 - Déploiement : `Dockerfile` (cibles `server` et `web`), `compose.yml`, `.env.example`, `.github/workflows/ci.yml` (biome, styles, build, tests) et `DEPLOIEMENT.md` (Dokploy, DNS, SEO). L'image `web` doit démarrer avec `/app/apps/web` comme dossier courant (les images générées lisent les polices dans `node_modules/@fontsource`). Toute variable lue au build (`NEXT_PUBLIC_*`, `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`, `INDEXNOW_KEY`) doit figurer dans `env` de la tâche `build` de `turbo.json`, sinon Turborepo ne la transmet pas.
 - Code de partie : 6 caractères de l'alphabet `ABCDEFGHJKLMNPQRSTUVWXYZ23456789`.
-- Délais par défaut : bot 600–1200 ms par action (tiré indépendamment de sa main), fenêtre de Contrordre 3 000 ms, choix du Tribut 15 000 ms, joueur absent remplacé après 60 000 ms, partie sans humain supprimée après 300 000 ms.
+- Délais par défaut : bot 1500–2500 ms par action (tiré indépendamment de sa main), fenêtre de Contrordre 5 000 ms, choix du Tribut 15 000 ms, joueur absent remplacé après 60 000 ms, partie sans humain supprimée après 300 000 ms.
 - Mettre à jour le plan à la fin de chaque tâche.
 - Commits : messages conventionnels en anglais terminés, après une ligne vide, par `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
 - Dépôt GitHub : `diegomez-t/boom`. Publication prévue sur `boom.gomezdiego.dev`, avec l'accord de Diego.

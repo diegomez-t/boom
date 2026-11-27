@@ -5,14 +5,37 @@ import { PlayingCard } from "@/components/cards/PlayingCard"
 import { Journal } from "./Journal"
 import styles from "./TableCenter.module.css"
 
+type Props = {
+  view: GameView
+  /** When I may draw now: a tap on the Réserve draws. */
+  onDraw?: () => void
+}
+
 /** The Réserve face down, the top of the Tas de cendres, and the journal. */
-export function TableCenter({ view }: { view: GameView }) {
+export function TableCenter({ view, onDraw }: Props) {
   const t = useTranslations("game.table")
   return (
     <section className={styles.table} aria-label={t("label")}>
       <figure className={styles.pile}>
         <div className={styles.spot} data-anchor="reserve">
-          <CardBack count={view.reserveCount} />
+          {onDraw ? (
+            <button
+              type="button"
+              className={styles.draw}
+              aria-label={t("draw")}
+              onClick={onDraw}
+            >
+              <CardBack
+                count={view.reserveCount}
+                hideCount={!view.settings.showReserveCount}
+              />
+            </button>
+          ) : (
+            <CardBack
+              count={view.reserveCount}
+              hideCount={!view.settings.showReserveCount}
+            />
+          )}
         </div>
         <figcaption className={styles.caption}>{t("reserve")}</figcaption>
       </figure>

@@ -1,3 +1,4 @@
+import { BOT_DELAY_MS } from "@boom/engine"
 import type { Ack } from "@boom/protocol"
 import { helloSchema } from "@boom/protocol"
 import { serve } from "@hono/node-server"
@@ -19,7 +20,7 @@ export type ServerTiming = {
 }
 
 export const DEFAULT_SERVER_TIMING: ServerTiming = {
-  botDelayMs: [600, 1200],
+  botDelayMs: BOT_DELAY_MS,
   awayAfterMs: 60_000,
   emptyGameTtlMs: 300_000,
 }

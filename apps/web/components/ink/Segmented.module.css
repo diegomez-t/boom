@@ -1,5 +1,9 @@
 .group {
   display: inline-flex;
+  /* On a narrow screen the options wrap rather than spill out of the card,
+     where the last one (60 s) could not be reached. */
+  flex-wrap: wrap;
+  max-width: 100%;
   gap: var(--space-1);
   padding: var(--space-1);
   border: 1.5px solid var(--line);
@@ -39,9 +43,12 @@
   padding: 0 var(--space-3);
 }
 
-.input:hover:not(:checked) + .text {
-  background: color-mix(in srgb, var(--ink) 8%, transparent);
-  color: var(--ink);
+/* Mouse only: on a phone a tapped option keeps :hover and read as chosen. */
+@media (hover: hover) {
+  .input:hover:not(:checked) + .text {
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+    color: var(--ink);
+  }
 }
 
 /* The chosen option is inked in: readable at a glance. */

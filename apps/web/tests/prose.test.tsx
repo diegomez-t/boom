@@ -214,7 +214,7 @@ describe("rules page", () => {
 
   it("states the online adaptations and Diego's clarifications", () => {
     const body = text(html)
-    expect(body).toContain("3 secondes")
+    expect(body).toContain("5 secondes")
     expect(body).toContain("15 secondes")
     expect(body).toContain("ne peut jamais entrer dans une Paire ou un Brelan")
     expect(body).toContain("ses tours restants sont perdus")

@@ -24,13 +24,13 @@ Search phrases it answers: "free online card game", "exploding card game online"
 ## Rules in short
 
 - 120 cards: 9 Méga-Pétards and 111 others in two series, one for 2 or 3 players, one for 4 to 7, both from 8 to 10.
-- Each player starts with a Coupe-Mèche and 7 more cards. Then as many Méga-Pétards as players minus one go into the draw pile (the Réserve), so exactly one player survives.
+- Each player starts with a Coupe-Mèche and 7 more cards; the other Coupe-Mèches stay in the box, so none can be drawn. Then as many Méga-Pétards as players minus one go into the draw pile (the Réserve), so exactly one player survives.
 - On your turn, play cards from your hand (or none), each one's effect resolving before the next, then draw the top card of the Réserve.
 - Draw a Méga-Pétard: a Coupe-Mèche saves you and you put the Méga-Pétard back anywhere in the Réserve, in secret; without one, you are eliminated.
 - The other cards let you look at the top of the Réserve, shuffle it, skip drawing, make another player take two turns, take a card from someone, or cancel an action (Contrordre, even outside your turn).
 - Two or three cards with the same name, never the Coupe-Mèche, form a Pair (steal a random card) or a Three of a kind (ask for a named card).
-- Online, after each effect card or combination, a 3-second window opens for the other players still in the game to answer with a Contrordre (a Méga-Pétard or a Coupe-Mèche can never be cancelled).
-- The host picks the number of seats (2 to 10) and a turn timer (none, 15, 30 or 60 seconds); public games always have a timer.
+- Online, after each effect card or combination, a 5-second window opens for the other players still in the game to answer with a Contrordre (a Méga-Pétard or a Coupe-Mèche can never be cancelled).
+- The host picks the number of seats (2 to 10) and a turn timer (none, 15, 30 or 60 seconds); public games always have a timer. The host can also hide the Réserve's card count, or pick the quick « Expéditif » deck: all 10 Coupe-Mèches and all 9 Méga-Pétards in play.
 
 ## How to start a game
 

@@ -31,6 +31,8 @@ export const settingsSchema = z.object({
   turnDuration: z
     .union([z.literal(0), z.literal(15), z.literal(30), z.literal(60)])
     .optional(),
+  showReserveCount: z.boolean().optional(),
+  deckMode: z.enum(["classic", "expeditive"]).optional(),
 })
 
 // game:create and game:settings payload.

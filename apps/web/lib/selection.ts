@@ -1,4 +1,5 @@
 import {
+  type CardKind,
   type CardView,
   classifyPlay,
   isCamelote,
@@ -57,4 +58,32 @@ export function describeSelection(cards: CardView[]): Selection {
     needsTarget: TARGETED.includes(effect),
     needsName: effect === "brelan",
   }
+}
+
+/** Whether these cards could still be (or grow into) one play together. */
+function fitTogether(kinds: CardKind[]): boolean {
+  if (kinds.length > 3) return false
+  const real = kinds.filter((kind) => kind !== "fourre-tout")
+  const [first] = real
+  if (!first) return true
+  if (!real.every((kind) => kind === first)) return false
+  // A Fourre-Tout only stands in for a Camelote.
+  return real.length === kinds.length || isCamelote(first)
+}
+
+/**
+ * The selection after a tap on a card: off if it was on; added if it can
+ * still make a Paire or a Brelan with the others; otherwise it alone.
+ */
+export function nextSelection(
+  hand: CardView[],
+  selected: string[],
+  cardId: string,
+): string[] {
+  const kept = selected.filter((id) => hand.some((card) => card.id === id))
+  if (kept.includes(cardId)) return kept.filter((id) => id !== cardId)
+  const kindOf = (id: string) => hand.find((card) => card.id === id)?.kind
+  const kinds = [...kept, cardId].map(kindOf)
+  if (kinds.some((kind) => !kind)) return [cardId]
+  return fitTogether(kinds as CardKind[]) ? [...kept, cardId] : [cardId]
 }

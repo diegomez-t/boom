@@ -36,7 +36,7 @@ describe("counter window", () => {
     expect(game.pending).toMatchObject({
       type: "counter-window",
       eligible: ["p2", "p3"],
-      endsAt: clock.now + 3000,
+      endsAt: clock.now + 5000,
     })
     expect(game.ashes.map((c) => c.id)).toEqual(["grand-chambard-1"])
     expect(ids(game)).toEqual(before)
@@ -60,7 +60,7 @@ describe("counter window", () => {
     const { game, clock } = setup()
     const before = ids(game)
     game.apply("p1", { type: "play", cardIds: ["grand-chambard-1"] })
-    clock.advance(3000)
+    clock.advance(5000)
     game.expire()
     expect(game.pending).toBeNull()
     expect(ids(game)).not.toEqual(before)
@@ -82,7 +82,7 @@ describe("counter window", () => {
     expect(game.pending).toMatchObject({
       type: "counter-window",
       eligible: ["p1", "p3"],
-      endsAt: clock.now + 3000,
+      endsAt: clock.now + 5000,
       counters: ["p2"],
     })
     game.apply("p1", { type: "pass" })

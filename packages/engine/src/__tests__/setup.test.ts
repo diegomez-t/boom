@@ -13,7 +13,24 @@ function mulberry32(seed: number): () => number {
   }
 }
 
-const EXPECTED_RESERVE = [29, 22, 38, 31, 24, 17, 54, 47, 40]
+// Classic: no Coupe-Mèche left in the Réserve, players − 1 Méga-Pétards.
+const EXPECTED_RESERVE = [28, 22, 35, 29, 23, 17, 52, 46, 40]
+// Expeditive: the 10 Coupe-Mèches and the 9 Méga-Pétards are all in play.
+const EXPECTED_EXPEDITIVE = [44, 36, 47, 39, 31, 23, 56, 48, 40]
+
+function seat(n: number, deckMode?: "classic" | "expeditive"): Game {
+  const game = new Game({ code: "X", hostId: "p1", rng: mulberry32(n) })
+  game.updateSettings({ maxPlayers: 10, deckMode })
+  for (let i = 1; i <= n; i++)
+    game.addPlayer(
+      new Player({ id: `p${i}`, name: `p${i}`, avatar: "a", isBot: false }),
+    )
+  game.start()
+  return game
+}
+
+const fusesIn = (cards: { kind: string }[]) =>
+  cards.filter((c) => c.kind === "coupe-meche").length
 
 describe("table setup", () => {
   for (let n = 2; n <= 10; n++) {
@@ -40,6 +57,27 @@ describe("table setup", () => {
       expect(game.status).toBe("playing")
       const expectedFirst = game.players[pickIndex(n, mulberry32(n))]?.id
       expect(game.currentPlayerId).toBe(expectedFirst)
+    })
+
+    it(`classic: only the dealt Coupe-Mèches are in play (${n} players)`, () => {
+      const game = seat(n)
+      expect(fusesIn(game.reserve)).toBe(0)
+      for (const p of game.players) expect(fusesIn(p.hand)).toBe(1)
+    })
+
+    it(`expeditive: every Coupe-Mèche and Méga-Pétard (${n} players)`, () => {
+      const game = seat(n, "expeditive")
+      expect(game.reserve).toHaveLength(EXPECTED_EXPEDITIVE[n - 2] as number)
+      const all = [...game.players.flatMap((p) => p.hand), ...game.reserve]
+      expect(fusesIn(all)).toBe(10)
+      expect(game.reserve.filter((c) => c.kind === "mega-petard")).toHaveLength(
+        9,
+      )
+      expect(game.megaTotal).toBe(9)
+      for (const p of game.players) {
+        expect(p.hand).toHaveLength(8)
+        expect(fusesIn(p.hand)).toBeGreaterThanOrEqual(1)
+      }
     })
 
     it(`card ids say nothing about the kind (${n} players)`, () => {

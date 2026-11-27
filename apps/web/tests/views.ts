@@ -28,7 +28,13 @@ export function gameView(extra: Partial<GameView> = {}): GameView {
     code: "SOLO00",
     status: "playing",
     hostId: "me",
-    settings: { visibility: "private", turnDuration: 30, maxPlayers: 6 },
+    settings: {
+      visibility: "private",
+      turnDuration: 30,
+      maxPlayers: 6,
+      showReserveCount: true,
+      deckMode: "classic",
+    },
     players: [
       player("me", "Ana", {
         handCount: 2,

@@ -53,7 +53,13 @@ export function ActionBar({
   onDraw,
 }: Props) {
   const t = useTranslations()
-  const now = useNow(1000, turn === "mine" && turnEndsAt !== null)
+  // Restarts with each turn's deadline: a stale clock would show more time
+  // than the turn has, and a tick out of step with the seconds skips one.
+  const now = useNow(
+    250,
+    turn === "mine" && turnEndsAt !== null,
+    turnEndsAt === null ? undefined : turnEndsAt - offset,
+  )
   const free = turn === "mine" && !held && !busy
   // Targets and named cards are chosen in pickers once Jouer is pressed.
   const playable = selection.kind === "play"
