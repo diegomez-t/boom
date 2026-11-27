@@ -171,7 +171,9 @@
       "riskLong": "{reserve} · <em>{mega}</em>",
       "riskLongWith": "{reserve} · <em>{mega}</em> · {risk}",
       "riskShort": "{short} · <em>{mega}</em>",
-      "megaOnly": "<em>{mega}</em>"
+      "megaOnly": "<em>{mega}</em>",
+      "showJournal": "Show the log",
+      "hideJournal": "Hide the log"
     },
     "opponents": {
       "label": "Opponents",
