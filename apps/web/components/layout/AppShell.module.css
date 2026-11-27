@@ -9,6 +9,7 @@
 
 .top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
@@ -16,9 +17,46 @@
   max-width: var(--page-width);
 }
 
+/* The logo, then the profile: the profile shrinks first. */
+.start {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.logo {
+  flex: none;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-family: var(--font-title);
+  font-size: 24px;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.logo:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .logo:hover {
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+}
+
+.accent {
+  color: var(--family-danger-text);
+}
+
+/* On a narrow screen the switches go under the logo and the profile. */
 .switches {
   display: flex;
   flex: none;
+  margin-left: auto;
   gap: var(--space-2);
 }
 

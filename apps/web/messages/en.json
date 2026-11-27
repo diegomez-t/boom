@@ -1,7 +1,8 @@
 {
   "app": {
     "name": "Boom",
-    "description": "The card game where you knock each other out with bombs."
+    "description": "The card game where you knock each other out with bombs.",
+    "home": "Boom home page"
   },
   "profile": {
     "title": "My profile",
