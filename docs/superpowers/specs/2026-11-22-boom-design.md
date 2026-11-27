@@ -155,7 +155,7 @@ Chaque carte garde un dessin à l'encre ; une seule couleur est posée sur **que
 | Annulation | ocre `#9a7a1e` | Contrordre |
 | Camelote | encre seule | les 5 Camelotes et le Fourre-Tout |
 
-Sur les cartes elles-mêmes, certaines ont leur propre couleur, qui colore aussi le cadre intérieur : Longue-Vue rose `#c23d78`, Main Habile violet, Contrordre rouge, Planque et Tribut bleu, Patate Chaude et Colis Piégé orange. Les messages qui les nomment gardent la couleur de leur famille.
+Sur les cartes elles-mêmes, certaines ont leur propre couleur, qui colore aussi le cadre intérieur : Longue-Vue rose `#c23d78`, Main Habile violet, Contrordre rouge, Planque et Tribut bleu, Patate Chaude et Colis Piégé orange. Les messages qui les nomment (registre, bandeau de Contrordre) prennent la même couleur.
 
 Le dos des cartes : treillis hachuré, médaillon central « BOOM » en rouge.
 
