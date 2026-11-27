@@ -838,6 +838,37 @@ describe("GameScreen", () => {
       expect(flights()).toHaveLength(1)
     })
 
+    it("never slides a card in from the corner of the screen", async () => {
+      withBoxes()
+      const animate = vi.spyOn(HTMLElement.prototype, "animate")
+      const connection = fakeConnection(async () => {})
+      await mount(connection)
+      const played: LogEntry = {
+        seq: 7,
+        event: {
+          type: "played",
+          by: "hugo",
+          kinds: ["planque"],
+          effect: "planque",
+        },
+        visibleTo: null,
+      }
+      await act(async () =>
+        connection.emit(roomWith({ log: [...log, played] })),
+      )
+      // The Planque flies in, and the Patate Chaude under it holds still.
+      expect(flights()).toHaveLength(2)
+      const ghosts = animate.mock.calls.filter(
+        ([frames]) =>
+          Array.isArray(frames) && frames.some((frame) => "transform" in frame),
+      )
+      expect(ghosts).toHaveLength(2)
+      // Each one has its start: no keyframe left to the element's own place.
+      for (const [frames] of ghosts) {
+        expect((frames as Keyframe[]).length).toBe(2)
+      }
+    })
+
     it("flies nothing under reduced motion", async () => {
       withBoxes()
       vi.spyOn(window, "matchMedia").mockImplementation(
