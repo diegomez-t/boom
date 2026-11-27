@@ -1,4 +1,8 @@
-import type { GameAction, SettingsUpdate } from "@boom/engine"
+import {
+  BOT_DELAY_MS,
+  type GameAction,
+  type SettingsUpdate,
+} from "@boom/engine"
 import type { ErrorCode, RoomState } from "@boom/protocol"
 
 export class ConnectionError extends Error {
@@ -29,4 +33,4 @@ export interface GameConnection {
 
 export type Timing = { botDelayMs: [number, number] }
 
-export const DEFAULT_TIMING: Timing = { botDelayMs: [600, 1200] }
+export const DEFAULT_TIMING: Timing = { botDelayMs: BOT_DELAY_MS }

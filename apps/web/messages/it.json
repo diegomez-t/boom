@@ -170,7 +170,8 @@
       "leave": "Lascia la partita",
       "riskLong": "{reserve} · <em>{mega}</em>",
       "riskLongWith": "{reserve} · <em>{mega}</em> · {risk}",
-      "riskShort": "{short} · <em>{mega}</em>"
+      "riskShort": "{short} · <em>{mega}</em>",
+      "megaOnly": "<em>{mega}</em>"
     },
     "opponents": {
       "label": "Avversari",
@@ -188,7 +189,8 @@
       "reserve": "Riserva",
       "ashes": "Mucchio di Cenere",
       "ashesShort": "Cenere",
-      "ashesEmpty": "Mucchio di Cenere vuoto"
+      "ashesEmpty": "Mucchio di Cenere vuoto",
+      "draw": "Pesca la carta in cima alla Riserva"
     },
     "journal": {
       "title": "Diario",
@@ -215,7 +217,7 @@
     },
     "hint": {
       "wait": "{name} sta giocando…",
-      "choose": "Scegli le carte da giocare, oppure pesca per finire il turno.",
+      "choose": "Tocca una carta per sceglierla, di nuovo per giocarla, o tocca la Riserva per pescare.",
       "pending": "C'è un'azione in corso.",
       "needsTarget": "Coppia: prenderai una carta a caso al giocatore che scegli.",
       "needsTargetAndName": "Tris: chiederai la carta che vuoi al giocatore che scegli."
@@ -488,7 +490,17 @@
       "none": "Nessuno",
       "seconds": "{seconds} s",
       "publicHint": "Una partita pubblica ha sempre un timer."
-    }
+    },
+    "deckMode": {
+      "label": "Mazzo",
+      "classic": "Classico",
+      "expeditive": "Lampo",
+      "classicHint": "Un Tagliamiccia per giocatore, nessuno nella Riserva.",
+      "expeditiveHint": "Tutti i Tagliamiccia e le 9 Megabombe in gioco: partita lampo."
+    },
+    "showReserveCount": "Mostra quante carte restano nella Riserva",
+    "shown": "Visibile",
+    "hidden": "Nascosto"
   },
   "crash": {
     "title": "Qualcosa è esploso",
@@ -583,26 +595,25 @@
       "players": {
         "heading": "In base al numero di giocatori",
         "body": [
-          "Il numero di carte nella Riserva all'inizio della partita si calcola così: carte della serie usata, meno un Tagliamiccia per giocatore, meno 7 carte distribuite per giocatore, più le Megabombe aggiunte."
+          "Il numero di carte nella Riserva all'inizio della partita si calcola così: carte della serie usata senza i suoi Tagliamiccia, meno 7 carte distribuite per giocatore, più le Megabombe aggiunte."
         ],
         "table": {
           "head": [
             "Giocatori",
             "Serie usata",
             "Megabombe aggiunte",
-            "Tagliamiccia rimasti nella Riserva",
             "Carte nella Riserva all'inizio"
           ],
           "rows": [
-            ["2", "✦ (44)", "1", "1", "29"],
-            ["3", "✦ (44)", "2", "0", "22"],
-            ["4", "Senza simbolo (67)", "3", "3", "38"],
-            ["5", "Senza simbolo (67)", "4", "2", "31"],
-            ["6", "Senza simbolo (67)", "5", "1", "24"],
-            ["7", "Senza simbolo (67)", "6", "0", "17"],
-            ["8", "Entrambe (111)", "7", "2", "54"],
-            ["9", "Entrambe (111)", "8", "1", "47"],
-            ["10", "Entrambe (111)", "9", "0", "40"]
+            ["2", "✦ (44)", "1", "28"],
+            ["3", "✦ (44)", "2", "22"],
+            ["4", "Senza simbolo (67)", "3", "35"],
+            ["5", "Senza simbolo (67)", "4", "29"],
+            ["6", "Senza simbolo (67)", "5", "23"],
+            ["7", "Senza simbolo (67)", "6", "17"],
+            ["8", "Entrambe (111)", "7", "52"],
+            ["9", "Entrambe (111)", "8", "46"],
+            ["10", "Entrambe (111)", "9", "40"]
           ]
         }
       },
@@ -614,7 +625,7 @@
         "steps": [
           "Le 9 Megabombe vengono messe da parte.",
           "Si tiene la serie adatta al numero di giocatori: le carte ✦ con 2 o 3 giocatori, le carte senza simbolo da 4 a 7 giocatori, tutte le carte da 8 a 10 giocatori.",
-          "Ogni giocatore riceve un Tagliamiccia. Quelli che avanzano tornano nel mazzo.",
+          "Ogni giocatore riceve un Tagliamiccia. Quelli che avanzano tornano nella scatola: non si può mai pescare un Tagliamiccia, ce ne sono tanti quanti i giocatori.",
           "Il mazzo viene mescolato e ogni giocatore riceve 7 carte, che tiene segrete. Così ognuno ha 8 carte in mano, tra cui un Tagliamiccia.",
           "Si infilano nel mazzo tante Megabombe quanti sono i giocatori meno uno (5 giocatori: 4 Megabombe). Così tutti i giocatori tranne uno finiranno per saltare in aria.",
           "Il mazzo viene mescolato e forma la Riserva, coperta. Il Mucchio di Cenere si forma accanto.",
@@ -622,7 +633,8 @@
         ],
         "after": [
           "Le mani vengono distribuite <b>prima</b> di aggiungere le Megabombe: nessuno comincia la partita con una Megabomba in mano.",
-          "Attorno a un tavolo vero, comincia il giocatore che ha acceso una candela più di recente (nel dubbio, il più giovane); online, decide il caso."
+          "Attorno a un tavolo vero, comincia il giocatore che ha acceso una candela più di recente (nel dubbio, il più giovane); online, decide il caso.",
+          "<b>Variante Lampo</b> (impostazione dell'host): tutti i Tagliamiccia (10) e tutte le Megabombe (9) sono in gioco. I Tagliamiccia in più vengono mescolati nella Riserva, quindi si possono pescare, ma piovono Megabombe: la partita è lampo. L'host può anche nascondere quante carte restano nella Riserva."
         ]
       },
       "turn": {
@@ -734,7 +746,7 @@
               "<b>Effetto</b>: annulla l'azione di un'altra carta o di una combinazione, come se non fosse mai stata giocata. Le carte annullate restano sul Mucchio di Cenere.",
               "Un Annullamento può essere annullato da un altro Annullamento, che a sua volta può essere annullato, e così via. Si contano gli Annullamenti giocati: se sono dispari, l'azione è annullata; se sono pari, si applica.",
               "Può colpire una combinazione (Coppia, Tris), ma <b>non</b> una Megabomba né un Tagliamiccia.",
-              "<b>Online</b>: dopo ogni carta con effetto o combinazione, si apre una finestra di 3 secondi per giocare un Annullamento (vedi «Cosa cambia online»)."
+              "<b>Online</b>: dopo ogni carta con effetto o combinazione, si apre una finestra di 5 secondi per giocare un Annullamento (vedi «Cosa cambia online»)."
             ]
           },
           "camelotes": {
@@ -788,7 +800,7 @@
         ],
         "items": [
           "<b>Preparazione automatica</b>, secondo le tabelle qui sopra; il primo giocatore viene estratto a sorte.",
-          "<b>Finestra di Annullamento</b>: dopo ogni carta con effetto o combinazione giocata, si apre una finestra di <b>3 secondi</b> per tutti i giocatori ancora in gioco, con un conto alla rovescia visibile. La sua durata non dipende mai da chi ha in mano un Annullamento. Si chiude prima solo se tutti quelli che possono reagire hanno scelto «Lascia passare». Un Annullamento giocato riapre una finestra di 3 secondi per un contro-Annullamento, e così via. L'effetto si applica (o no, a seconda del numero di Annullamenti) quando si chiude l'ultima finestra.",
+          "<b>Finestra di Annullamento</b>: dopo ogni carta con effetto o combinazione giocata, si apre una finestra di <b>5 secondi</b> per tutti i giocatori ancora in gioco, con un conto alla rovescia visibile. La sua durata non dipende mai da chi ha in mano un Annullamento. Si chiude prima solo se tutti quelli che possono reagire hanno scelto «Lascia passare». Un Annullamento giocato riapre una finestra di 5 secondi per un contro-Annullamento, e così via. L'effetto si applica (o no, a seconda del numero di Annullamenti) quando si chiude l'ultima finestra.",
           "<b>Chi può reagire</b>: tutti i giocatori ancora in gioco, tranne chi ha appena giocato la carta presa di mira. Non si annulla la propria carta, ma si può contrastare, nella finestra successiva, l'Annullamento che la colpisce.",
           "<b>Tributo</b>: il giocatore preso di mira ha <b>15 secondi</b> per scegliere la carta da dare; scaduto il tempo, viene estratta a sorte una carta della sua mano.",
           "<b>Tagliamiccia</b>: si gioca automaticamente quando peschi una Megabomba. Poi scegli, <b>di nascosto</b>, la posizione della Megabomba nella Riserva (in cima, 2ª, …, in fondo), entro il tempo del timer del tuo turno o in 30 secondi se non c'è; altrimenti la posizione viene estratta a sorte. Gli altri vedono solo che hai rimesso a posto una Megabomba.",
@@ -936,7 +948,7 @@
           },
           {
             "q": "Come funziona l'Annullamento online?",
-            "a": "Dopo ogni carta con effetto o combinazione, si apre una finestra di 3 secondi per tutti i giocatori ancora in gioco, tranne chi ha appena giocato. Clicca su «Annullamento» per annullare l'azione, o su «Lascia passare». Un Annullamento riapre una finestra di 3 secondi per un contro-Annullamento: con un numero dispari di Annullamenti, l'azione è annullata; con un numero pari, si applica. Non si possono annullare né una Megabomba né un Tagliamiccia."
+            "a": "Dopo ogni carta con effetto o combinazione, si apre una finestra di 5 secondi per tutti i giocatori ancora in gioco, tranne chi ha appena giocato. Clicca su «Annullamento» per annullare l'azione, o su «Lascia passare». Un Annullamento riapre una finestra di 5 secondi per un contro-Annullamento: con un numero dispari di Annullamenti, l'azione è annullata; con un numero pari, si applica. Non si possono annullare né una Megabomba né un Tagliamiccia."
           },
           {
             "q": "Quali carte possono formare una Coppia o un Tris?",

@@ -62,14 +62,26 @@ describe("SoloSetup", () => {
     local.createLocalConnection.mockClear()
 
     const view = gameView({
-      settings: { visibility: "private", turnDuration: 15, maxPlayers: 4 },
+      settings: {
+        visibility: "private",
+        turnDuration: 15,
+        maxPlayers: 4,
+        showReserveCount: true,
+        deckMode: "classic",
+      },
     })
     const playAgain = local.screen?.onPlayAgain as (game: typeof view) => void
     await act(async () => playAgain(view))
     expect(local.createLocalConnection).toHaveBeenCalledWith(
       expect.objectContaining({
         botCount: 3,
-        settings: { visibility: "private", turnDuration: 15, maxPlayers: 4 },
+        settings: {
+          visibility: "private",
+          turnDuration: 15,
+          maxPlayers: 4,
+          showReserveCount: true,
+          deckMode: "classic",
+        },
       }),
     )
   })

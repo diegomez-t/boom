@@ -65,8 +65,8 @@ Boom réutilise la **mécanique technique de Skyoo** (serveur temps réel, salon
 
 Les règles du document font foi. Le jeu en ligne ajoute les éléments suivants, validés avec Diego :
 
-- **Mise en place automatique** : série de cartes, Coupe-Mèche distribués, 7 cartes par joueur, Méga-Pétards ajoutés (joueurs − 1), Réserve mélangée, selon les tableaux de la section 2 des règles. Le premier joueur est tiré au hasard (la règle « dernier à avoir allumé une bougie » n'a pas d'équivalent en ligne).
-- **Fenêtre de Contrordre** : après chaque carte à effet ou combinaison jouée, une fenêtre de **3 secondes** s'ouvre pour tous les joueurs encore en jeu, avec un compte à rebours visible. Sa durée **ne dépend jamais** de qui détient un Contrordre. Elle se ferme plus tôt seulement si **tous** les joueurs éligibles ont cliqué « Laisser passer ». Un Contrordre posé rouvre une fenêtre de 3 secondes pour un contre-Contrordre, et ainsi de suite. L'effet s'applique (ou non, selon la parité) quand la dernière fenêtre se ferme.
+- **Mise en place automatique** : série de cartes, un Coupe-Mèche par joueur (les autres restent dans la boîte, on n'en pioche jamais), 7 cartes par joueur, Méga-Pétards ajoutés (joueurs − 1), Réserve mélangée, selon les tableaux de la section 2 des règles. Réglage « Paquet » : **Classique** (par défaut) ou **Expéditif** (les 10 Coupe-Mèche et les 9 Méga-Pétards en jeu, les Coupe-Mèche en trop mélangés au paquet avant la distribution). Réglage « Afficher le nombre de cartes de la Réserve » (oui par défaut) : non masque le compteur de la Réserve et le risque de pioche. Le premier joueur est tiré au hasard (la règle « dernier à avoir allumé une bougie » n'a pas d'équivalent en ligne).
+- **Fenêtre de Contrordre** : après chaque carte à effet ou combinaison jouée, une fenêtre de **5 secondes** s'ouvre pour tous les joueurs encore en jeu, avec un compte à rebours visible. Sa durée **ne dépend jamais** de qui détient un Contrordre. Elle se ferme plus tôt seulement si **tous** les joueurs éligibles ont cliqué « Laisser passer ». Un Contrordre posé rouvre une fenêtre de 5 secondes pour un contre-Contrordre, et ainsi de suite. L'effet s'applique (ou non, selon la parité) quand la dernière fenêtre se ferme.
 - **Tribut** : le joueur visé a **15 secondes** pour choisir la carte qu'il donne ; passé ce délai, une carte est tirée au hasard dans sa main.
 - **Coupe-Mèche** : il est joué automatiquement quand on pioche un Méga-Pétard (la règle l'impose). Le joueur choisit ensuite la position du Méga-Pétard dans la Réserve (dessus, 2e, …, dessous) ; il a le temps de son minuteur de tour, sinon la position est tirée au hasard. Les autres voient seulement « X a replacé un Méga-Pétard ».
 - **Minuteur de tour** comme dans Skyoo : réglage de la partie (aucun, 15 s, 30 s, 60 s). Quand il expire, un bot joue à la place du joueur pour ce tour. Le minuteur est en pause pendant les fenêtres de Contrordre et le choix d'un Tribut. « Aucun » n'est proposé qu'en solo et en partie privée ; une partie publique a toujours un minuteur. Le choix de la position du Méga-Pétard est toujours limité (temps du minuteur, ou 30 s s'il n'y en a pas).
@@ -118,7 +118,7 @@ Sessions et jetons, création et entrée dans une partie, salon public, codes, l
 
 ### 5.3 Délais par défaut
 
-Bot 600–1200 ms par action (tiré indépendamment de sa main) ; fenêtre de Contrordre 3 000 ms ; choix du Tribut 15 000 ms ; joueur absent remplacé après 60 000 ms ; partie sans humain supprimée après 300 000 ms.
+Bot 1500–2500 ms par action (tiré indépendamment de sa main) ; fenêtre de Contrordre 5 000 ms ; choix du Tribut 15 000 ms ; joueur absent remplacé après 60 000 ms ; partie sans humain supprimée après 300 000 ms.
 
 ### 5.4 Réglages d'une partie
 

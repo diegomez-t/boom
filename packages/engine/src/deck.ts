@@ -55,9 +55,22 @@ export function buildSeries(playerCount: number): Card[] {
   return cards
 }
 
-export function megaPetards(playerCount: number): Card[] {
+/** Every Coupe-Mèche of the box, both series. */
+export function allCoupeMeches(): Card[] {
+  const { spark, plain } = COMPOSITION["coupe-meche"]
+  return Array.from({ length: spark + plain }, (_, i) => ({
+    id: `f${i + 1}`,
+    kind: "coupe-meche" as const,
+    spark: i < spark,
+  }))
+}
+
+export function megaPetards(
+  playerCount: number,
+  count = playerCount - 1,
+): Card[] {
   assertPlayerCount(playerCount)
-  return Array.from({ length: playerCount - 1 }, (_, i) => ({
+  return Array.from({ length: count }, (_, i) => ({
     id: `m${i + 1}`,
     kind: "mega-petard" as const,
     spark: false,

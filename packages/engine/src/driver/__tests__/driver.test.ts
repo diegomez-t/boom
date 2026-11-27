@@ -238,7 +238,7 @@ describe("GameDriver", () => {
   it("expires the window at its deadline when a human stays silent", () => {
     const t = chambard([])
     playChambard(t.host)
-    t.fake.advance(2999)
+    t.fake.advance(4999)
     expect(t.game.pending?.type).toBe("counter-window")
     expect(t.expires()).toBe(0)
     t.fake.advance(1)
@@ -259,7 +259,7 @@ describe("GameDriver", () => {
       { timers: (fake) => ({ ...fake, now: () => fake.now() + 5 }) },
     )
     playChambard(t.host)
-    t.fake.advance(2995)
+    t.fake.advance(4995)
     expect(t.expires()).toBe(1)
     expect(t.game.pending?.type).toBe("counter-window")
     expect(t.fake.pending()).toBe(1)
@@ -277,7 +277,7 @@ describe("GameDriver", () => {
     playChambard(t.host)
     // The game ends behind the driver's back: expire() refuses.
     t.game.status = GAME_STATUS.FINISHED
-    t.fake.advance(3000)
+    t.fake.advance(5000)
     expect(t.expires()).toBe(1)
     expect(error).toHaveBeenCalledTimes(1)
     expect(t.fake.pending()).toBe(0)
@@ -289,9 +289,9 @@ describe("GameDriver", () => {
     const t = chambard([], ["contrordre"])
     playChambard(t.host)
     t.fake.advance(1000)
-    // A counter without schedule(): the window now ends at 4000 ms.
+    // A counter without schedule(): the window now ends at 6000 ms.
     t.game.apply("p3", { type: "counter", cardId: "contrordre-1" })
-    t.fake.advance(2000)
+    t.fake.advance(4000)
     expect(t.expires()).toBe(0)
     expect(t.fake.pending()).toBe(1)
     t.fake.advance(999)
@@ -320,12 +320,12 @@ describe("GameDriver", () => {
     playChambard(t.host)
     t.game.setAway("p1", true)
     t.driver.schedule()
-    t.fake.advance(3000)
+    t.fake.advance(5000)
     expect(error).toHaveBeenCalledTimes(1)
     expect(t.game.pending).toBeNull()
     t.fake.advance(900)
     expect(t.by("p1")).toHaveLength(2)
-    expect(t.by("p1")[1]?.at).toBe(3900)
+    expect(t.by("p1")[1]?.at).toBe(5900)
   })
 
   it("does not re-arm an early deadline once disposed", () => {
@@ -344,7 +344,7 @@ describe("GameDriver", () => {
       },
     )
     playChambard(t.host)
-    t.fake.advance(2995)
+    t.fake.advance(4995)
     expect(t.expires()).toBe(1)
     expect(t.fake.pending()).toBe(0)
   })
@@ -406,7 +406,7 @@ describe("GameDriver", () => {
       fails++
       throw new Error(`hiccup ${id} ${action.type}`)
     }
-    t.fake.advance(2999)
+    t.fake.advance(4999)
     expect(fails).toBeGreaterThanOrEqual(3)
     expect(decide).toHaveBeenCalledTimes(fails)
     expect(error).toHaveBeenCalledTimes(fails)

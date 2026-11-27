@@ -170,7 +170,8 @@
       "leave": "Leave the game",
       "riskLong": "{reserve} · <em>{mega}</em>",
       "riskLongWith": "{reserve} · <em>{mega}</em> · {risk}",
-      "riskShort": "{short} · <em>{mega}</em>"
+      "riskShort": "{short} · <em>{mega}</em>",
+      "megaOnly": "<em>{mega}</em>"
     },
     "opponents": {
       "label": "Opponents",
@@ -188,7 +189,8 @@
       "reserve": "Stockpile",
       "ashes": "Ash Heap",
       "ashesShort": "Ashes",
-      "ashesEmpty": "Empty Ash Heap"
+      "ashesEmpty": "Empty Ash Heap",
+      "draw": "Draw the top card of the Stockpile"
     },
     "journal": {
       "title": "Log",
@@ -215,7 +217,7 @@
     },
     "hint": {
       "wait": "{name} is playing…",
-      "choose": "Pick cards to play, or draw to end your turn.",
+      "choose": "Tap a card to pick it, tap it again to play it, or tap the Stockpile to draw.",
       "pending": "An action is in progress.",
       "needsTarget": "Pair: you'll take a random card from the player of your choice.",
       "needsTargetAndName": "Three of a Kind: you'll ask the player of your choice for the card of your choice."
@@ -488,7 +490,17 @@
       "none": "None",
       "seconds": "{seconds} s",
       "publicHint": "A public game always has a timer."
-    }
+    },
+    "deckMode": {
+      "label": "Deck",
+      "classic": "Classic",
+      "expeditive": "Blitz",
+      "classicHint": "One Fuse Cutter per player, none in the Stockpile.",
+      "expeditiveHint": "Every Fuse Cutter and all 9 Mega Bangers in play: a quick, wild game."
+    },
+    "showReserveCount": "Show how many cards are left in the Stockpile",
+    "shown": "Shown",
+    "hidden": "Hidden"
   },
   "crash": {
     "title": "Something blew up",
@@ -578,26 +590,25 @@
       "players": {
         "heading": "By number of players",
         "body": [
-          "The number of cards in the Stockpile at the start of the game is worked out like this: cards in the set used, minus one Fuse Cutter per player, minus 7 cards dealt per player, plus the Mega Bangers added."
+          "The number of cards in the Stockpile at the start of the game is worked out like this: cards in the set used without its Fuse Cutters, minus 7 cards dealt per player, plus the Mega Bangers added."
         ],
         "table": {
           "head": [
             "Players",
             "Set used",
             "Mega Bangers added",
-            "Fuse Cutters left in the Stockpile",
             "Cards in the Stockpile at the start"
           ],
           "rows": [
-            ["2", "✦ (44)", "1", "1", "29"],
-            ["3", "✦ (44)", "2", "0", "22"],
-            ["4", "No symbol (67)", "3", "3", "38"],
-            ["5", "No symbol (67)", "4", "2", "31"],
-            ["6", "No symbol (67)", "5", "1", "24"],
-            ["7", "No symbol (67)", "6", "0", "17"],
-            ["8", "Both (111)", "7", "2", "54"],
-            ["9", "Both (111)", "8", "1", "47"],
-            ["10", "Both (111)", "9", "0", "40"]
+            ["2", "✦ (44)", "1", "28"],
+            ["3", "✦ (44)", "2", "22"],
+            ["4", "No symbol (67)", "3", "35"],
+            ["5", "No symbol (67)", "4", "29"],
+            ["6", "No symbol (67)", "5", "23"],
+            ["7", "No symbol (67)", "6", "17"],
+            ["8", "Both (111)", "7", "52"],
+            ["9", "Both (111)", "8", "46"],
+            ["10", "Both (111)", "9", "40"]
           ]
         }
       },
@@ -607,7 +618,7 @@
         "steps": [
           "The 9 Mega Bangers are set aside.",
           "Keep the set that matches the number of players: the ✦ cards for 2 or 3 players, the no-symbol cards for 4 to 7 players, all the cards for 8 to 10 players.",
-          "Each player gets a Fuse Cutter. The rest go back into the deck.",
+          "Each player gets a Fuse Cutter. The rest go back in the box: a Fuse Cutter can never be drawn, and there are as many as players.",
           "The deck is shuffled and each player gets 7 cards, which they keep secret. So everyone has 8 cards in hand, including one Fuse Cutter.",
           "Slip as many Mega Bangers into the deck as the number of players minus one (5 players: 4 Mega Bangers). That way, every player but one will end up blowing up.",
           "The deck is shuffled and becomes the Stockpile, face down. The Ash Heap forms next to it.",
@@ -615,7 +626,8 @@
         ],
         "after": [
           "Hands are dealt <b>before</b> the Mega Bangers are added: nobody starts the game with a Mega Banger in hand.",
-          "Around a real table, the player who most recently lit a candle goes first (if in doubt, the youngest); online, chance decides."
+          "Around a real table, the player who most recently lit a candle goes first (if in doubt, the youngest); online, chance decides.",
+          "<b>Blitz variant</b> (a host setting): every Fuse Cutter (10) and every Mega Banger (9) is in play. The spare Fuse Cutters are shuffled into the Stockpile, so you can draw one, but Mega Bangers rain down: the game is over quickly. The host can also hide how many cards are left in the Stockpile."
         ]
       },
       "turn": {
@@ -727,7 +739,7 @@
               "<b>Effect</b>: cancels the action of another card or a combination, as if it had never been played. The cancelled cards stay on the Ash Heap.",
               "A Cancel can be cancelled by another Cancel, which can be cancelled in turn, and so on. Count the Cancels played: an odd number, the action is cancelled; an even number, it goes ahead.",
               "It can target a combination (Pair, Three of a Kind), but <b>not</b> a Mega Banger or a Fuse Cutter.",
-              "<b>Online</b>: after each card with an effect or combination, a 3-second window opens to play a Cancel (see “What changes online”)."
+              "<b>Online</b>: after each card with an effect or combination, a 5-second window opens to play a Cancel (see “What changes online”)."
             ]
           },
           "camelotes": {
@@ -781,7 +793,7 @@
         ],
         "items": [
           "<b>Automatic setup</b>, following the tables above; the first player is drawn at random.",
-          "<b>Cancel window</b>: after each card with an effect or combination is played, a <b>3-second</b> window opens for every player still in the game, with a visible countdown. Its length never depends on who holds a Cancel. It only closes early if everyone who can react has chosen “Let it pass”. A Cancel reopens a 3-second window for a counter-Cancel, and so on. The effect applies (or not, depending on the number of Cancels) when the last window closes.",
+          "<b>Cancel window</b>: after each card with an effect or combination is played, a <b>5-second</b> window opens for every player still in the game, with a visible countdown. Its length never depends on who holds a Cancel. It only closes early if everyone who can react has chosen “Let it pass”. A Cancel reopens a 5-second window for a counter-Cancel, and so on. The effect applies (or not, depending on the number of Cancels) when the last window closes.",
           "<b>Who can react</b>: every player still in the game, except the one who just played the targeted card. You can't cancel your own card, but you can counter, in the next window, the Cancel aimed at it.",
           "<b>Tribute</b>: the targeted player has <b>15 seconds</b> to choose the card they give; after that, a card from their hand is picked at random.",
           "<b>Fuse Cutter</b>: it plays automatically when you draw a Mega Banger. You then choose, <b>in secret</b>, where the Mega Banger goes in the Stockpile (top, 2nd, …, bottom), within your turn timer or in 30 seconds if there isn't one; otherwise, the spot is picked at random. The others only see that you put a Mega Banger back.",
@@ -929,7 +941,7 @@
           },
           {
             "q": "How does Cancel work online?",
-            "a": "After each card with an effect or combination, a 3-second window opens for every player still in the game, except the one who just played. Click “Cancel” to cancel the action, or “Let it pass”. A Cancel reopens a 3-second window for a counter-Cancel: with an odd number of Cancels, the action is cancelled; with an even number, it goes ahead. You can't cancel a Mega Banger or a Fuse Cutter."
+            "a": "After each card with an effect or combination, a 5-second window opens for every player still in the game, except the one who just played. Click “Cancel” to cancel the action, or “Let it pass”. A Cancel reopens a 5-second window for a counter-Cancel: with an odd number of Cancels, the action is cancelled; with an even number, it goes ahead. You can't cancel a Mega Banger or a Fuse Cutter."
           },
           {
             "q": "Which cards can make a Pair or a Three of a Kind?",

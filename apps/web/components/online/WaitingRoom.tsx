@@ -24,6 +24,8 @@ export function WaitingRoom({ connection, game }: Props) {
   const tErrors = useTranslations("errors")
   const router = useRouter()
   const [error, setError] = useState<string | null>(null)
+  // The host's last change, shown at once while the server confirms it.
+  const [draft, setDraft] = useState<SettingsUpdate | null>(null)
 
   const isHost = game.hostId === connection.playerId
   const { settings, players } = game
@@ -112,10 +114,15 @@ export function WaitingRoom({ connection, game }: Props) {
           {isHost ? (
             <GameSettingsForm
               mode="online"
-              value={settings}
-              onChange={(update: SettingsUpdate) =>
-                run(connection.updateSettings(update))
-              }
+              value={{ ...settings, ...draft }}
+              onChange={(update: SettingsUpdate) => {
+                setDraft(update)
+                run(
+                  connection
+                    .updateSettings(update)
+                    .finally(() => setDraft(null)),
+                )
+              }}
             />
           ) : (
             <dl className={styles.summary}>
@@ -130,6 +137,12 @@ export function WaitingRoom({ connection, game }: Props) {
                       seconds: settings.turnDuration,
                     })
                   : tSettings("turnDuration.none")}
+              </dd>
+              <dt>{tSettings("deckMode.label")}</dt>
+              <dd>{tSettings(`deckMode.${settings.deckMode}`)}</dd>
+              <dt>{tSettings("showReserveCount")}</dt>
+              <dd>
+                {tSettings(settings.showReserveCount ? "shown" : "hidden")}
               </dd>
             </dl>
           )}

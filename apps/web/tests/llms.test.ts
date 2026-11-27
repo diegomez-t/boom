@@ -47,7 +47,7 @@ describe("llms.txt", async () => {
     expect(text).toContain("for 2 to 10 players")
     expect(text).toContain("seats (2 to 10)")
     expect(text).toContain(
-      "after each effect card or combination, a 3-second window opens",
+      "after each effect card or combination, a 5-second window opens",
     )
     expect(text).toContain("a Coupe-Mèche can never be cancelled")
     expect(text).toContain("never the Coupe-Mèche, form a Pair")

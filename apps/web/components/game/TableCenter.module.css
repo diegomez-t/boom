@@ -25,6 +25,34 @@
   display: flex;
 }
 
+/* My turn: the Réserve is a button, a tap draws. */
+.draw {
+  display: flex;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--card-width) * 0.07);
+  background: none;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .draw:hover {
+    transform: translateY(-3px);
+  }
+}
+
+.draw:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .draw {
+    transition: none;
+  }
+}
+
 /* No card in the ashes yet: the outline of where they will fall. */
 .empty {
   display: block;

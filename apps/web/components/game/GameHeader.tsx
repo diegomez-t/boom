@@ -9,6 +9,8 @@ import styles from "./GameHeader.module.css"
 
 type Props = {
   odds: DrawOdds
+  /** The game's setting: false hides the Réserve's count and the odds. */
+  showReserve?: boolean
   onLeave: () => void
 }
 
@@ -19,7 +21,7 @@ function shut(menu: HTMLDetailsElement | null) {
 }
 
 /** Logo, the risk of the next draw, and the menu (leave the game). */
-export function GameHeader({ odds, onLeave }: Props) {
+export function GameHeader({ odds, showReserve = true, onLeave }: Props) {
   const t = useTranslations("game.header")
   const menu = useRef<HTMLDetailsElement>(null)
   const [open, setOpen] = useState(false)
@@ -65,21 +67,27 @@ export function GameHeader({ odds, onLeave }: Props) {
         {logo.slice(-1)}
       </span>
       <p className={styles.risk}>
-        <span className={styles.long}>
-          {t.rich(risk === null ? "riskLong" : "riskLongWith", {
-            reserve: t("reserve", { count: odds.reserve }),
-            mega,
-            risk: risk ?? "",
-            em,
-          })}
-        </span>
-        <span className={styles.short}>
-          {t.rich("riskShort", {
-            short: t("short", { count: odds.reserve }),
-            mega,
-            em,
-          })}
-        </span>
+        {showReserve ? (
+          <>
+            <span className={styles.long}>
+              {t.rich(risk === null ? "riskLong" : "riskLongWith", {
+                reserve: t("reserve", { count: odds.reserve }),
+                mega,
+                risk: risk ?? "",
+                em,
+              })}
+            </span>
+            <span className={styles.short}>
+              {t.rich("riskShort", {
+                short: t("short", { count: odds.reserve }),
+                mega,
+                em,
+              })}
+            </span>
+          </>
+        ) : (
+          t.rich("megaOnly", { mega, em })
+        )}
       </p>
       <details
         ref={menu}

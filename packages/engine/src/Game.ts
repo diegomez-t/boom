@@ -15,7 +15,7 @@ import type { Pending } from "./pending.js"
 import { startPlay } from "./play.js"
 import { type Clock, pickIndex, type Rng } from "./rng.js"
 import { Settings, type SettingsUpdate } from "./Settings.js"
-import { setUpTable } from "./setup.js"
+import { megaCount, setUpTable } from "./setup.js"
 import { drawCard, eliminate, expireDefuse, placeMegaPetard } from "./turn.js"
 import type { GameState, Peeks } from "./types.js"
 import { buildView, type GameView } from "./view.js"
@@ -211,7 +211,8 @@ export class Game {
     if (n < MIN_PLAYERS) throw new GameError("too-few-players")
     if (n > MAX_PLAYERS) throw new GameError("too-many-players")
     const first = this.players[pickIndex(n, this.rng)] as Player
-    const { hands, reserve } = setUpTable(n, this.rng)
+    const { deckMode } = this.settings.toJson()
+    const { hands, reserve } = setUpTable(n, this.rng, deckMode)
     this.players.forEach((p, i) => {
       p.hand = hands[i] as Card[]
       p.eliminated = false
@@ -224,7 +225,7 @@ export class Game {
     this.peeks = {}
     this.eliminationOrder = []
     this.winnerId = null
-    this.megaTotal = n - 1
+    this.megaTotal = megaCount(n, deckMode)
     this.currentPlayerId = first.id
     this.turnsOwed = 1
     this.turnNumber = 1

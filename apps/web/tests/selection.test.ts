@@ -1,6 +1,6 @@
 import type { CardKind, CardView } from "@boom/engine"
 import { describe, expect, it } from "vitest"
-import { describeSelection } from "../lib/selection"
+import { describeSelection, nextSelection } from "../lib/selection"
 
 const hand = (...kinds: CardKind[]): CardView[] =>
   kinds.map((kind, index) => ({ id: `${kind}-${index}`, kind, spark: false }))
@@ -78,5 +78,41 @@ describe("describeSelection", () => {
       kind: "play",
       needsTarget: false,
     })
+  })
+})
+
+describe("nextSelection", () => {
+  const cards = hand(
+    "boulon-rouille",
+    "boulon-rouille",
+    "bobine-de-fil",
+    "fourre-tout",
+    "planque",
+    "planque",
+    "boulon-rouille",
+    "boulon-rouille",
+  )
+  const id = (i: number) => cards[i]?.id as string
+
+  it("adds a card that can still make a Paire or a Brelan", () => {
+    expect(nextSelection(cards, [id(0)], id(1))).toEqual([id(0), id(1)])
+    expect(nextSelection(cards, [id(0)], id(3))).toEqual([id(0), id(3)])
+    expect(nextSelection(cards, [id(4)], id(5))).toEqual([id(4), id(5)])
+  })
+
+  it("starts over from a card that does not match", () => {
+    expect(nextSelection(cards, [id(0)], id(2))).toEqual([id(2)])
+    expect(nextSelection(cards, [id(0), id(1)], id(4))).toEqual([id(4)])
+    // A Fourre-Tout only goes with Camelotes.
+    expect(nextSelection(cards, [id(4)], id(3))).toEqual([id(3)])
+    expect(nextSelection(cards, [id(3)], id(4))).toEqual([id(4)])
+  })
+
+  it("never holds more than three cards", () => {
+    expect(nextSelection(cards, [id(0), id(1), id(6)], id(7))).toEqual([id(7)])
+  })
+
+  it("takes a chosen card off", () => {
+    expect(nextSelection(cards, [id(0), id(1)], id(1))).toEqual([id(0)])
   })
 })
