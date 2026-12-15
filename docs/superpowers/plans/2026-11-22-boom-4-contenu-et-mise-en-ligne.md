@@ -12,7 +12,7 @@
 
 ## Contraintes globales
 
-- Skyoo (`/Users/diegogomez/Documents/Dev/Skyoo/.claude/worktrees/boom-online-game-f38da0`) est en lecture seule ; le mot « Skyoo » n'apparaît pas dans Boom. Les textes juridiques de Skyoo appartiennent à Diego et peuvent être repris et adaptés.
+- Skyoo (`../Skyoo`) est en lecture seule ; le mot « Skyoo » n'apparaît pas dans Boom. Les textes juridiques de Skyoo appartiennent à Diego et peuvent être repris et adaptés.
 - Branche `feat/content`, créée depuis `feat/web` (PR #3 encore ouverte). Ce plan est commité en premier sur cette branche.
 - Toutes les contraintes web du plan 3 restent valables (aucun `style=`, mot du framework CSS interdit, papicons uniquement, pas de texte visible en dur, `<dialog>` natif, pas de bibliothèque d'animation, mouvement réduit respecté, couleurs par variables CSS).
 - Site public : `https://boom.gomezdiego.dev` (`NEXT_PUBLIC_SITE_URL`), serveur sur le même domaine au chemin `/socket.io`. Éditeur : Diego Gomez ; hébergeur : Scaleway SAS (serveur perso, Dokploy) ; âge minimum pour jouer sans l'accord d'un parent : 15 ans ; contact : `NEXT_PUBLIC_CONTACT_EMAIL` (vide = « adresse de contact bientôt disponible »).
@@ -164,7 +164,7 @@ Le Contrordre se traduit partout par le mot « annulation » de la langue (choix
 - Copier depuis Skyoo puis adapter : `Dockerfile` (cibles `server` et `web`, filtres `@boom/server` / `@boom/web`), `.dockerignore`, `compose.yml`, `.env.example`, `.github/workflows/ci.yml`, `DEPLOIEMENT.md`
 - Modifier : `README.md` (publication, Docker), `CLAUDE.md`
 
-**`DEPLOIEMENT.md`** décrit : projet Dokploy **boom** avec deux apps (`web` port 3000 sur `boom.gomezdiego.dev/`, `server` port 3001 sur `boom.gomezdiego.dev/socket.io`), variables (`PORT`, `WEB_ORIGIN=https://boom.gomezdiego.dev`) et build args (`NEXT_PUBLIC_SERVER_URL` et `NEXT_PUBLIC_SITE_URL` = `https://boom.gomezdiego.dev`, `NEXT_PUBLIC_CONTACT_EMAIL`, `INDEXNOW_KEY`, vérifications Google/Bing), chemins surveillés, DNS (enregistrement **A `boom` → `51.15.97.17`** chez Vercel DNS, à créer avant le premier déploiement), référencement à faire une fois, application installable, limite de connexions par adresse IP au proxy, dépannage (certificat Let's Encrypt).
+**`DEPLOIEMENT.md`** décrit : projet Dokploy **boom** avec deux apps (`web` port 3000 sur `boom.gomezdiego.dev/`, `server` port 3001 sur `boom.gomezdiego.dev/socket.io`), variables (`PORT`, `WEB_ORIGIN=https://boom.gomezdiego.dev`) et build args (`NEXT_PUBLIC_SERVER_URL` et `NEXT_PUBLIC_SITE_URL` = `https://boom.gomezdiego.dev`, `NEXT_PUBLIC_CONTACT_EMAIL`, `INDEXNOW_KEY`, vérifications Google/Bing), chemins surveillés, DNS (enregistrement **A `boom` → `<IP du serveur>`** chez Vercel DNS, à créer avant le premier déploiement), référencement à faire une fois, application installable, limite de connexions par adresse IP au proxy, dépannage (certificat Let's Encrypt).
 
 - [ ] **Étape 1 :** copier et adapter les fichiers.
 - [ ] **Étape 2 :** si Docker est disponible : `docker build --target server .` et `docker build --target web --build-arg NEXT_PUBLIC_SERVER_URL=http://localhost:3001 .` réussissent, puis `docker compose up -d --build` : `GET http://localhost:3001/health` → `{"ok":true}` et `http://localhost:3000/fr` répond ; arrêter avec `docker compose down`. Sans Docker, le dire dans le rapport.
@@ -175,7 +175,7 @@ Le Contrordre se traduit partout par le mot « annulation » de la langue (choix
 
 ## Mise en ligne (avec Diego, après la fusion — hors exécution par sous-agents)
 
-1. Diego crée l'enregistrement DNS **A `boom` → `51.15.97.17`** chez Vercel DNS.
+1. Diego crée l'enregistrement DNS **A `boom` → `<IP du serveur>`** chez Vercel DNS.
 2. Avec l'accord de Diego, création du projet Dokploy **boom** et de ses deux apps selon `DEPLOIEMENT.md` (l'outil Dokploy est disponible dans la session), puis premier déploiement.
 3. Vérifications en ligne : accueil, partie solo, partie en ligne à deux appareils, `robots.txt`, `sitemap.xml`, aperçu de lien, installation sur téléphone.
 4. Référencement à faire une fois (Search Console, Bing, IndexNow) par Diego.

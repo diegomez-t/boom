@@ -43,7 +43,7 @@ Boom réutilise la **mécanique technique de Skyoo** (serveur temps réel, salon
 ## 2. Contraintes
 
 - **Skyoo n'est jamais modifié** : lecture et copie seulement. Le nom « Skyoo » n'apparaît pas dans le code de Boom.
-- Boom vit dans `/Users/diegogomez/Documents/Dev/boom` (repo git déjà initialisé, contenant les règles et l'image de référence).
+- Boom vit dans `boom/` (repo git déjà initialisé, contenant les règles et l'image de référence).
 - On garde les conventions de Skyoo (voir son `CLAUDE.md`) : pnpm + Turborepo + Biome + Vitest + lefthook, CSS Modules, aucun `style=`, pas de Tailwind ni CSS-in-JS, pas de `next/image`, pas de Radix (`<dialog>`), pas de `motion` (transitions et keyframes CSS), icônes `@getpapillon/papicons` uniquement, aucun texte en dur dans les composants.
 - Langues : `fr` (par défaut), `en`, `es`, `it`, mêmes clés partout.
 - Ports : serveur 3001, web 3000. Variables `PORT`, `WEB_ORIGIN`, `NEXT_PUBLIC_SERVER_URL`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_CONTACT_EMAIL`.

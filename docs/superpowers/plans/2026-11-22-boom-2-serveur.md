@@ -12,7 +12,7 @@
 
 ## Contraintes globales
 
-- Skyoo (`/Users/diegogomez/Documents/Dev/Skyoo`) est en lecture seule ; on copie depuis `apps/server` et `packages/protocol` de Skyoo, sans jamais y écrire. Le mot « Skyoo » n'apparaît pas dans le code de Boom.
+- Skyoo (`../Skyoo`) est en lecture seule ; on copie depuis `apps/server` et `packages/protocol` de Skyoo, sans jamais y écrire. Le mot « Skyoo » n'apparaît pas dans le code de Boom.
 - Branche `feat/server`, créée depuis `feat/engine` (le plan 1, PR ouverte). Ce plan est commité en premier sur cette branche.
 - Ports : serveur **3001**. Variables : `PORT`, `WEB_ORIGIN` (une ou plusieurs origines séparées par des virgules, défaut `http://localhost:3000`).
 - Délais par défaut : bot **600–1200 ms** par action (tiré au hasard, indépendamment de sa main, y compris pour « laisser passer », donner une carte, placer un Méga-Pétard) ; joueur absent remplacé après **60 000 ms** ; partie sans humain supprimée après **300 000 ms**.

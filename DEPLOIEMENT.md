@@ -1,6 +1,6 @@
 # Boom en ligne (Dokploy)
 
-Le jeu tourne sur le serveur perso (Scaleway, `51.15.97.17`), géré par **Dokploy**, dans le projet **boom**.
+Le jeu tourne sur le serveur perso (Scaleway, `<IP du serveur>`), géré par **Dokploy**, dans le projet **boom**.
 Les deux apps sont construites depuis ce dépôt GitHub avec le [Dockerfile](Dockerfile) et partagent un seul domaine :
 
 | App Dokploy | Route | Port | Rôle |
@@ -62,11 +62,11 @@ Pour suivre un déploiement : Dokploy → projet **boom** → l'app → onglet *
 ## DNS
 
 `gomezdiego.dev` est géré par **Vercel DNS**. Un enregistrement `*` y pointe vers Vercel : chaque jeu hébergé sur le
-serveur a donc besoin de **son propre enregistrement A** vers `51.15.97.17`.
+serveur a donc besoin de **son propre enregistrement A** vers `<IP du serveur>`.
 
 | Type | Nom | Valeur |
 | --- | --- | --- |
-| A | `boom` | `51.15.97.17` |
+| A | `boom` | `<IP du serveur>` |
 
 Let's Encrypt délivre le certificat HTTPS dès que le nom pointe vers le serveur. Crée l'enregistrement **avant** le
 premier déploiement : sinon la demande de certificat échoue (voir le dépannage).
@@ -155,8 +155,8 @@ icônes) y lisent les polices IM Fell dans `node_modules/@fontsource`. Le `Docke
 
 | Symptôme | Solution |
 | --- | --- |
-| Erreur de certificat ou site Vercel à la place du jeu | L'enregistrement A `boom` → `51.15.97.17` manque ou ne s'est pas encore propagé. |
-| Certificat « TRAEFIK DEFAULT CERT » (le navigateur refuse la connexion) alors que le DNS pointe bien vers le serveur | Let's Encrypt a échoué quand le nom ne pointait pas encore vers le serveur, et Traefik ne réessaie pas tout seul. Dokploy → app `web` → **Domains** → modifier `boom.gomezdiego.dev` : décocher HTTPS, enregistrer, puis le recocher (certificat Let's Encrypt) et enregistrer. Réenregistrer sans rien changer ne suffit pas. Le certificat arrive en moins d'une minute ; vérifier avec `echo \| openssl s_client -connect 51.15.97.17:443 -servername boom.gomezdiego.dev 2>/dev/null \| openssl x509 -noout -issuer` (doit afficher Let's Encrypt). |
+| Erreur de certificat ou site Vercel à la place du jeu | L'enregistrement A `boom` → `<IP du serveur>` manque ou ne s'est pas encore propagé. |
+| Certificat « TRAEFIK DEFAULT CERT » (le navigateur refuse la connexion) alors que le DNS pointe bien vers le serveur | Let's Encrypt a échoué quand le nom ne pointait pas encore vers le serveur, et Traefik ne réessaie pas tout seul. Dokploy → app `web` → **Domains** → modifier `boom.gomezdiego.dev` : décocher HTTPS, enregistrer, puis le recocher (certificat Let's Encrypt) et enregistrer. Réenregistrer sans rien changer ne suffit pas. Le certificat arrive en moins d'une minute ; vérifier avec `echo \| openssl s_client -connect <IP du serveur>:443 -servername boom.gomezdiego.dev 2>/dev/null \| openssl x509 -noout -issuer` (doit afficher Let's Encrypt). |
 | Le site s'affiche mais « Partie introuvable » ou rien ne se passe en ligne | Vérifie que l'app `server` tourne (Dokploy → **Logs**) et que le domaine `/socket.io` existe sur le port 3001. `https://boom.gomezdiego.dev/socket.io/?EIO=4&transport=polling` doit répondre `0{"sid":…}` (`/health` n'est pas exposé : seul `/socket.io` mène au serveur). |
 | Erreur CORS ou websocket refusé dans la console | `WEB_ORIGIN` du serveur ne correspond pas exactement à l'adresse du site. |
 | Parties en ligne disparues | Normal après un redémarrage ou un déploiement du serveur : il n'y a pas de base de données. |
