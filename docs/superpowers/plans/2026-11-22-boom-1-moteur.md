@@ -18,8 +18,8 @@
 
 ## Contraintes globales
 
-- Skyoo (`/Users/diegogomez/Documents/Dev/Skyoo`) est **en lecture seule** : on lit et on copie, on n'y écrit jamais. Le mot « Skyoo » n'apparaît nulle part dans Boom (`grep -ri skyoo . --exclude-dir=node_modules --exclude-dir=.git` vide, hors `docs/`).
-- Tout se passe dans `/Users/diegogomez/Documents/Dev/boom`. Remote : `diegomez-t/boom`.
+- Skyoo (`../Skyoo`) est **en lecture seule** : on lit et on copie, on n'y écrit jamais. Le mot « Skyoo » n'apparaît nulle part dans Boom (`grep -ri skyoo . --exclude-dir=node_modules --exclude-dir=.git` vide, hors `docs/`).
+- Tout se passe dans `boom/`. Remote : `diegomez-t/boom`.
 - Premier commit sur `main` : règles, image, spec, plan, `.gitignore`. Ensuite, travail sur la branche `feat/engine`.
 - Dépendances : toujours `pnpm add` / `pnpm remove`, jamais d'édition manuelle des `dependencies`.
 - Le moteur n'importe rien de Node ni du navigateur (pas de `crypto`, pas de `Date.now()` ni de `Math.random()` en dehors des valeurs par défaut injectées).

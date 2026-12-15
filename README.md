@@ -14,8 +14,9 @@ Every card, button and screen looks drawn with a pen, like an old engraving.
 ## The game
 
 Apprentice fireworks makers take turns drawing from a Stockpile where Mega Bangers are hidden. Draw one without a way
-to defuse it and you are out: the last player standing wins. The deck has 120 cards of 13 kinds, combinations (Pair,
-Three of a Kind) and cards played out of turn, such as Cancel, which stops another player's card within a few seconds.
+to defuse it and you are out: the last player standing wins. The box holds 120 cards of 13 kinds, and the number in play
+depends on the number of players. There are combinations (Pair, Three of a Kind) and cards played out of turn, such as
+Cancel, which stops another player's card within a few seconds.
 
 The full rulebook (in French) is in [`Boom — Règles du jeu.md`](<Boom — Règles du jeu.md>).
 
@@ -27,10 +28,11 @@ The full rulebook (in French) is in [`Boom — Règles du jeu.md`](<Boom — Rè
 - **Authoritative real-time server.** Hono + Socket.IO. The hard part is concurrency: several players can react at the
   same time during a counter window, or act during someone else's turn. Private games by code, a public lobby,
   reconnection, and absent players replaced by a bot.
-- **No information leaks in a bluffing game.** Each client only receives what that player may see, the counter window
-  always lasts the same time, and bot delays never depend on their hand.
-- **A bot that plays fair.** It only sees what a player sees, estimates the risk of drawing a Mega Banger, remembers the
-  cards it has seen and saves its dodges for the right moment.
+- **Hidden information stays on the server.** Each client only receives what that player may see. Every play opens a
+  counter window for all opponents, whatever they hold: 5 seconds at most, restarted by each Cancel and closed early once
+  everyone passes. Bot delays never depend on their hand.
+- **A bot that plays fair.** It only sees what a player sees, estimates the risk of drawing a Mega Banger, acts on the
+  cards it has just peeked at and saves its dodges for the right moment.
 - **Shared, typed protocol.** `packages/protocol` holds the Zod schemas and typed Socket.IO events used by both the
   server and the site.
 - **Hand-made design system.** CSS Modules with no UI library, light and dark themes, and 17 card illustrations drawn
@@ -53,7 +55,8 @@ docs/
 
 ## Getting started
 
-Requirements: Node.js 22 or later (`.nvmrc`), pnpm 11.
+Requirements: Node.js 24 (`.nvmrc`, the version used by CI and the Docker images; 22.13 is the minimum for pnpm 11.11),
+pnpm 11.
 
 ```bash
 pnpm install        # install dependencies
@@ -82,4 +85,5 @@ Deployment, DNS, SEO and troubleshooting: [DEPLOIEMENT.md](DEPLOIEMENT.md) (in F
 Profile faces: [DiceBear](https://www.dicebear.com), Notionists style by
 [Zoish](https://heyzoish.gumroad.com/l/notionists) (CC0 1.0). Typefaces: IM Fell English (OFL). Icons: Papicons.
 
-Game rules, illustrations and code © Diego Gomez, all rights reserved; see [LICENSE](LICENSE).
+Game rules, card illustrations and code © Diego Gomez, all rights reserved; see [LICENSE](LICENSE). Third-party items keep
+their own licences.

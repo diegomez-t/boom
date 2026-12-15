@@ -9,11 +9,16 @@ reproduire, modifier, fusionner, publier, distribuer, sous-licencier, vendre
 ou mettre à disposition du public tout ou partie de ce contenu, y compris sous
 forme de service en ligne.
 
-L'accès à ce dépôt ne confère aucune licence ni aucun droit d'utilisation,
-sauf accord écrit de l'auteur.
+Si ce dépôt est public sur GitHub, cette interdiction ne limite pas les droits
+que les conditions d'utilisation de GitHub accordent à ses utilisateurs,
+notamment consulter le dépôt et en créer un fork sur la plateforme. Aucun
+autre droit n'est accordé.
 
-Les avatars du dossier apps/web/public/avatars (style Notionists par Zoish,
-CC0 1.0) et les dépendances tierces restent soumis aux conditions de leurs
-auteurs respectifs.
+Les éléments tiers ne sont pas couverts par la présente licence et restent
+soumis aux conditions de leurs auteurs respectifs, notamment :
+- les avatars du dossier apps/web/public/avatars (style Notionists par Zoish,
+  CC0 1.0) ;
+- les polices IM Fell English (SIL Open Font License) ;
+- les icônes Papicons (MIT) et les autres dépendances.
 
 LE CONTENU EST FOURNI « EN L'ÉTAT », SANS GARANTIE D'AUCUNE SORTE.

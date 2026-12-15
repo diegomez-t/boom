@@ -6,7 +6,7 @@ Jeu de cartes en ligne. Monorepo pnpm + Turborepo ; le moteur de règles vit dan
 
 ## Prérequis
 
-- Node.js 22 ou plus (`.nvmrc`)
+- Node.js 24 (`.nvmrc`, version de la CI et des images Docker ; 22.13 au minimum pour pnpm 11.11)
 - pnpm 11
 
 ## Commandes
